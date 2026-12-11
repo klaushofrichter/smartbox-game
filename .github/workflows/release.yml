@@ -1,0 +1,81 @@
+# A GitHub release for every push to production, i.e. every merged release PR (main -> production) (E-017, ge150pro-game E-042).
+# The cluster's rule (games-service D-386): the notes start with the commits since the previous release, each subject
+# in bold with its message below it, and a link comparing the two versions, followed by "Verified at release"
+# (scripts/release-notes.sh). Tables are not deployed by this: they load production at their next start.
+# Tag: vYYYY.MM.DD.N (UTC date, N counts that day's releases); the title adds the game version.
+name: Release
+on:
+  push:
+    branches: [production]
+  workflow_dispatch: # releases production's head again, when it has no release yet (for example after a failed run)
+
+permissions:
+  contents: write # the release and its tag
+  checks: read # the checks of the release PR's head, for the notes
+  pull-requests: read # the release PR that made production's commit
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    if: github.ref == 'refs/heads/production'
+    # GitHub's runner whatever CI_RUNNER says: it needs only git, jq and gh.
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # the whole history and the tags: the notes list the commits since the previous release
+          fetch-tags: true
+      - name: Tag
+        id: ver
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          released=$(git tag --points-at HEAD --list 'v*')
+          if [ -n "$released" ]; then
+            echo "::notice::production's $GITHUB_SHA is already released as $released"
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          DATE=$(date -u +%Y.%m.%d)
+          # Its own assignment on purpose: an API error fails the step instead of reading as "no releases today".
+          RELEASES=$(gh api --paginate "repos/$GITHUB_REPOSITORY/releases?per_page=100" -q '.[].tag_name')
+          TODAY=$(printf '%s\n%s\n' "$RELEASES" "$(git tag --list "v${DATE}.*")" | grep -E "^v${DATE//./\\.}\.[0-9]+$" || true)
+          N=$(( $(printf '%s\n' "$TODAY" | sed -n 's/.*\.\([0-9]*\)$/\1/p' | sort -n | tail -1) + 1 ))
+          TAG="v${DATE}.${N}"
+          if printf '%s\n' "$TODAY" | grep -qx "$TAG" || git ls-remote --exit-code --tags origin "refs/tags/$TAG" >/dev/null; then
+            echo "::error::$TAG exists already; a release tag is never reused"; exit 1
+          fi
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "Releasing $TAG"
+
+      - name: Release
+        if: steps.ver.outputs.skip != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.ver.outputs.tag }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          set -euo pipefail
+          # The release PR that made this commit, and the check runs of its head (the last run of each check).
+          # Their own assignments on purpose: an API error fails the step instead of reading as "none found".
+          PR=$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/pulls" \
+            -q '[.[] | select(.base.ref == "production" and .merged_at != null)] | first | if . == null then "" else "\(.number) \(.head.sha)" end')
+          read -r PR_NUMBER PR_HEAD <<<"$PR" || true
+          CHECKS=""
+          if [ -n "${PR_HEAD:-}" ]; then
+            CHECKS=$(gh api --paginate "repos/$GITHUB_REPOSITORY/commits/$PR_HEAD/check-runs?per_page=100" \
+              -q '.check_runs[] | "\(.name)=\(.conclusion // .status)"')
+          fi
+          MAIN_SHA=$(git rev-parse -q --verify origin/main || true)
+          CHECKED_AT=$(date -u +'%Y-%m-%dT%H:%M:%SZ')
+          export PR_NUMBER PR_HEAD CHECKS MAIN_SHA CHECKED_AT
+          TITLE=$(scripts/release-notes.sh --title)
+          scripts/release-notes.sh > "$RUNNER_TEMP/notes.md"
+          echo "$TITLE"; cat "$RUNNER_TEMP/notes.md"
+          gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --title "$TITLE" --notes-file "$RUNNER_TEMP/notes.md"

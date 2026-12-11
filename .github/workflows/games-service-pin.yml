@@ -1,0 +1,31 @@
+# Keeps the games-service pin fresh (E-017, ge150pro-game E-043): once a day, when games-service has published a production release newer
+# than the commit in games-service.ref, this opens a pull request "ci: games-service <tag>" that moves the pin to it.
+# It never merges. The pull request runs the full suite against the new games-service (no earlier run had that setup)
+# and is merged like any other once green. See .github/scripts/games-service-pin.sh.
+# GitHub's runner whatever CI_RUNNER says: it takes seconds and needs git, gh and jq.
+name: games-service pin
+on:
+  schedule:
+    - cron: "37 4 * * *" # daily 04:37 UTC, after games-service's evening releases in America
+  workflow_dispatch:
+
+permissions:
+  contents: write # the pin's branch
+  pull-requests: write # its pull request
+  actions: write # starts checks.yml on that branch (a pull request opened with this token starts no workflow)
+
+concurrency:
+  group: games-service-pin
+  cancel-in-progress: false
+
+jobs:
+  pin:
+    timeout-minutes: 5
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - run: .github/scripts/games-service-pin.sh
+        env:
+          GH_TOKEN: ${{ github.token }}

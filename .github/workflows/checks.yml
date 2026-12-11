@@ -1,0 +1,200 @@
+# PR checks: test, e2e, codeql (the cluster repository's baseline), as in synth-game.
+# Tables get the game from the `production` branch (the console lists klaushofrichter/smartbox-game@production), so
+# that is the branch to protect with these contexts. Triggers on PRs to main too, so Dependabot's PRs are checked.
+# Weekly, the same checks run against games-service `main` instead of the pinned ref in games-service.ref: a platform
+# change that would break the game shows up here before it reaches a table.
+# Every job's runs-on follows the repository variable CI_RUNNER: "self" = our own runners (private repositories,
+# Game Table CI notes), unset or "hosted" = GitHub's.
+name: PR checks
+on:
+  pull_request:
+    branches: [main, production]
+  schedule:
+    - cron: "23 11 * * 1" # Mondays, after Dependabot's 06:00 America/Chicago run
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  checks: read # already-tested.sh: earlier check runs and what they recorded
+  pull-requests: read # already-tested.sh: the PRs that produced main's commits
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  GAMES_SERVICE_REF: ${{ github.event_name == 'schedule' && 'main' || '' }}
+  # Don't test the same code twice (E-017, ge150pro-game E-038): on a release PR (main into production), `test` and `e2e` report
+  # "already tested" and skip their steps when the same Git tree with the same games-service commit already passed
+  # both; anything else runs the full suite. Every run records its tree and setup. See .github/scripts/already-tested.sh.
+  # `codeql` always runs: CodeQL's own version is not pinned, so its result is not the same setup.
+  GATE_RELEASE: ${{ github.event_name == 'pull_request' && github.base_ref == 'production' }}
+  GATE_CHECKS: test, e2e
+  GATE_RUNS_ANYWAY: codeql
+  GATE_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+  GATE_MAIN: main
+  GATE_BASE: production
+  GATE_GAMES_SERVICE_URL: https://github.com/klaushofrichter/games-service
+
+jobs:
+  test:
+    timeout-minutes: 10
+    runs-on: ${{ vars.CI_RUNNER == 'self' && fromJSON('["self-hosted","ci-private"]') || 'ubuntu-latest' }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # the game-version check compares with the branch the PR goes into
+      # Records the tree and setup this run tests; on a release PR, says whether they already passed (E-017, ge150pro-game E-038).
+      - id: gate
+        run: .github/scripts/already-tested.sh
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          GATE_CHECK: test
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: npm
+      - run: npm ci
+        if: steps.gate.outputs.tested != 'true'
+      # games-service (public): the runtime, host and SDK the game is tested against.
+      - run: scripts/games-service.sh
+        if: steps.gate.outputs.tested != 'true'
+        env:
+          GAMES_SERVICE_REF: ${{ steps.gate.outputs.games_service || env.GAMES_SERVICE_REF }} # the commit the run records
+      # A game's version changes exactly when its folder does (games-service D-127).
+      - name: Game versions
+        if: github.event_name == 'pull_request' && steps.gate.outputs.tested != 'true'
+        run: node .games-service/scripts/check-game-versions.ts --base "origin/${{ github.base_ref }}"
+      # Already tested: the version check still runs, as it compares with production, not main. It needs only Node,
+      # so it comes alone from the games-service commit the gate resolved.
+      - name: Game versions (already tested)
+        if: steps.gate.outputs.tested == 'true'
+        env:
+          GS_SHA: ${{ steps.gate.outputs.games_service }}
+        run: |
+          git init -q "$RUNNER_TEMP/gs"
+          git -C "$RUNNER_TEMP/gs" fetch -q --depth 1 --filter=blob:none "$GATE_GAMES_SERVICE_URL" "$GS_SHA"
+          git -C "$RUNNER_TEMP/gs" show FETCH_HEAD:scripts/check-game-versions.ts > "$RUNNER_TEMP/check-game-versions.mts"
+          node "$RUNNER_TEMP/check-game-versions.mts" --base "origin/${{ github.base_ref }}"
+      # The gate's own tests (stub API, local games-service).
+      - run: .github/scripts/already-tested.test.sh
+        if: steps.gate.outputs.tested != 'true'
+      # The pin's refresh (games-service-pin.yml, E-017) against a stub API.
+      - run: .github/scripts/games-service-pin.test.sh
+        if: steps.gate.outputs.tested != 'true'
+      # Rules, protocol library, bundle, rules for players, and that the committed assets/smartbox.js is current; the protocol library's own tests.
+      - run: npm test
+        if: steps.gate.outputs.tested != 'true'
+        timeout-minutes: 5
+      # noEmit over the game, the library, tests and scripts: vitest strips types, so nothing else checks them.
+      - run: npm run typecheck
+        if: steps.gate.outputs.tested != 'true'
+      # `high`, so a moderate advisory whose only fix is a major upgrade cannot wedge unrelated merges.
+      # High-severity advisories stop the job, except the few games-service lets through for a while (its D-305).
+      - run: node .games-service/scripts/npm-audit.mjs
+        if: steps.gate.outputs.tested != 'true'
+
+  e2e:
+    timeout-minutes: 35
+    runs-on: ${{ vars.CI_RUNNER == 'self' && fromJSON('["self-hosted","ci-private"]') || 'ubuntu-latest' }}
+    steps:
+      - uses: actions/checkout@v7
+      # Records the tree and setup this run tests; on a release PR, says whether they already passed (E-017, ge150pro-game E-038).
+      - id: gate
+        run: .github/scripts/already-tested.sh
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          GATE_CHECK: e2e
+      - uses: actions/setup-node@v7
+        if: steps.gate.outputs.tested != 'true'
+        with:
+          node-version: 26
+          cache: npm
+      - uses: actions/setup-python@v7
+        if: steps.gate.outputs.tested != 'true'
+        with:
+          python-version: "3.13"
+      - run: npm ci
+        if: steps.gate.outputs.tested != 'true'
+      - run: scripts/games-service.sh
+        if: steps.gate.outputs.tested != 'true'
+        env:
+          GAMES_SERVICE_REF: ${{ steps.gate.outputs.games_service || env.GAMES_SERVICE_REF }} # the commit the run records
+      - run: pip install -r scripts/e2e/requirements.txt
+        if: steps.gate.outputs.tested != 'true'
+      # Tables run Google Chrome, so the browser checks do too (WebMIDI with System Exclusive is tested in Chrome).
+      # Google Chrome stable and its system libraries and fonts (E-017, ge150pro-game E-039, E-041, as games-service D-363 and D-375): the
+      # libraries come from apt; Chrome's .deb is downloaded by Playwright's install script with curl from dl.google.com
+      # (no retry of its own) and installed with apt, so the whole install is the retried step.
+      # apt tries each file again; the install is tried up to three times, 15 and 30 s apart (about 18 minutes at
+      # most). A try ended by its time-out can leave dpkg interrupted and the apt-get it started as root still holding
+      # dpkg's lock: before each retry dpkg finishes its work (`dpkg --configure -a`, `apt-get -f install`), and apt
+      # waits up to 2 minutes for the lock, well within a try. As root (a self-hosted runner) no sudo. Only this setup
+      # is retried, never a check.
+      - name: Google Chrome and its system dependencies
+        if: steps.gate.outputs.tested != 'true'
+        timeout-minutes: 20
+        run: |
+          SUDO=$([ "$(id -u)" = 0 ] || echo sudo)
+          printf 'Acquire::Retries "5";\nAcquire::http::Timeout "30";\nAcquire::https::Timeout "30";\nDPkg::Lock::Timeout "120";\n' | $SUDO tee /etc/apt/apt.conf.d/80-ci-retries > /dev/null
+          for i in 1 2 3; do
+            if [ "$i" -gt 1 ]; then
+              sleep $(((i - 1) * 15))
+              $SUDO timeout -k 5 90 sh -c 'export DEBIAN_FRONTEND=noninteractive; dpkg --configure -a; apt-get -f install -y' || true
+            fi
+            timeout -k 10 270 python -m playwright install --with-deps chrome && exit 0
+            echo "::warning::installing Google Chrome and its system dependencies failed (attempt $i of 3)"
+          done
+          exit 1
+      # A simulated pedal (scripts/e2e/fake_midi.mjs: the library's SimulatedPedal behind fake WebMIDI) stands in for the Smart Box: CI has no hardware.
+      - run: scripts/e2e/run-all.sh e2e-out
+        if: steps.gate.outputs.tested != 'true'
+        timeout-minutes: 5
+        env:
+          E2E_BROWSER: chrome
+      - if: always() && steps.gate.outputs.tested != 'true'
+        uses: actions/upload-artifact@v7
+        with:
+          name: e2e-screenshots
+          path: e2e-out
+          retention-days: 14
+
+  codeql-scan:
+    timeout-minutes: 15
+    runs-on: ${{ vars.CI_RUNNER == 'self' && fromJSON('["self-hosted","ci-private"]') || 'ubuntu-latest' }}
+    permissions:
+      contents: read
+      security-events: write
+      actions: read # codeql-action reads the run's own metadata; without it: "Resource not accessible by integration"
+    strategy:
+      fail-fast: false
+      matrix:
+        language: [javascript-typescript, python, actions]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7 # CodeQL needs a Node on PATH (Game Table CI notes, 2026-10-21)
+        with:
+          node-version: 26
+      - uses: github/codeql-action/init@v4
+        with:
+          languages: ${{ matrix.language }}
+          config-file: .github/codeql/codeql-config.yml
+      # Private repositories cannot upload results (no Advanced Security): the gate below reads the SARIF instead.
+      - uses: github/codeql-action/analyze@v4
+        timeout-minutes: 10
+        with:
+          upload: never
+          output: sarif-results
+      # The analyze action never fails the job on findings; this does. Accepted ones: .github/codeql-accepted.tsv.
+      - run: .github/scripts/codeql-gate.sh sarif-results
+
+  # One context named `codeql` for the whole matrix, which is what branch protection requires.
+  codeql:
+    if: always()
+    needs: codeql-scan
+    timeout-minutes: 10
+    runs-on: ${{ vars.CI_RUNNER == 'self' && fromJSON('["self-hosted","ci-private"]') || 'ubuntu-latest' }}
+    steps:
+      - env:
+          RESULT: ${{ needs.codeql-scan.result }}
+        run: '[ "$RESULT" = "success" ] || { echo "::error::CodeQL: $RESULT"; exit 1; }'
