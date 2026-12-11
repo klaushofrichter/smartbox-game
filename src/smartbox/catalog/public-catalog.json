@@ -1,0 +1,9452 @@
+{
+ "format": 1,
+ "model": "qme20",
+ "public": true,
+ "sources": {
+  "sonicmaster": {
+   "project": "SonicMaster",
+   "url": "https://github.com/Skyggedans/SonicMaster",
+   "licence": "MIT",
+   "copyright": "Copyright (c) 2026 Andrii Klaptsov",
+   "files": [
+    "app/assets/data/effect_library.json",
+    "app/assets/data/command_library.json"
+   ],
+   "commit": "931a68f4ee06263e1eb622ee0fccf9f84d2b9751"
+  },
+  "verified-on-pedal": {
+   "device": "SONICAKE QME-20 Smart Box",
+   "firmware": "V1.0.5",
+   "date": "2026-12-10"
+  },
+  "vendor-name-approved": {
+   "what": "Names, kind and step of parameters SonicMaster lacks, and Sync links, from the catalogue in the vendor's app. Names and numbers only.",
+   "approvedBy": "Klaus",
+   "date": "2026-12-11",
+   "parameters": 21,
+   "syncLinks": 3
+  }
+ },
+ "counts": {
+  "modules": 10,
+  "effects": 159,
+  "parameters": 637,
+  "parametersWithoutName": 0,
+  "syncedParameters": 60
+ },
+ "noteDivisions": {
+  "values": [
+   "1/1",
+   "1/2",
+   "1/2D",
+   "1/2T",
+   "1/4",
+   "1/4D",
+   "1/4T",
+   "1/8",
+   "1/8D",
+   "1/8T",
+   "1/16"
+  ],
+  "source": "verified-on-pedal"
+ },
+ "modules": [
+  {
+   "id": 0,
+   "name": "NR",
+   "effects": [
+    {
+     "id": 27,
+     "name": "Gate",
+     "source": "sonicmaster",
+     "params": [
+      {
+       "id": 0,
+       "name": "THRE",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true,
+       "defaultOnPedal": "not measured"
+      }
+     ],
+     "idSource": "verified-on-pedal"
+    }
+   ]
+  },
+  {
+   "id": 1,
+   "name": "FX1",
+   "effects": [
+    {
+     "id": 0,
+     "name": "COMP 1",
+     "source": "sonicmaster",
+     "params": [
+      {
+       "id": 0,
+       "name": "Sustain",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 20,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 1,
+       "name": "Vol",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      }
+     ]
+    },
+    {
+     "id": 1,
+     "name": "COMP 2",
+     "source": "sonicmaster",
+     "params": [
+      {
+       "id": 0,
+       "name": "Sustain",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 20,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 1,
+       "name": "Attack",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 60,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 2,
+       "name": "Vol",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 3,
+       "name": "Clip",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 10,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      }
+     ]
+    },
+    {
+     "id": 16777231,
+     "name": "Touch Wah",
+     "source": "sonicmaster",
+     "params": [
+      {
+       "id": 0,
+       "name": "Sense",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 1,
+       "name": "Range",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 2,
+       "name": "Q",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 3,
+       "name": "Mix",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 4,
+       "name": "Mode",
+       "kind": "enum",
+       "min": 0,
+       "max": 1,
+       "step": 1,
+       "options": [
+        "Guitar",
+        "Bass"
+       ],
+       "default": 0,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      }
+     ]
+    },
+    {
+     "id": 16777237,
+     "name": "Auto Wah",
+     "source": "sonicmaster",
+     "params": [
+      {
+       "id": 0,
+       "name": "Depth",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 1,
+       "name": "Rate",
+       "kind": "range",
+       "min": 0.1,
+       "max": 10,
+       "step": 0.1,
+       "default": 0.5,
+       "sync": 6,
+       "unit": "Hz",
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 2,
+       "name": "Vol",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 3,
+       "name": "Low",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 25,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 4,
+       "name": "Q",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 70,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 5,
+       "name": "High",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 60,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 6,
+       "name": "Sync",
+       "kind": "toggle",
+       "min": 0,
+       "max": 1,
+       "step": 1,
+       "options": [
+        "Off",
+        "On"
+       ],
+       "default": 0,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      }
+     ]
+    },
+    {
+     "id": 26,
+     "name": "Boost",
+     "source": "sonicmaster",
+     "params": [
+      {
+       "id": 0,
+       "name": "Gain",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 20,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 1,
+       "name": "+3dB",
+       "kind": "toggle",
+       "min": 0,
+       "max": 1,
+       "step": 1,
+       "options": [
+        "Off",
+        "On"
+       ],
+       "default": 1,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 2,
+       "name": "Bright",
+       "kind": "toggle",
+       "min": 0,
+       "max": 1,
+       "step": 1,
+       "options": [
+        "Off",
+        "On"
+       ],
+       "default": 1,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      }
+     ]
+    },
+    {
+     "id": 67108864,
+     "name": "A-Chorus",
+     "source": "sonicmaster",
+     "params": [
+      {
+       "id": 0,
+       "name": "Depth",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 1,
+       "name": "Rate",
+       "kind": "range",
+       "min": 0.1,
+       "max": 10,
+       "step": 0.1,
+       "default": 0.5,
+       "sync": 3,
+       "unit": "Hz",
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 2,
+       "name": "Tone",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 3,
+       "name": "Sync",
+       "kind": "toggle",
+       "min": 0,
+       "max": 1,
+       "step": 1,
+       "options": [
+        "Off",
+        "On"
+       ],
+       "default": 0,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      }
+     ]
+    },
+    {
+     "id": 67108872,
+     "name": "B-Chorus",
+     "source": "sonicmaster",
+     "params": [
+      {
+       "id": 0,
+       "name": "Depth",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 1,
+       "name": "Rate",
+       "kind": "range",
+       "min": 0.1,
+       "max": 10,
+       "step": 0.1,
+       "default": 0.5,
+       "sync": 3,
+       "unit": "Hz",
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 2,
+       "name": "Vol",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 3,
+       "name": "Sync",
+       "kind": "toggle",
+       "min": 0,
+       "max": 1,
+       "step": 1,
+       "options": [
+        "Off",
+        "On"
+       ],
+       "default": 0,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      }
+     ]
+    },
+    {
+     "id": 67108881,
+     "name": "Flanger",
+     "source": "sonicmaster",
+     "params": [
+      {
+       "id": 0,
+       "name": "Depth",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 1,
+       "name": "Rate",
+       "kind": "range",
+       "min": 0.1,
+       "max": 10,
+       "step": 0.1,
+       "default": 0.5,
+       "sync": 4,
+       "unit": "Hz",
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 2,
+       "name": "P.Delay",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 3,
+       "name": "F.Back",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 4,
+       "name": "Sync",
+       "kind": "toggle",
+       "min": 0,
+       "max": 1,
+       "step": 1,
+       "options": [
+        "Off",
+        "On"
+       ],
+       "default": 0,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      }
+     ]
+    },
+    {
+     "id": 67108889,
+     "name": "Phaser",
+     "source": "sonicmaster",
+     "params": [
+      {
+       "id": 0,
+       "name": "Rate",
+       "kind": "range",
+       "min": 0.1,
+       "max": 10,
+       "step": 0.1,
+       "default": 0.5,
+       "sync": 1,
+       "unit": "Hz",
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 1,
+       "name": "Sync",
+       "kind": "toggle",
+       "min": 0,
+       "max": 1,
+       "step": 1,
+       "options": [
+        "Off",
+        "On"
+       ],
+       "default": 0,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      }
+     ]
+    },
+    {
+     "id": 67108895,
+     "name": "Vibe",
+     "source": "sonicmaster",
+     "params": [
+      {
+       "id": 0,
+       "name": "Depth",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 1,
+       "name": "Rate",
+       "kind": "range",
+       "min": 0.1,
+       "max": 10,
+       "step": 0.1,
+       "default": 0.5,
+       "sync": 2,
+       "unit": "Hz",
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 2,
+       "name": "Sync",
+       "kind": "toggle",
+       "min": 0,
+       "max": 1,
+       "step": 1,
+       "options": [
+        "Off",
+        "On"
+       ],
+       "default": 0,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      }
+     ]
+    },
+    {
+     "id": 67108885,
+     "name": "Vibrato",
+     "source": "sonicmaster",
+     "params": [
+      {
+       "id": 0,
+       "name": "Depth",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 1,
+       "name": "Rate",
+       "kind": "range",
+       "min": 0.1,
+       "max": 10,
+       "step": 0.1,
+       "default": 0.5,
+       "sync": 2,
+       "unit": "Hz",
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 2,
+       "name": "Sync",
+       "kind": "toggle",
+       "min": 0,
+       "max": 1,
+       "step": 1,
+       "options": [
+        "Off",
+        "On"
+       ],
+       "default": 0,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      }
+     ]
+    },
+    {
+     "id": 67108897,
+     "name": "Tremolo",
+     "source": "sonicmaster",
+     "params": [
+      {
+       "id": 0,
+       "name": "Depth",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 1,
+       "name": "Rate",
+       "kind": "range",
+       "min": 0.1,
+       "max": 10,
+       "step": 0.1,
+       "default": 0.5,
+       "sync": 2,
+       "unit": "Hz",
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 2,
+       "name": "Sync",
+       "kind": "toggle",
+       "min": 0,
+       "max": 1,
+       "step": 1,
+       "options": [
+        "Off",
+        "On"
+       ],
+       "default": 0,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      }
+     ]
+    },
+    {
+     "id": 67108902,
+     "name": "Sine Trem",
+     "source": "sonicmaster",
+     "params": [
+      {
+       "id": 0,
+       "name": "Depth",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 1,
+       "name": "Rate",
+       "kind": "range",
+       "min": 0.1,
+       "max": 10,
+       "step": 0.1,
+       "default": 0.5,
+       "sync": 3,
+       "unit": "Hz",
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 2,
+       "name": "Vol",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 3,
+       "name": "Sync",
+       "kind": "toggle",
+       "min": 0,
+       "max": 1,
+       "step": 1,
+       "options": [
+        "Off",
+        "On"
+       ],
+       "default": 0,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      }
+     ]
+    },
+    {
+     "id": 67108904,
+     "name": "Bias Trem",
+     "source": "sonicmaster",
+     "params": [
+      {
+       "id": 0,
+       "name": "Depth",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 1,
+       "name": "Rate",
+       "kind": "range",
+       "min": 0.1,
+       "max": 10,
+       "step": 0.1,
+       "default": 0.5,
+       "sync": 3,
+       "unit": "Hz",
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 2,
+       "name": "Vol",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 3,
+       "name": "Sync",
+       "kind": "toggle",
+       "min": 0,
+       "max": 1,
+       "step": 1,
+       "options": [
+        "Off",
+        "On"
+       ],
+       "default": 0,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 4,
+       "name": "Bias",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      }
+     ]
+    },
+    {
+     "id": 16777217,
+     "name": "AC G",
+     "source": "sonicmaster",
+     "params": [
+      {
+       "id": 0,
+       "name": "Body",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 1,
+       "name": "Top",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 2,
+       "name": "Vol",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 3,
+       "name": "Mode",
+       "kind": "enum",
+       "min": 0,
+       "max": 3,
+       "step": 1,
+       "options": [
+        "Standard",
+        "Jumbo",
+        "Enhanced",
+        "Piezo"
+       ],
+       "default": 2,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      }
+     ]
+    },
+    {
+     "id": 67108868,
+     "name": "Fullchor",
+     "source": "sonicmaster",
+     "params": [
+      {
+       "id": 0,
+       "name": "Depth",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 45,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true,
+       "sonicmasterDefault": 50,
+       "defaultSource": "verified-on-pedal"
+      },
+      {
+       "id": 1,
+       "name": "Rate",
+       "kind": "range",
+       "min": 0.1,
+       "max": 10,
+       "step": 0.1,
+       "default": 7,
+       "sync": 2,
+       "unit": "Hz",
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true,
+       "sonicmasterDefault": 0.5,
+       "defaultSource": "verified-on-pedal"
+      },
+      {
+       "id": 2,
+       "name": "Sync",
+       "kind": "toggle",
+       "min": 0,
+       "max": 1,
+       "step": 1,
+       "options": [
+        "Off",
+        "On"
+       ],
+       "default": 0,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      }
+     ]
+    },
+    {
+     "id": 67108892,
+     "name": "Phaser ST",
+     "source": "sonicmaster",
+     "params": [
+      {
+       "id": 0,
+       "name": "Rate",
+       "kind": "range",
+       "min": 0.1,
+       "max": 10,
+       "step": 0.1,
+       "default": 1.5,
+       "sync": 2,
+       "unit": "Hz",
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true,
+       "sonicmasterDefault": 0.5,
+       "defaultSource": "verified-on-pedal"
+      },
+      {
+       "id": 1,
+       "name": "Depth",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 2,
+       "name": "Sync",
+       "kind": "toggle",
+       "min": 0,
+       "max": 1,
+       "step": 1,
+       "options": [
+        "Off",
+        "On"
+       ],
+       "default": 0,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      }
+     ]
+    },
+    {
+     "id": 67108867,
+     "name": "Crystal Chorus",
+     "source": "sonicmaster",
+     "params": [
+      {
+       "id": 0,
+       "name": "Depth",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 1,
+       "name": "Rate",
+       "kind": "range",
+       "min": 0.1,
+       "max": 10,
+       "step": 0.1,
+       "default": 3.5,
+       "sync": 2,
+       "unit": "Hz",
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true,
+       "sonicmasterDefault": 0.5,
+       "defaultSource": "verified-on-pedal"
+      },
+      {
+       "id": 2,
+       "name": "Sync",
+       "kind": "toggle",
+       "min": 0,
+       "max": 1,
+       "step": 1,
+       "options": [
+        "Off",
+        "On"
+       ],
+       "default": 0,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      }
+     ]
+    },
+    {
+     "id": 83886088,
+     "name": "C-Wah",
+     "source": "sonicmaster",
+     "params": [
+      {
+       "id": 0,
+       "name": "Range",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 1,
+       "name": "Q",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 2,
+       "name": "Vol",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      }
+     ]
+    },
+    {
+     "id": 67108865,
+     "name": "Whirlcho",
+     "source": "sonicmaster",
+     "params": [
+      {
+       "id": 0,
+       "name": "Depth",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 25,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true,
+       "sonicmasterDefault": 50,
+       "defaultSource": "verified-on-pedal"
+      },
+      {
+       "id": 1,
+       "name": "Rate",
+       "kind": "range",
+       "min": 0.1,
+       "max": 10,
+       "step": 0.1,
+       "default": 2.8,
+       "sync": 2,
+       "unit": "Hz",
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true,
+       "sonicmasterDefault": 0.5,
+       "defaultSource": "verified-on-pedal"
+      },
+      {
+       "id": 2,
+       "name": "Sync",
+       "kind": "toggle",
+       "min": 0,
+       "max": 1,
+       "step": 1,
+       "options": [
+        "Off",
+        "On"
+       ],
+       "default": 0,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      }
+     ]
+    },
+    {
+     "id": 67108882,
+     "name": "Jet",
+     "source": "sonicmaster",
+     "params": [
+      {
+       "id": 0,
+       "name": "Depth",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 30,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true,
+       "sonicmasterDefault": 50,
+       "defaultSource": "verified-on-pedal"
+      },
+      {
+       "id": 1,
+       "name": "Rate",
+       "kind": "range",
+       "min": 0.1,
+       "max": 10,
+       "step": 0.1,
+       "default": 0.5,
+       "sync": 3,
+       "unit": "Hz",
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 2,
+       "name": "F.Back",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 3,
+       "name": "Sync",
+       "kind": "toggle",
+       "min": 0,
+       "max": 1,
+       "step": 1,
+       "options": [
+        "Off",
+        "On"
+       ],
+       "default": 0,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      }
+     ]
+    },
+    {
+     "id": 67108884,
+     "name": "Flanser",
+     "source": "sonicmaster",
+     "params": [
+      {
+       "id": 0,
+       "name": "Rate",
+       "kind": "range",
+       "min": 0.1,
+       "max": 10,
+       "step": 0.1,
+       "default": 5,
+       "sync": 3,
+       "unit": "Hz",
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true,
+       "sonicmasterDefault": 0.5,
+       "defaultSource": "verified-on-pedal"
+      },
+      {
+       "id": 1,
+       "name": "F-Depth",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 40,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true,
+       "sonicmasterDefault": 50,
+       "defaultSource": "verified-on-pedal"
+      },
+      {
+       "id": 2,
+       "name": "P-Depth",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 40,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true,
+       "sonicmasterDefault": 50,
+       "defaultSource": "verified-on-pedal"
+      },
+      {
+       "id": 3,
+       "name": "Sync",
+       "kind": "toggle",
+       "min": 0,
+       "max": 1,
+       "step": 1,
+       "options": [
+        "Off",
+        "On"
+       ],
+       "default": 0,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      }
+     ]
+    },
+    {
+     "id": 67108890,
+     "name": "Phaser M",
+     "source": "sonicmaster",
+     "params": [
+      {
+       "id": 0,
+       "name": "Rate",
+       "kind": "range",
+       "min": 0.1,
+       "max": 10,
+       "step": 0.1,
+       "default": 2,
+       "sync": 3,
+       "unit": "Hz",
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true,
+       "sonicmasterDefault": 0.5,
+       "defaultSource": "verified-on-pedal"
+      },
+      {
+       "id": 1,
+       "name": "Depth",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 72,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true,
+       "sonicmasterDefault": 50,
+       "defaultSource": "verified-on-pedal"
+      },
+      {
+       "id": 2,
+       "name": "F.Back",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 3,
+       "name": "Sync",
+       "kind": "toggle",
+       "min": 0,
+       "max": 1,
+       "step": 1,
+       "options": [
+        "Off",
+        "On"
+       ],
+       "default": 0,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      }
+     ]
+    },
+    {
+     "id": 67108887,
+     "name": "Vibrato ST",
+     "source": "sonicmaster",
+     "params": [
+      {
+       "id": 0,
+       "name": "Depth",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 70,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true,
+       "sonicmasterDefault": 50,
+       "defaultSource": "verified-on-pedal"
+      },
+      {
+       "id": 1,
+       "name": "Rate",
+       "kind": "range",
+       "min": 0.1,
+       "max": 10,
+       "step": 0.1,
+       "default": 2.5,
+       "sync": 2,
+       "unit": "Hz",
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true,
+       "sonicmasterDefault": 0.5,
+       "defaultSource": "verified-on-pedal"
+      },
+      {
+       "id": 2,
+       "name": "Sync",
+       "kind": "toggle",
+       "min": 0,
+       "max": 1,
+       "step": 1,
+       "options": [
+        "Off",
+        "On"
+       ],
+       "default": 0,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      }
+     ]
+    },
+    {
+     "id": 67108891,
+     "name": "BBD Phaser",
+     "source": "sonicmaster",
+     "params": [
+      {
+       "id": 0,
+       "name": "Rate",
+       "kind": "range",
+       "min": 0.1,
+       "max": 10,
+       "step": 0.1,
+       "default": 2,
+       "sync": 2,
+       "unit": "Hz",
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true,
+       "sonicmasterDefault": 0.5,
+       "defaultSource": "verified-on-pedal"
+      },
+      {
+       "id": 1,
+       "name": "Depth",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 70,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true,
+       "sonicmasterDefault": 50,
+       "defaultSource": "verified-on-pedal"
+      },
+      {
+       "id": 2,
+       "name": "Sync",
+       "kind": "toggle",
+       "min": 0,
+       "max": 1,
+       "step": 1,
+       "options": [
+        "Off",
+        "On"
+       ],
+       "default": 0,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      }
+     ]
+    },
+    {
+     "id": 67108886,
+     "name": "Lofi Vibrato",
+     "source": "sonicmaster",
+     "params": [
+      {
+       "id": 0,
+       "name": "Depth",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 40,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true,
+       "sonicmasterDefault": 50,
+       "defaultSource": "verified-on-pedal"
+      },
+      {
+       "id": 1,
+       "name": "Rate",
+       "kind": "range",
+       "min": 0.1,
+       "max": 10,
+       "step": 0.1,
+       "default": 5,
+       "sync": 2,
+       "unit": "Hz",
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true,
+       "sonicmasterDefault": 0.5,
+       "defaultSource": "verified-on-pedal"
+      },
+      {
+       "id": 2,
+       "name": "Sync",
+       "kind": "toggle",
+       "min": 0,
+       "max": 1,
+       "step": 1,
+       "options": [
+        "Off",
+        "On"
+       ],
+       "default": 0,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      }
+     ]
+    },
+    {
+     "id": 67108883,
+     "name": "Flanger ST",
+     "source": "sonicmaster",
+     "params": [
+      {
+       "id": 0,
+       "name": "Depth",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 30,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true,
+       "sonicmasterDefault": 50,
+       "defaultSource": "verified-on-pedal"
+      },
+      {
+       "id": 1,
+       "name": "Rate",
+       "kind": "range",
+       "min": 0.1,
+       "max": 10,
+       "step": 0.1,
+       "default": 1,
+       "sync": 5,
+       "unit": "Hz",
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true,
+       "sonicmasterDefault": 0.5,
+       "defaultSource": "verified-on-pedal"
+      },
+      {
+       "id": 2,
+       "name": "P.Delay",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 3,
+       "name": "F.Back",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 4,
+       "name": "Vol",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 5,
+       "name": "Sync",
+       "kind": "toggle",
+       "min": 0,
+       "max": 1,
+       "step": 1,
+       "options": [
+        "Off",
+        "On"
+       ],
+       "default": 0,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "name": "DRV",
+   "effects": [
+    {
+     "id": 50331648,
+     "name": "Scream",
+     "source": "sonicmaster",
+     "params": [
+      {
+       "id": 0,
+       "name": "Gain",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 40,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 1,
+       "name": "Tone",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 70,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 2,
+       "name": "Vol",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      }
+     ],
+     "idSource": "verified-on-pedal"
+    },
+    {
+     "id": 50331650,
+     "name": "Butter OD",
+     "source": "sonicmaster",
+     "params": [
+      {
+       "id": 0,
+       "name": "Gain",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 40,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 1,
+       "name": "Vol",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      }
+     ]
+    },
+    {
+     "id": 50331690,
+     "name": "JP Dist",
+     "source": "sonicmaster",
+     "params": [
+      {
+       "id": 0,
+       "name": "Gain",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 1,
+       "name": "Tone",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 2,
+       "name": "Vol",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      }
+     ]
+    },
+    {
+     "id": 50331696,
+     "name": "Shark",
+     "source": "sonicmaster",
+     "params": [
+      {
+       "id": 0,
+       "name": "Gain",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 1,
+       "name": "Tone",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 2,
+       "name": "Vol",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      }
+     ]
+    },
+    {
+     "id": 50331691,
+     "name": "Dark Mouse",
+     "source": "sonicmaster",
+     "params": [
+      {
+       "id": 0,
+       "name": "Gain",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 1,
+       "name": "Filter",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 2,
+       "name": "Vol",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      }
+     ]
+    },
+    {
+     "id": 50331682,
+     "name": "Grey Fuzz",
+     "source": "sonicmaster",
+     "params": [
+      {
+       "id": 0,
+       "name": "Fuzz",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 1,
+       "name": "Vol",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      }
+     ]
+    },
+    {
+     "id": 50331684,
+     "name": "Red Fuzz",
+     "source": "sonicmaster",
+     "params": [
+      {
+       "id": 0,
+       "name": "Fuzz",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 1,
+       "name": "Vol",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      }
+     ]
+    },
+    {
+     "id": 50331712,
+     "name": "Bass Drive",
+     "source": "sonicmaster",
+     "params": [
+      {
+       "id": 0,
+       "name": "Gain",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 1,
+       "name": "Blend",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 2,
+       "name": "Vol",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 3,
+       "name": "Bass",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 4,
+       "name": "Treble",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "name": "AMP",
+   "effects": [
+    {
+     "id": 117440513,
+     "name": "TWD Deluxe",
+     "source": "sonicmaster",
+     "params": [
+      {
+       "id": 0,
+       "name": "Gain",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 30,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 1,
+       "name": "Tone",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 2,
+       "name": "Vol",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      }
+     ]
+    },
+    {
+     "id": 117440515,
+     "name": "B-Man N",
+     "source": "sonicmaster",
+     "params": [
+      {
+       "id": 0,
+       "name": "Gain",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 30,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 1,
+       "name": "Pres",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 2,
+       "name": "Vol",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 3,
+       "name": "Bass",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 4,
+       "name": "Middle",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 5,
+       "name": "Treble",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      }
+     ]
+    },
+    {
+     "id": 117440516,
+     "name": "Dark Twin",
+     "source": "sonicmaster",
+     "params": [
+      {
+       "id": 0,
+       "name": "Gain",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 35,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 1,
+       "name": "Vol",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 2,
+       "name": "Bass",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 3,
+       "name": "Middle",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 40,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 4,
+       "name": "Treble",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 60,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 5,
+       "name": "Bright",
+       "kind": "toggle",
+       "min": 0,
+       "max": 1,
+       "step": 1,
+       "options": [
+        "Off",
+        "On"
+       ],
+       "default": 1,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      }
+     ]
+    },
+    {
+     "id": 117440529,
+     "name": "Voks 30N",
+     "source": "sonicmaster",
+     "params": [
+      {
+       "id": 0,
+       "name": "Gain",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 30,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 1,
+       "name": "Tone Cut",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 2,
+       "name": "Vol",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 3,
+       "name": "Bright",
+       "kind": "toggle",
+       "min": 0,
+       "max": 1,
+       "step": 1,
+       "options": [
+        "Off",
+        "On"
+       ],
+       "default": 0,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      }
+     ]
+    },
+    {
+     "id": 117440532,
+     "name": "Jazz 120",
+     "source": "sonicmaster",
+     "params": [
+      {
+       "id": 0,
+       "name": "Vol",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 1,
+       "name": "Bass",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 2,
+       "name": "Middle",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 3,
+       "name": "Treble",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 4,
+       "name": "Bright",
+       "kind": "toggle",
+       "min": 0,
+       "max": 1,
+       "step": 1,
+       "options": [
+        "Off",
+        "On"
+       ],
+       "default": 0,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      }
+     ]
+    },
+    {
+     "id": 117440554,
+     "name": "Brit 45",
+     "source": "sonicmaster",
+     "params": [
+      {
+       "id": 0,
+       "name": "Gain",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 25,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 1,
+       "name": "Pres",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 65,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 2,
+       "name": "Vol",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 3,
+       "name": "Bass",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 45,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 4,
+       "name": "Middle",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 5,
+       "name": "Treble",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 65,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      }
+     ]
+    },
+    {
+     "id": 117440559,
+     "name": "Brit 50JP",
+     "source": "sonicmaster",
+     "params": [
+      {
+       "id": 0,
+       "name": "Gain 1",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 40,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 1,
+       "name": "Pres",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 2,
+       "name": "Vol",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 3,
+       "name": "Bass",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 4,
+       "name": "Middle",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 5,
+       "name": "Treble",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 6,
+       "name": "Gain 2",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      }
+     ]
+    },
+    {
+     "id": 117440565,
+     "name": "Brit 800",
+     "source": "sonicmaster",
+     "params": [
+      {
+       "id": 0,
+       "name": "Gain",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 1,
+       "name": "Pres",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 2,
+       "name": "Vol",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 3,
+       "name": "Bass",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 4,
+       "name": "Middle",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 5,
+       "name": "Treble",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      }
+     ]
+    },
+    {
+     "id": 117440548,
+     "name": "B-Man B",
+     "source": "sonicmaster",
+     "params": [
+      {
+       "id": 0,
+       "name": "Gain",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 35,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 1,
+       "name": "Pres",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 2,
+       "name": "Vol",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 3,
+       "name": "Bass",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 4,
+       "name": "Middle",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 5,
+       "name": "Treble",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      }
+     ]
+    },
+    {
+     "id": 117440551,
+     "name": "Voks 30TB",
+     "source": "sonicmaster",
+     "params": [
+      {
+       "id": 0,
+       "name": "Gain",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 30,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 1,
+       "name": "Tone Cut",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 2,
+       "name": "Vol",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 3,
+       "name": "Bass",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 4,
+       "name": "Treble",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 5,
+       "name": "Char",
+       "kind": "enum",
+       "min": 0,
+       "max": 1,
+       "step": 1,
+       "options": [
+        "Cool",
+        "Hot"
+       ],
+       "default": 0,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      }
+     ]
+    },
+    {
+     "id": 117440583,
+     "name": "Sol 100 OD",
+     "source": "sonicmaster",
+     "params": [
+      {
+       "id": 0,
+       "name": "Gain",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 1,
+       "name": "Pres",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 2,
+       "name": "Vol",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 3,
+       "name": "Bass",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 4,
+       "name": "Middle",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 5,
+       "name": "Treble",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      }
+     ]
+    },
+    {
+     "id": 117440613,
+     "name": "Dizzy VH",
+     "source": "sonicmaster",
+     "params": [
+      {
+       "id": 0,
+       "name": "Gain",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 1,
+       "name": "Pres",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 2,
+       "name": "Vol",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 3,
+       "name": "Bass",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 4,
+       "name": "Middle",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 5,
+       "name": "Treble",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      }
+     ]
+    },
+    {
+     "id": 117440607,
+     "name": "Eng 120",
+     "source": "sonicmaster",
+     "params": [
+      {
+       "id": 0,
+       "name": "Gain",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 1,
+       "name": "Pres",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 2,
+       "name": "Vol",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 3,
+       "name": "Bass",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 4,
+       "name": "Middle",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 5,
+       "name": "Treble",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      }
+     ]
+    },
+    {
+     "id": 117440602,
+     "name": "Halen 51",
+     "source": "sonicmaster",
+     "params": [
+      {
+       "id": 0,
+       "name": "Gain",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 1,
+       "name": "Vol",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 2,
+       "name": "Bass",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 3,
+       "name": "Middle",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 4,
+       "name": "Treble",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 6,
+       "name": "Pres",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      }
+     ]
+    },
+    {
+     "id": 117440601,
+     "name": "Sol 100 LD",
+     "source": "sonicmaster",
+     "params": [
+      {
+       "id": 0,
+       "name": "Gain",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 1,
+       "name": "Pres",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 2,
+       "name": "Vol",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 3,
+       "name": "Bass",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 4,
+       "name": "Middle",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 5,
+       "name": "Treble",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      }
+     ]
+    },
+    {
+     "id": 117440616,
+     "name": "Calif DualV",
+     "source": "sonicmaster",
+     "params": [
+      {
+       "id": 0,
+       "name": "Gain",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 1,
+       "name": "Pres",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 2,
+       "name": "Vol",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 3,
+       "name": "Bass",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 4,
+       "name": "Middle",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 5,
+       "name": "Treble",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      }
+     ]
+    },
+    {
+     "id": 117440617,
+     "name": "Calif DualM",
+     "source": "sonicmaster",
+     "params": [
+      {
+       "id": 0,
+       "name": "Gain",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 1,
+       "name": "Pres",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 2,
+       "name": "Vol",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 3,
+       "name": "Bass",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 4,
+       "name": "Middle",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 5,
+       "name": "Treble",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      }
+     ]
+    },
+    {
+     "id": 117440611,
+     "name": "Eng Power",
+     "source": "sonicmaster",
+     "params": [
+      {
+       "id": 0,
+       "name": "Gain",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 1,
+       "name": "Pres",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 2,
+       "name": "Vol",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 3,
+       "name": "Bass",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 4,
+       "name": "Middle",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 5,
+       "name": "Treble",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      }
+     ]
+    },
+    {
+     "id": 117440605,
+     "name": "Flyman B1+",
+     "source": "sonicmaster",
+     "params": [
+      {
+       "id": 0,
+       "name": "Gain",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 1,
+       "name": "Pres",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 2,
+       "name": "Vol",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 3,
+       "name": "Bass",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 4,
+       "name": "Middle",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 5,
+       "name": "Treble",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      }
+     ]
+    },
+    {
+     "id": 117440621,
+     "name": "Bog XT V",
+     "source": "sonicmaster",
+     "params": [
+      {
+       "id": 0,
+       "name": "Gain",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 1,
+       "name": "Pres",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 2,
+       "name": "Vol",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 3,
+       "name": "Bass",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 4,
+       "name": "Middle",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 5,
+       "name": "Treble",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      }
+     ]
+    },
+    {
+     "id": 117440627,
+     "name": "A BassVT",
+     "source": "sonicmaster",
+     "params": [
+      {
+       "id": 0,
+       "name": "Gain",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 1,
+       "name": "Bass",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 2,
+       "name": "Middle",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 3,
+       "name": "MidFreq",
+       "kind": "enum",
+       "min": 0,
+       "max": 4,
+       "step": 1,
+       "options": [
+        "220Hz",
+        "450Hz",
+        "800Hz",
+        "1.6kHz",
+        "3kHz"
+       ],
+       "default": 1,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 4,
+       "name": "Treble",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 5,
+       "name": "Vol",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      }
+     ]
+    },
+    {
+     "id": 117440629,
+     "name": "Voks Bass",
+     "source": "sonicmaster",
+     "params": [
+      {
+       "id": 0,
+       "name": "Vol",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 1,
+       "name": "Bass",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 2,
+       "name": "Treble",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      }
+     ]
+    },
+    {
+     "id": 117440539,
+     "name": "Doctor CL",
+     "source": "sonicmaster",
+     "params": [
+      {
+       "id": 0,
+       "name": "Gain",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true,
+       "sonicmasterDefault": 30,
+       "defaultSource": "verified-on-pedal"
+      },
+      {
+       "id": 1,
+       "name": "Pres",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 2,
+       "name": "Vol",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 3,
+       "name": "Bass",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 4,
+       "name": "Middle",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 5,
+       "name": "Treble",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      }
+     ]
+    },
+    {
+     "id": 117440576,
+     "name": "Flyman B1",
+     "source": "sonicmaster",
+     "params": [
+      {
+       "id": 0,
+       "name": "Gain",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 1,
+       "name": "Pres",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 2,
+       "name": "Vol",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 3,
+       "name": "Bass",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 4,
+       "name": "Middle",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 5,
+       "name": "Treble",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      }
+     ]
+    },
+    {
+     "id": 117440569,
+     "name": "Calif IIC+",
+     "source": "sonicmaster",
+     "params": [
+      {
+       "id": 0,
+       "name": "Gain",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true,
+       "sonicmasterDefault": 30,
+       "defaultSource": "verified-on-pedal"
+      },
+      {
+       "id": 1,
+       "name": "Pres",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 2,
+       "name": "Vol",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 3,
+       "name": "Bass",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 4,
+       "name": "Middle",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 5,
+       "name": "Treble",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      }
+     ]
+    },
+    {
+     "id": 117440552,
+     "name": "Supero 2 OD",
+     "source": "sonicmaster",
+     "params": [
+      {
+       "id": 0,
+       "name": "Gain1",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 1,
+       "name": "Tone1",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 3,
+       "name": "Gain2",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 4,
+       "name": "Tone2",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 5,
+       "name": "Vol",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      }
+     ]
+    },
+    {
+     "id": 117440538,
+     "name": "Bog SV CL",
+     "source": "sonicmaster",
+     "params": [
+      {
+       "id": 0,
+       "name": "Gain",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true,
+       "sonicmasterDefault": 30,
+       "defaultSource": "verified-on-pedal"
+      },
+      {
+       "id": 1,
+       "name": "Pres",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 2,
+       "name": "Vol",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 3,
+       "name": "Bass",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 4,
+       "name": "Middle",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 5,
+       "name": "Treble",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      }
+     ]
+    },
+    {
+     "id": 117440622,
+     "name": "Bog XT M",
+     "source": "sonicmaster",
+     "params": [
+      {
+       "id": 0,
+       "name": "Gain",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true,
+       "sonicmasterDefault": 30,
+       "defaultSource": "verified-on-pedal"
+      },
+      {
+       "id": 1,
+       "name": "Pres",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 2,
+       "name": "Vol",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 3,
+       "name": "Bass",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 4,
+       "name": "Middle",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 5,
+       "name": "Treble",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      }
+     ]
+    },
+    {
+     "id": 117440533,
+     "name": "Superb CL",
+     "source": "sonicmaster",
+     "params": [
+      {
+       "id": 0,
+       "name": "Gain",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true,
+       "sonicmasterDefault": 30,
+       "defaultSource": "verified-on-pedal"
+      },
+      {
+       "id": 1,
+       "name": "Pres",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 2,
+       "name": "Vol",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 3,
+       "name": "Bass",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 4,
+       "name": "Middle",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 5,
+       "name": "Treble",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      }
+     ]
+    },
+    {
+     "id": 117440590,
+     "name": "Brit 900",
+     "source": "sonicmaster",
+     "params": [
+      {
+       "id": 0,
+       "name": "Gain",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true,
+       "sonicmasterDefault": 30,
+       "defaultSource": "verified-on-pedal"
+      },
+      {
+       "id": 1,
+       "name": "Pres",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 2,
+       "name": "Vol",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 3,
+       "name": "Bass",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 4,
+       "name": "Middle",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 5,
+       "name": "Treble",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      }
+     ]
+    },
+    {
+     "id": 117440537,
+     "name": "Calif Star CL",
+     "source": "sonicmaster",
+     "params": [
+      {
+       "id": 0,
+       "name": "Gain",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true,
+       "sonicmasterDefault": 30,
+       "defaultSource": "verified-on-pedal"
+      },
+      {
+       "id": 1,
+       "name": "Pres",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 2,
+       "name": "Vol",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 3,
+       "name": "Bass",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 4,
+       "name": "Middle",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 5,
+       "name": "Treble",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      }
+     ]
+    },
+    {
+     "id": 117440618,
+     "name": "Dizzy VH+",
+     "source": "sonicmaster",
+     "params": [
+      {
+       "id": 0,
+       "name": "Gain",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true,
+       "sonicmasterDefault": 30,
+       "defaultSource": "verified-on-pedal"
+      },
+      {
+       "id": 1,
+       "name": "Pres",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 2,
+       "name": "Vol",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 3,
+       "name": "Bass",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 4,
+       "name": "Middle",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 5,
+       "name": "Treble",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      }
+     ]
+    },
+    {
+     "id": 117440631,
+     "name": "Calif Bass",
+     "source": "sonicmaster",
+     "params": [
+      {
+       "id": 0,
+       "name": "Gain",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 2,
+       "name": "Vol",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 3,
+       "name": "Bass",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 4,
+       "name": "Middle",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 5,
+       "name": "Treble",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      }
+     ]
+    },
+    {
+     "id": 117440597,
+     "name": "Calif IV LD",
+     "source": "sonicmaster",
+     "params": [
+      {
+       "id": 0,
+       "name": "Gain",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true,
+       "sonicmasterDefault": 30,
+       "defaultSource": "verified-on-pedal"
+      },
+      {
+       "id": 1,
+       "name": "Pres",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 2,
+       "name": "Vol",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 3,
+       "name": "Bass",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 4,
+       "name": "Middle",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 5,
+       "name": "Treble",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      }
+     ]
+    },
+    {
+     "id": 117440595,
+     "name": "Tanger R100",
+     "source": "sonicmaster",
+     "params": [
+      {
+       "id": 0,
+       "name": "Gain",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 2,
+       "name": "Vol",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 3,
+       "name": "Bass",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 4,
+       "name": "Middle",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 5,
+       "name": "Treble",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      }
+     ]
+    },
+    {
+     "id": 117440557,
+     "name": "Brit 50",
+     "source": "sonicmaster",
+     "params": [
+      {
+       "id": 0,
+       "name": "Gain",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 40,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true,
+       "sonicmasterDefault": 30,
+       "defaultSource": "verified-on-pedal"
+      },
+      {
+       "id": 1,
+       "name": "Pres",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 2,
+       "name": "Vol",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 3,
+       "name": "Bass",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 4,
+       "name": "Middle",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 5,
+       "name": "Treble",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      }
+     ]
+    },
+    {
+     "id": 117440584,
+     "name": "Superb OD",
+     "source": "sonicmaster",
+     "params": [
+      {
+       "id": 0,
+       "name": "Gain",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true,
+       "sonicmasterDefault": 30,
+       "defaultSource": "verified-on-pedal"
+      },
+      {
+       "id": 1,
+       "name": "Pres",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 2,
+       "name": "Vol",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 3,
+       "name": "Bass",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 4,
+       "name": "Middle",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 5,
+       "name": "Treble",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      }
+     ]
+    },
+    {
+     "id": 117440585,
+     "name": "Doctor OD",
+     "source": "sonicmaster",
+     "params": [
+      {
+       "id": 0,
+       "name": "Gain",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true,
+       "sonicmasterDefault": 30,
+       "defaultSource": "verified-on-pedal"
+      },
+      {
+       "id": 1,
+       "name": "Pres",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 2,
+       "name": "Vol",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 3,
+       "name": "Bass",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 4,
+       "name": "Middle",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 5,
+       "name": "Treble",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "name": "IR",
+   "effects": [
+    {
+     "id": 167772161,
+     "name": "TWD 1x8",
+     "source": "sonicmaster",
+     "params": [
+      {
+       "id": 0,
+       "name": "Vol",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      }
+     ]
+    },
+    {
+     "id": 167772164,
+     "name": "Viblux 1x12",
+     "source": "sonicmaster",
+     "params": [
+      {
+       "id": 0,
+       "name": "Vol",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      }
+     ]
+    },
+    {
+     "id": 167772168,
+     "name": "Voks 1x12",
+     "source": "sonicmaster",
+     "params": [
+      {
+       "id": 0,
+       "name": "Vol",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      }
+     ]
+    },
+    {
+     "id": 167772187,
+     "name": "TWD 2x12",
+     "source": "sonicmaster",
+     "params": [
+      {
+       "id": 0,
+       "name": "Vol",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      }
+     ]
+    },
+    {
+     "id": 167772178,
+     "name": "Double 2x12",
+     "source": "sonicmaster",
+     "params": [
+      {
+       "id": 0,
+       "name": "Vol",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      }
+     ]
+    },
+    {
+     "id": 167772185,
+     "name": "Star 2x12",
+     "source": "sonicmaster",
+     "params": [
+      {
+       "id": 0,
+       "name": "Vol",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      }
+     ]
+    },
+    {
+     "id": 167772177,
+     "name": "Jazz 2x12",
+     "source": "sonicmaster",
+     "params": [
+      {
+       "id": 0,
+       "name": "Vol",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      }
+     ]
+    },
+    {
+     "id": 167772179,
+     "name": "BritGN 2x12",
+     "source": "sonicmaster",
+     "params": [
+      {
+       "id": 0,
+       "name": "Vol",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      }
+     ]
+    },
+    {
+     "id": 167772194,
+     "name": "BritGN 4x12",
+     "source": "sonicmaster",
+     "params": [
+      {
+       "id": 0,
+       "name": "Vol",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      }
+     ]
+    },
+    {
+     "id": 167772199,
+     "name": "Bog 4x12",
+     "source": "sonicmaster",
+     "params": [
+      {
+       "id": 0,
+       "name": "Vol",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      }
+     ]
+    },
+    {
+     "id": 167772206,
+     "name": "Dizzy 4x12",
+     "source": "sonicmaster",
+     "params": [
+      {
+       "id": 0,
+       "name": "Vol",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      }
+     ]
+    },
+    {
+     "id": 167772192,
+     "name": "Halen 4x12",
+     "source": "sonicmaster",
+     "params": [
+      {
+       "id": 0,
+       "name": "Vol",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      }
+     ]
+    },
+    {
+     "id": 167772200,
+     "name": "Sol 4x12",
+     "source": "sonicmaster",
+     "params": [
+      {
+       "id": 0,
+       "name": "Vol",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      }
+     ]
+    },
+    {
+     "id": 167772196,
+     "name": "Dual 4x12",
+     "source": "sonicmaster",
+     "params": [
+      {
+       "id": 0,
+       "name": "Vol",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      }
+     ]
+    },
+    {
+     "id": 168820736,
+     "name": "User IR 1",
+     "source": "sonicmaster",
+     "params": [
+      {
+       "id": 0,
+       "name": "Vol",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      }
+     ]
+    },
+    {
+     "id": 168820737,
+     "name": "User IR 2",
+     "source": "sonicmaster",
+     "params": [
+      {
+       "id": 0,
+       "name": "Vol",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      }
+     ]
+    },
+    {
+     "id": 168820738,
+     "name": "User IR 3",
+     "source": "sonicmaster",
+     "params": [
+      {
+       "id": 0,
+       "name": "Vol",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      }
+     ]
+    },
+    {
+     "id": 168820739,
+     "name": "User IR 4",
+     "source": "sonicmaster",
+     "params": [
+      {
+       "id": 0,
+       "name": "Vol",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      }
+     ]
+    },
+    {
+     "id": 168820740,
+     "name": "User IR 5",
+     "source": "sonicmaster",
+     "params": [
+      {
+       "id": 0,
+       "name": "Vol",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      }
+     ]
+    },
+    {
+     "id": 167772190,
+     "name": "Bass 4x10",
+     "source": "sonicmaster",
+     "params": [
+      {
+       "id": 0,
+       "name": "Vol",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "name": "EQ",
+   "effects": [
+    {
+     "id": 16777269,
+     "name": "GT EQ 1",
+     "source": "sonicmaster",
+     "params": [
+      {
+       "id": 0,
+       "name": "125Hz",
+       "kind": "range",
+       "min": -50,
+       "max": 50,
+       "step": 1,
+       "centered": true,
+       "default": 0,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 1,
+       "name": "400Hz",
+       "kind": "range",
+       "min": -50,
+       "max": 50,
+       "step": 1,
+       "centered": true,
+       "default": 0,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 2,
+       "name": "800Hz",
+       "kind": "range",
+       "min": -50,
+       "max": 50,
+       "step": 1,
+       "centered": true,
+       "default": 0,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 3,
+       "name": "1.6kHz",
+       "kind": "range",
+       "min": -50,
+       "max": 50,
+       "step": 1,
+       "centered": true,
+       "default": 0,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 4,
+       "name": "4kHz",
+       "kind": "range",
+       "min": -50,
+       "max": 50,
+       "step": 1,
+       "centered": true,
+       "default": 0,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 5,
+       "name": "Vol",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      }
+     ]
+    },
+    {
+     "id": 16777270,
+     "name": "GT EQ 2",
+     "source": "sonicmaster",
+     "params": [
+      {
+       "id": 0,
+       "name": "100Hz",
+       "kind": "range",
+       "min": -50,
+       "max": 50,
+       "step": 1,
+       "centered": true,
+       "default": 0,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 1,
+       "name": "500Hz",
+       "kind": "range",
+       "min": -50,
+       "max": 50,
+       "step": 1,
+       "centered": true,
+       "default": 0,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 2,
+       "name": "1kHz",
+       "kind": "range",
+       "min": -50,
+       "max": 50,
+       "step": 1,
+       "centered": true,
+       "default": 0,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 3,
+       "name": "3kHz",
+       "kind": "range",
+       "min": -50,
+       "max": 50,
+       "step": 1,
+       "centered": true,
+       "default": 0,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 4,
+       "name": "6kHz",
+       "kind": "range",
+       "min": -50,
+       "max": 50,
+       "step": 1,
+       "centered": true,
+       "default": 0,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 5,
+       "name": "Vol",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      }
+     ]
+    },
+    {
+     "id": 16777274,
+     "name": "Bass EQ",
+     "source": "sonicmaster",
+     "params": [
+      {
+       "id": 0,
+       "name": "50Hz",
+       "kind": "range",
+       "min": -50,
+       "max": 50,
+       "step": 1,
+       "centered": true,
+       "default": 0,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 1,
+       "name": "120Hz",
+       "kind": "range",
+       "min": -50,
+       "max": 50,
+       "step": 1,
+       "centered": true,
+       "default": 0,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 2,
+       "name": "400Hz",
+       "kind": "range",
+       "min": -50,
+       "max": 50,
+       "step": 1,
+       "centered": true,
+       "default": 0,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 3,
+       "name": "800Hz",
+       "kind": "range",
+       "min": -50,
+       "max": 50,
+       "step": 1,
+       "centered": true,
+       "default": 0,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 4,
+       "name": "4.5kHz",
+       "kind": "range",
+       "min": -50,
+       "max": 50,
+       "step": 1,
+       "centered": true,
+       "default": 0,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 5,
+       "name": "Vol",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "name": "FX2",
+   "effects": [
+    {
+     "id": 0,
+     "name": "COMP 1",
+     "source": "sonicmaster",
+     "params": [
+      {
+       "id": 0,
+       "name": "Sustain",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 20,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 1,
+       "name": "Vol",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      }
+     ]
+    },
+    {
+     "id": 1,
+     "name": "COMP 2",
+     "source": "sonicmaster",
+     "params": [
+      {
+       "id": 0,
+       "name": "Sustain",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 20,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 1,
+       "name": "Attack",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 60,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 2,
+       "name": "Vol",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 3,
+       "name": "Clip",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 10,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      }
+     ]
+    },
+    {
+     "id": 16777231,
+     "name": "Touch Wah",
+     "source": "sonicmaster",
+     "params": [
+      {
+       "id": 0,
+       "name": "Sense",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 1,
+       "name": "Range",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 2,
+       "name": "Q",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 3,
+       "name": "Mix",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 4,
+       "name": "Mode",
+       "kind": "enum",
+       "min": 0,
+       "max": 1,
+       "step": 1,
+       "options": [
+        "Guitar",
+        "Bass"
+       ],
+       "default": 0,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      }
+     ]
+    },
+    {
+     "id": 16777237,
+     "name": "Auto Wah",
+     "source": "sonicmaster",
+     "params": [
+      {
+       "id": 0,
+       "name": "Depth",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 1,
+       "name": "Rate",
+       "kind": "range",
+       "min": 0.1,
+       "max": 10,
+       "step": 0.1,
+       "default": 0.5,
+       "sync": 6,
+       "unit": "Hz",
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 2,
+       "name": "Vol",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 3,
+       "name": "Low",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 25,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 4,
+       "name": "Q",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 70,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 5,
+       "name": "High",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 60,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 6,
+       "name": "Sync",
+       "kind": "toggle",
+       "min": 0,
+       "max": 1,
+       "step": 1,
+       "options": [
+        "Off",
+        "On"
+       ],
+       "default": 0,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      }
+     ]
+    },
+    {
+     "id": 26,
+     "name": "Boost",
+     "source": "sonicmaster",
+     "params": [
+      {
+       "id": 0,
+       "name": "Gain",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 20,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 1,
+       "name": "+3dB",
+       "kind": "toggle",
+       "min": 0,
+       "max": 1,
+       "step": 1,
+       "options": [
+        "Off",
+        "On"
+       ],
+       "default": 1,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 2,
+       "name": "Bright",
+       "kind": "toggle",
+       "min": 0,
+       "max": 1,
+       "step": 1,
+       "options": [
+        "Off",
+        "On"
+       ],
+       "default": 1,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      }
+     ]
+    },
+    {
+     "id": 67108864,
+     "name": "A-Chorus",
+     "source": "sonicmaster",
+     "params": [
+      {
+       "id": 0,
+       "name": "Depth",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 1,
+       "name": "Rate",
+       "kind": "range",
+       "min": 0.1,
+       "max": 10,
+       "step": 0.1,
+       "default": 0.5,
+       "sync": 3,
+       "unit": "Hz",
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 2,
+       "name": "Tone",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 3,
+       "name": "Sync",
+       "kind": "toggle",
+       "min": 0,
+       "max": 1,
+       "step": 1,
+       "options": [
+        "Off",
+        "On"
+       ],
+       "default": 0,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      }
+     ]
+    },
+    {
+     "id": 67108872,
+     "name": "B-Chorus",
+     "source": "sonicmaster",
+     "params": [
+      {
+       "id": 0,
+       "name": "Depth",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 1,
+       "name": "Rate",
+       "kind": "range",
+       "min": 0.1,
+       "max": 10,
+       "step": 0.1,
+       "default": 0.5,
+       "sync": 3,
+       "unit": "Hz",
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 2,
+       "name": "Vol",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 3,
+       "name": "Sync",
+       "kind": "toggle",
+       "min": 0,
+       "max": 1,
+       "step": 1,
+       "options": [
+        "Off",
+        "On"
+       ],
+       "default": 0,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      }
+     ]
+    },
+    {
+     "id": 67108881,
+     "name": "Flanger",
+     "source": "sonicmaster",
+     "params": [
+      {
+       "id": 0,
+       "name": "Depth",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 1,
+       "name": "Rate",
+       "kind": "range",
+       "min": 0.1,
+       "max": 10,
+       "step": 0.1,
+       "default": 0.5,
+       "sync": 4,
+       "unit": "Hz",
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 2,
+       "name": "P.Delay",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 3,
+       "name": "F.Back",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 4,
+       "name": "Sync",
+       "kind": "toggle",
+       "min": 0,
+       "max": 1,
+       "step": 1,
+       "options": [
+        "Off",
+        "On"
+       ],
+       "default": 0,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      }
+     ]
+    },
+    {
+     "id": 67108889,
+     "name": "Phaser",
+     "source": "sonicmaster",
+     "params": [
+      {
+       "id": 0,
+       "name": "Rate",
+       "kind": "range",
+       "min": 0.1,
+       "max": 10,
+       "step": 0.1,
+       "default": 0.5,
+       "sync": 1,
+       "unit": "Hz",
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 1,
+       "name": "Sync",
+       "kind": "toggle",
+       "min": 0,
+       "max": 1,
+       "step": 1,
+       "options": [
+        "Off",
+        "On"
+       ],
+       "default": 0,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      }
+     ]
+    },
+    {
+     "id": 67108895,
+     "name": "Vibe",
+     "source": "sonicmaster",
+     "params": [
+      {
+       "id": 0,
+       "name": "Depth",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 1,
+       "name": "Rate",
+       "kind": "range",
+       "min": 0.1,
+       "max": 10,
+       "step": 0.1,
+       "default": 0.5,
+       "sync": 2,
+       "unit": "Hz",
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 2,
+       "name": "Sync",
+       "kind": "toggle",
+       "min": 0,
+       "max": 1,
+       "step": 1,
+       "options": [
+        "Off",
+        "On"
+       ],
+       "default": 0,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      }
+     ]
+    },
+    {
+     "id": 67108885,
+     "name": "Vibrato",
+     "source": "sonicmaster",
+     "params": [
+      {
+       "id": 0,
+       "name": "Depth",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 1,
+       "name": "Rate",
+       "kind": "range",
+       "min": 0.1,
+       "max": 10,
+       "step": 0.1,
+       "default": 0.5,
+       "sync": 2,
+       "unit": "Hz",
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 2,
+       "name": "Sync",
+       "kind": "toggle",
+       "min": 0,
+       "max": 1,
+       "step": 1,
+       "options": [
+        "Off",
+        "On"
+       ],
+       "default": 0,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      }
+     ]
+    },
+    {
+     "id": 67108897,
+     "name": "Tremolo",
+     "source": "sonicmaster",
+     "params": [
+      {
+       "id": 0,
+       "name": "Depth",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 1,
+       "name": "Rate",
+       "kind": "range",
+       "min": 0.1,
+       "max": 10,
+       "step": 0.1,
+       "default": 0.5,
+       "sync": 2,
+       "unit": "Hz",
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 2,
+       "name": "Sync",
+       "kind": "toggle",
+       "min": 0,
+       "max": 1,
+       "step": 1,
+       "options": [
+        "Off",
+        "On"
+       ],
+       "default": 0,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      }
+     ]
+    },
+    {
+     "id": 67108902,
+     "name": "Sine Trem",
+     "source": "sonicmaster",
+     "params": [
+      {
+       "id": 0,
+       "name": "Depth",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 1,
+       "name": "Rate",
+       "kind": "range",
+       "min": 0.1,
+       "max": 10,
+       "step": 0.1,
+       "default": 0.5,
+       "sync": 3,
+       "unit": "Hz",
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 2,
+       "name": "Vol",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 3,
+       "name": "Sync",
+       "kind": "toggle",
+       "min": 0,
+       "max": 1,
+       "step": 1,
+       "options": [
+        "Off",
+        "On"
+       ],
+       "default": 0,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      }
+     ]
+    },
+    {
+     "id": 67108904,
+     "name": "Bias Trem",
+     "source": "sonicmaster",
+     "params": [
+      {
+       "id": 0,
+       "name": "Depth",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 1,
+       "name": "Rate",
+       "kind": "range",
+       "min": 0.1,
+       "max": 10,
+       "step": 0.1,
+       "default": 0.5,
+       "sync": 3,
+       "unit": "Hz",
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 2,
+       "name": "Vol",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 3,
+       "name": "Sync",
+       "kind": "toggle",
+       "min": 0,
+       "max": 1,
+       "step": 1,
+       "options": [
+        "Off",
+        "On"
+       ],
+       "default": 0,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 4,
+       "name": "Bias",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      }
+     ]
+    },
+    {
+     "id": 16777249,
+     "name": "Octave",
+     "source": "sonicmaster",
+     "params": [
+      {
+       "id": 0,
+       "name": "Low",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 1,
+       "name": "High",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 2,
+       "name": "Dry",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      }
+     ]
+    },
+    {
+     "id": 16777251,
+     "name": "Pitch",
+     "source": "sonicmaster",
+     "params": [
+      {
+       "id": 0,
+       "name": "High",
+       "kind": "range",
+       "min": 0,
+       "max": 24,
+       "step": 1,
+       "default": 12,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 1,
+       "name": "Low Pitch",
+       "kind": "range",
+       "min": -24,
+       "max": 0,
+       "step": 1,
+       "default": -12,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 2,
+       "name": "Dry",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 3,
+       "name": "H-Vol",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 4,
+       "name": "L-Vol",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      }
+     ]
+    },
+    {
+     "id": 16777257,
+     "name": "Detune",
+     "source": "sonicmaster",
+     "params": [
+      {
+       "id": 0,
+       "name": "Detune",
+       "kind": "range",
+       "min": -50,
+       "max": 50,
+       "step": 1,
+       "default": -25,
+       "sync": null,
+       "unit": "cents",
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 1,
+       "name": "Wet",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 2,
+       "name": "Dry",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      }
+     ]
+    },
+    {
+     "id": 67108868,
+     "name": "Fullchor",
+     "source": "sonicmaster",
+     "params": [
+      {
+       "id": 0,
+       "name": "Depth",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 45,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true,
+       "sonicmasterDefault": 50,
+       "defaultSource": "verified-on-pedal"
+      },
+      {
+       "id": 1,
+       "name": "Rate",
+       "kind": "range",
+       "min": 0.1,
+       "max": 10,
+       "step": 0.1,
+       "default": 7,
+       "sync": 2,
+       "unit": "Hz",
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true,
+       "sonicmasterDefault": 0.5,
+       "defaultSource": "verified-on-pedal"
+      },
+      {
+       "id": 2,
+       "name": "Sync",
+       "kind": "toggle",
+       "min": 0,
+       "max": 1,
+       "step": 1,
+       "options": [
+        "Off",
+        "On"
+       ],
+       "default": 0,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      }
+     ]
+    },
+    {
+     "id": 67108892,
+     "name": "Phaser ST",
+     "source": "sonicmaster",
+     "params": [
+      {
+       "id": 0,
+       "name": "Rate",
+       "kind": "range",
+       "min": 0.1,
+       "max": 10,
+       "step": 0.1,
+       "default": 1.5,
+       "sync": 2,
+       "unit": "Hz",
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true,
+       "sonicmasterDefault": 0.5,
+       "defaultSource": "verified-on-pedal"
+      },
+      {
+       "id": 1,
+       "name": "Depth",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 2,
+       "name": "Sync",
+       "kind": "toggle",
+       "min": 0,
+       "max": 1,
+       "step": 1,
+       "options": [
+        "Off",
+        "On"
+       ],
+       "default": 0,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      }
+     ]
+    },
+    {
+     "id": 67108867,
+     "name": "Crystal Chorus",
+     "source": "sonicmaster",
+     "params": [
+      {
+       "id": 0,
+       "name": "Depth",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 1,
+       "name": "Rate",
+       "kind": "range",
+       "min": 0.1,
+       "max": 10,
+       "step": 0.1,
+       "default": 3.5,
+       "sync": 2,
+       "unit": "Hz",
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true,
+       "sonicmasterDefault": 0.5,
+       "defaultSource": "verified-on-pedal"
+      },
+      {
+       "id": 2,
+       "name": "Sync",
+       "kind": "toggle",
+       "min": 0,
+       "max": 1,
+       "step": 1,
+       "options": [
+        "Off",
+        "On"
+       ],
+       "default": 0,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      }
+     ]
+    },
+    {
+     "id": 83886088,
+     "name": "C-Wah",
+     "source": "sonicmaster",
+     "params": [
+      {
+       "id": 0,
+       "name": "Range",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 1,
+       "name": "Q",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 2,
+       "name": "Vol",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      }
+     ]
+    },
+    {
+     "id": 67108865,
+     "name": "Whirlcho",
+     "source": "sonicmaster",
+     "params": [
+      {
+       "id": 0,
+       "name": "Depth",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 25,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true,
+       "sonicmasterDefault": 50,
+       "defaultSource": "verified-on-pedal"
+      },
+      {
+       "id": 1,
+       "name": "Rate",
+       "kind": "range",
+       "min": 0.1,
+       "max": 10,
+       "step": 0.1,
+       "default": 2.8,
+       "sync": 2,
+       "unit": "Hz",
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true,
+       "sonicmasterDefault": 0.5,
+       "defaultSource": "verified-on-pedal"
+      },
+      {
+       "id": 2,
+       "name": "Sync",
+       "kind": "toggle",
+       "min": 0,
+       "max": 1,
+       "step": 1,
+       "options": [
+        "Off",
+        "On"
+       ],
+       "default": 0,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      }
+     ]
+    },
+    {
+     "id": 67108882,
+     "name": "Jet",
+     "source": "sonicmaster",
+     "params": [
+      {
+       "id": 0,
+       "name": "Depth",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 30,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true,
+       "sonicmasterDefault": 50,
+       "defaultSource": "verified-on-pedal"
+      },
+      {
+       "id": 1,
+       "name": "Rate",
+       "kind": "range",
+       "min": 0.1,
+       "max": 10,
+       "step": 0.1,
+       "default": 0.5,
+       "sync": 3,
+       "unit": "Hz",
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 2,
+       "name": "F.Back",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 3,
+       "name": "Sync",
+       "kind": "toggle",
+       "min": 0,
+       "max": 1,
+       "step": 1,
+       "options": [
+        "Off",
+        "On"
+       ],
+       "default": 0,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      }
+     ]
+    },
+    {
+     "id": 67108884,
+     "name": "Flanser",
+     "source": "sonicmaster",
+     "params": [
+      {
+       "id": 0,
+       "name": "Rate",
+       "kind": "range",
+       "min": 0.1,
+       "max": 10,
+       "step": 0.1,
+       "default": 5,
+       "sync": 3,
+       "unit": "Hz",
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true,
+       "sonicmasterDefault": 0.5,
+       "defaultSource": "verified-on-pedal"
+      },
+      {
+       "id": 1,
+       "name": "F-Depth",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 40,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true,
+       "sonicmasterDefault": 50,
+       "defaultSource": "verified-on-pedal"
+      },
+      {
+       "id": 2,
+       "name": "P-Depth",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 40,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true,
+       "sonicmasterDefault": 50,
+       "defaultSource": "verified-on-pedal"
+      },
+      {
+       "id": 3,
+       "name": "Sync",
+       "kind": "toggle",
+       "min": 0,
+       "max": 1,
+       "step": 1,
+       "options": [
+        "Off",
+        "On"
+       ],
+       "default": 0,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      }
+     ]
+    },
+    {
+     "id": 67108890,
+     "name": "Phaser M",
+     "source": "sonicmaster",
+     "params": [
+      {
+       "id": 0,
+       "name": "Rate",
+       "kind": "range",
+       "min": 0.1,
+       "max": 10,
+       "step": 0.1,
+       "default": 2,
+       "sync": 3,
+       "unit": "Hz",
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true,
+       "sonicmasterDefault": 0.5,
+       "defaultSource": "verified-on-pedal"
+      },
+      {
+       "id": 1,
+       "name": "Depth",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 72,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true,
+       "sonicmasterDefault": 50,
+       "defaultSource": "verified-on-pedal"
+      },
+      {
+       "id": 2,
+       "name": "F.Back",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 3,
+       "name": "Sync",
+       "kind": "toggle",
+       "min": 0,
+       "max": 1,
+       "step": 1,
+       "options": [
+        "Off",
+        "On"
+       ],
+       "default": 0,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      }
+     ]
+    },
+    {
+     "id": 67108887,
+     "name": "Vibrato ST",
+     "source": "sonicmaster",
+     "params": [
+      {
+       "id": 0,
+       "name": "Depth",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 70,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true,
+       "sonicmasterDefault": 50,
+       "defaultSource": "verified-on-pedal"
+      },
+      {
+       "id": 1,
+       "name": "Rate",
+       "kind": "range",
+       "min": 0.1,
+       "max": 10,
+       "step": 0.1,
+       "default": 2.5,
+       "sync": 2,
+       "unit": "Hz",
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true,
+       "sonicmasterDefault": 0.5,
+       "defaultSource": "verified-on-pedal"
+      },
+      {
+       "id": 2,
+       "name": "Sync",
+       "kind": "toggle",
+       "min": 0,
+       "max": 1,
+       "step": 1,
+       "options": [
+        "Off",
+        "On"
+       ],
+       "default": 0,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      }
+     ]
+    },
+    {
+     "id": 67108891,
+     "name": "BBD Phaser",
+     "source": "sonicmaster",
+     "params": [
+      {
+       "id": 0,
+       "name": "Rate",
+       "kind": "range",
+       "min": 0.1,
+       "max": 10,
+       "step": 0.1,
+       "default": 2,
+       "sync": 2,
+       "unit": "Hz",
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true,
+       "sonicmasterDefault": 0.5,
+       "defaultSource": "verified-on-pedal"
+      },
+      {
+       "id": 1,
+       "name": "Depth",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 70,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true,
+       "sonicmasterDefault": 50,
+       "defaultSource": "verified-on-pedal"
+      },
+      {
+       "id": 2,
+       "name": "Sync",
+       "kind": "toggle",
+       "min": 0,
+       "max": 1,
+       "step": 1,
+       "options": [
+        "Off",
+        "On"
+       ],
+       "default": 0,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      }
+     ]
+    },
+    {
+     "id": 67108886,
+     "name": "Lofi Vibrato",
+     "source": "sonicmaster",
+     "params": [
+      {
+       "id": 0,
+       "name": "Depth",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 40,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true,
+       "sonicmasterDefault": 50,
+       "defaultSource": "verified-on-pedal"
+      },
+      {
+       "id": 1,
+       "name": "Rate",
+       "kind": "range",
+       "min": 0.1,
+       "max": 10,
+       "step": 0.1,
+       "default": 5,
+       "sync": 2,
+       "unit": "Hz",
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true,
+       "sonicmasterDefault": 0.5,
+       "defaultSource": "verified-on-pedal"
+      },
+      {
+       "id": 2,
+       "name": "Sync",
+       "kind": "toggle",
+       "min": 0,
+       "max": 1,
+       "step": 1,
+       "options": [
+        "Off",
+        "On"
+       ],
+       "default": 0,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      }
+     ]
+    },
+    {
+     "id": 67108883,
+     "name": "Flanger ST",
+     "source": "sonicmaster",
+     "params": [
+      {
+       "id": 0,
+       "name": "Depth",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 30,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true,
+       "sonicmasterDefault": 50,
+       "defaultSource": "verified-on-pedal"
+      },
+      {
+       "id": 1,
+       "name": "Rate",
+       "kind": "range",
+       "min": 0.1,
+       "max": 10,
+       "step": 0.1,
+       "default": 1,
+       "sync": 5,
+       "unit": "Hz",
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true,
+       "sonicmasterDefault": 0.5,
+       "defaultSource": "verified-on-pedal"
+      },
+      {
+       "id": 2,
+       "name": "P.Delay",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 3,
+       "name": "F.Back",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 4,
+       "name": "Vol",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 5,
+       "name": "Sync",
+       "kind": "toggle",
+       "min": 0,
+       "max": 1,
+       "step": 1,
+       "options": [
+        "Off",
+        "On"
+       ],
+       "default": 0,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "name": "DLY",
+   "order": "verified-on-pedal",
+   "effects": [
+    {
+     "id": 184549396,
+     "name": "Analog",
+     "source": "sonicmaster",
+     "params": [
+      {
+       "id": 0,
+       "name": "Mix",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 20,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 1,
+       "name": "Time",
+       "kind": "range",
+       "min": 20,
+       "max": 1000,
+       "step": 1,
+       "default": 500,
+       "sync": 3,
+       "unit": "ms",
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 2,
+       "name": "F.Back",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 30,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 3,
+       "name": "Sync",
+       "kind": "toggle",
+       "min": 0,
+       "max": 1,
+       "step": 1,
+       "options": [
+        "Off",
+        "On"
+       ],
+       "default": 0,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 4,
+       "name": "Trail",
+       "kind": "toggle",
+       "min": 0,
+       "max": 1,
+       "step": 1,
+       "options": [
+        "Off",
+        "On"
+       ],
+       "default": 0,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      }
+     ]
+    },
+    {
+     "id": 184549382,
+     "name": "Sweep",
+     "source": "sonicmaster",
+     "params": [
+      {
+       "id": 0,
+       "name": "Mix",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 20,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 1,
+       "name": "Time",
+       "kind": "range",
+       "min": 20,
+       "max": 1000,
+       "step": 1,
+       "default": 500,
+       "sync": 6,
+       "unit": "ms",
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 2,
+       "name": "F.Back",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 30,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 3,
+       "name": "S-Depth",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 4,
+       "name": "S-Rate",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": 5,
+       "source": "sonicmaster",
+       "syncSource": "vendor-name-approved",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 5,
+       "name": "Trail",
+       "kind": "toggle",
+       "min": 0,
+       "max": 1,
+       "step": 1,
+       "options": [
+        "Off",
+        "On"
+       ],
+       "default": 0,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 6,
+       "name": "Sync",
+       "kind": "toggle",
+       "min": 0,
+       "max": 1,
+       "step": 1,
+       "options": [
+        "Off",
+        "On"
+       ],
+       "default": 0,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 7,
+       "name": "Trail",
+       "kind": "toggle",
+       "min": 0,
+       "max": 1,
+       "step": 1,
+       "options": [
+        "Off",
+        "On"
+       ],
+       "default": 0,
+       "sync": null,
+       "source": "vendor-name-approved"
+      }
+     ]
+    },
+    {
+     "id": 184549380,
+     "name": "Ping Pong",
+     "source": "sonicmaster",
+     "params": [
+      {
+       "id": 0,
+       "name": "Mix",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 20,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 1,
+       "name": "Time",
+       "kind": "range",
+       "min": 20,
+       "max": 500,
+       "step": 1,
+       "default": 500,
+       "sync": 3,
+       "unit": "ms",
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 2,
+       "name": "F.Back",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 30,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 3,
+       "name": "Sync",
+       "kind": "toggle",
+       "min": 0,
+       "max": 1,
+       "step": 1,
+       "options": [
+        "Off",
+        "On"
+       ],
+       "default": 0,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 4,
+       "name": "Trail",
+       "kind": "toggle",
+       "min": 0,
+       "max": 1,
+       "step": 1,
+       "options": [
+        "Off",
+        "On"
+       ],
+       "default": 0,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      }
+     ]
+    },
+    {
+     "id": 184549377,
+     "name": "Echo",
+     "source": "sonicmaster",
+     "params": [
+      {
+       "id": 0,
+       "name": "Mix",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 35,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true,
+       "sonicmasterDefault": 20,
+       "defaultSource": "verified-on-pedal"
+      },
+      {
+       "id": 1,
+       "name": "Time",
+       "kind": "range",
+       "min": 20,
+       "max": 1000,
+       "step": 1,
+       "default": 72,
+       "sync": 3,
+       "unit": "ms",
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true,
+       "sonicmasterDefault": 500,
+       "defaultSource": "verified-on-pedal"
+      },
+      {
+       "id": 2,
+       "name": "F.Back",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true,
+       "sonicmasterDefault": 30,
+       "defaultSource": "verified-on-pedal"
+      },
+      {
+       "id": 3,
+       "name": "Sync",
+       "kind": "toggle",
+       "min": 0,
+       "max": 1,
+       "step": 1,
+       "options": [
+        "Off",
+        "On"
+       ],
+       "default": 0,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 4,
+       "name": "Trail",
+       "kind": "toggle",
+       "min": 0,
+       "max": 1,
+       "step": 1,
+       "options": [
+        "Off",
+        "On"
+       ],
+       "default": 0,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      }
+     ]
+    },
+    {
+     "id": 184549390,
+     "name": "Shiny",
+     "source": "sonicmaster",
+     "params": [
+      {
+       "id": 0,
+       "name": "Mix",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 20,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 1,
+       "name": "Time",
+       "kind": "range",
+       "min": 20,
+       "max": 1000,
+       "step": 1,
+       "default": 500,
+       "sync": 3,
+       "unit": "ms",
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 2,
+       "name": "F.Back",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 30,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 3,
+       "name": "Sync",
+       "kind": "toggle",
+       "min": 0,
+       "max": 1,
+       "step": 1,
+       "options": [
+        "Off",
+        "On"
+       ],
+       "default": 0,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 4,
+       "name": "Trail",
+       "kind": "toggle",
+       "min": 0,
+       "max": 1,
+       "step": 1,
+       "options": [
+        "Off",
+        "On"
+       ],
+       "default": 0,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      }
+     ]
+    },
+    {
+     "id": 184549392,
+     "name": "Dark",
+     "source": "sonicmaster",
+     "params": [
+      {
+       "id": 0,
+       "name": "Mix",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 20,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 1,
+       "name": "Time",
+       "kind": "range",
+       "min": 20,
+       "max": 1000,
+       "step": 1,
+       "default": 500,
+       "sync": 3,
+       "unit": "ms",
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 2,
+       "name": "F.Back",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 30,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 3,
+       "name": "Sync",
+       "kind": "toggle",
+       "min": 0,
+       "max": 1,
+       "step": 1,
+       "options": [
+        "Off",
+        "On"
+       ],
+       "default": 0,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 4,
+       "name": "Trail",
+       "kind": "toggle",
+       "min": 0,
+       "max": 1,
+       "step": 1,
+       "options": [
+        "Off",
+        "On"
+       ],
+       "default": 0,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      }
+     ]
+    },
+    {
+     "id": 184549393,
+     "name": "Float",
+     "source": "verified-on-pedal",
+     "params": [
+      {
+       "id": 0,
+       "name": "Mix",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 20,
+       "sync": null,
+       "source": "vendor-name-approved"
+      },
+      {
+       "id": 1,
+       "name": "Time",
+       "kind": "range",
+       "min": 20,
+       "max": 1000,
+       "step": 1,
+       "default": 500,
+       "sync": 3,
+       "source": "vendor-name-approved",
+       "syncSource": "vendor-name-approved"
+      },
+      {
+       "id": 2,
+       "name": "F.Back",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 30,
+       "sync": null,
+       "source": "vendor-name-approved"
+      },
+      {
+       "id": 3,
+       "name": "Sync",
+       "kind": "toggle",
+       "min": 0,
+       "max": 1,
+       "step": 1,
+       "options": [
+        "Off",
+        "On"
+       ],
+       "default": 0,
+       "sync": null,
+       "source": "vendor-name-approved"
+      },
+      {
+       "id": 4,
+       "name": "Trail",
+       "kind": "toggle",
+       "min": 0,
+       "max": 1,
+       "step": 1,
+       "options": [
+        "Off",
+        "On"
+       ],
+       "default": 0,
+       "sync": null,
+       "source": "vendor-name-approved"
+      }
+     ]
+    },
+    {
+     "id": 184549394,
+     "name": "Damage",
+     "source": "sonicmaster",
+     "params": [
+      {
+       "id": 0,
+       "name": "Mix",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 20,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 1,
+       "name": "Time",
+       "kind": "range",
+       "min": 20,
+       "max": 1000,
+       "step": 1,
+       "default": 500,
+       "sync": 3,
+       "unit": "ms",
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 2,
+       "name": "F.Back",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 30,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 3,
+       "name": "Sync",
+       "kind": "toggle",
+       "min": 0,
+       "max": 1,
+       "step": 1,
+       "options": [
+        "Off",
+        "On"
+       ],
+       "default": 0,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 4,
+       "name": "Trail",
+       "kind": "toggle",
+       "min": 0,
+       "max": 1,
+       "step": 1,
+       "options": [
+        "Off",
+        "On"
+       ],
+       "default": 0,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      }
+     ]
+    },
+    {
+     "id": 184549400,
+     "name": "Flash",
+     "source": "sonicmaster",
+     "params": [
+      {
+       "id": 0,
+       "name": "Mix",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 20,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 1,
+       "name": "Time",
+       "kind": "range",
+       "min": 20,
+       "max": 1000,
+       "step": 1,
+       "default": 500,
+       "sync": 3,
+       "unit": "ms",
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 2,
+       "name": "F.Back",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 30,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 3,
+       "name": "Sync",
+       "kind": "toggle",
+       "min": 0,
+       "max": 1,
+       "step": 1,
+       "options": [
+        "Off",
+        "On"
+       ],
+       "default": 0,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 4,
+       "name": "Trail",
+       "kind": "toggle",
+       "min": 0,
+       "max": 1,
+       "step": 1,
+       "options": [
+        "Off",
+        "On"
+       ],
+       "default": 0,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      }
+     ]
+    },
+    {
+     "id": 184549429,
+     "name": "Shake",
+     "source": "verified-on-pedal",
+     "params": [
+      {
+       "id": 0,
+       "name": "Mix",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 20,
+       "sync": null,
+       "source": "vendor-name-approved"
+      },
+      {
+       "id": 1,
+       "name": "Time",
+       "kind": "range",
+       "min": 20,
+       "max": 1000,
+       "step": 1,
+       "default": 500,
+       "sync": 3,
+       "source": "vendor-name-approved",
+       "syncSource": "vendor-name-approved"
+      },
+      {
+       "id": 2,
+       "name": "F.Back",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 30,
+       "sync": null,
+       "source": "vendor-name-approved"
+      },
+      {
+       "id": 3,
+       "name": "Sync",
+       "kind": "toggle",
+       "min": 0,
+       "max": 1,
+       "step": 1,
+       "options": [
+        "Off",
+        "On"
+       ],
+       "default": 0,
+       "sync": null,
+       "source": "vendor-name-approved"
+      },
+      {
+       "id": 4,
+       "name": "Trail",
+       "kind": "toggle",
+       "min": 0,
+       "max": 1,
+       "step": 1,
+       "options": [
+        "Off",
+        "On"
+       ],
+       "default": 0,
+       "sync": null,
+       "source": "vendor-name-approved"
+      }
+     ]
+    },
+    {
+     "id": 184549384,
+     "name": "Glost",
+     "source": "sonicmaster",
+     "params": [
+      {
+       "id": 0,
+       "name": "Mix",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 20,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 1,
+       "name": "Time",
+       "kind": "range",
+       "min": 20,
+       "max": 1000,
+       "step": 1,
+       "default": 500,
+       "sync": 3,
+       "unit": "ms",
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 2,
+       "name": "F.Back",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 30,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 3,
+       "name": "Sync",
+       "kind": "toggle",
+       "min": 0,
+       "max": 1,
+       "step": 1,
+       "options": [
+        "Off",
+        "On"
+       ],
+       "default": 0,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 4,
+       "name": "Trail",
+       "kind": "toggle",
+       "min": 0,
+       "max": 1,
+       "step": 1,
+       "options": [
+        "Off",
+        "On"
+       ],
+       "default": 0,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      }
+     ]
+    },
+    {
+     "id": 184549388,
+     "name": "Flutter",
+     "source": "sonicmaster",
+     "params": [
+      {
+       "id": 0,
+       "name": "Mix",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 26,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true,
+       "sonicmasterDefault": 20,
+       "defaultSource": "verified-on-pedal"
+      },
+      {
+       "id": 1,
+       "name": "Time",
+       "kind": "range",
+       "min": 20,
+       "max": 1000,
+       "step": 1,
+       "default": 500,
+       "sync": 3,
+       "unit": "ms",
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 2,
+       "name": "F.Back",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 35,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true,
+       "sonicmasterDefault": 30,
+       "defaultSource": "verified-on-pedal"
+      },
+      {
+       "id": 3,
+       "name": "Sync",
+       "kind": "toggle",
+       "min": 0,
+       "max": 1,
+       "step": 1,
+       "options": [
+        "Off",
+        "On"
+       ],
+       "default": 0,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 4,
+       "name": "Trail",
+       "kind": "toggle",
+       "min": 0,
+       "max": 1,
+       "step": 1,
+       "options": [
+        "Off",
+        "On"
+       ],
+       "default": 0,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      }
+     ]
+    },
+    {
+     "id": 184549376,
+     "name": "Pure",
+     "source": "sonicmaster",
+     "params": [
+      {
+       "id": 0,
+       "name": "Mix",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 20,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 1,
+       "name": "Time",
+       "kind": "range",
+       "min": 20,
+       "max": 1000,
+       "step": 1,
+       "default": 500,
+       "sync": 3,
+       "unit": "ms",
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 2,
+       "name": "F.Back",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 30,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 3,
+       "name": "Sync",
+       "kind": "toggle",
+       "min": 0,
+       "max": 1,
+       "step": 1,
+       "options": [
+        "Off",
+        "On"
+       ],
+       "default": 0,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 4,
+       "name": "Trail",
+       "kind": "toggle",
+       "min": 0,
+       "max": 1,
+       "step": 1,
+       "options": [
+        "Off",
+        "On"
+       ],
+       "default": 0,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      }
+     ]
+    },
+    {
+     "id": 184549381,
+     "name": "Slap",
+     "source": "sonicmaster",
+     "params": [
+      {
+       "id": 0,
+       "name": "Mix",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 20,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 1,
+       "name": "Time",
+       "kind": "range",
+       "min": 20,
+       "max": 300,
+       "step": 1,
+       "default": 150,
+       "sync": null,
+       "unit": "ms",
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 2,
+       "name": "F.Back",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 30,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 4,
+       "name": "Trail",
+       "kind": "toggle",
+       "min": 0,
+       "max": 1,
+       "step": 1,
+       "options": [
+        "Off",
+        "On"
+       ],
+       "default": 0,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      }
+     ]
+    },
+    {
+     "id": 184549389,
+     "name": "Warm",
+     "source": "sonicmaster",
+     "params": [
+      {
+       "id": 0,
+       "name": "Mix",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 20,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 1,
+       "name": "Time",
+       "kind": "range",
+       "min": 20,
+       "max": 1000,
+       "step": 1,
+       "default": 500,
+       "sync": 3,
+       "unit": "ms",
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 2,
+       "name": "F.Back",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 30,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 3,
+       "name": "Sync",
+       "kind": "toggle",
+       "min": 0,
+       "max": 1,
+       "step": 1,
+       "options": [
+        "Off",
+        "On"
+       ],
+       "default": 0,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 4,
+       "name": "Trail",
+       "kind": "toggle",
+       "min": 0,
+       "max": 1,
+       "step": 1,
+       "options": [
+        "Off",
+        "On"
+       ],
+       "default": 0,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      }
+     ]
+    },
+    {
+     "id": 184549378,
+     "name": "Mag",
+     "source": "sonicmaster",
+     "params": [
+      {
+       "id": 0,
+       "name": "Mix",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 20,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 1,
+       "name": "Time",
+       "kind": "range",
+       "min": 20,
+       "max": 1000,
+       "step": 1,
+       "default": 500,
+       "sync": 3,
+       "unit": "ms",
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 2,
+       "name": "F.Back",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 30,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 3,
+       "name": "Sync",
+       "kind": "toggle",
+       "min": 0,
+       "max": 1,
+       "step": 1,
+       "options": [
+        "Off",
+        "On"
+       ],
+       "default": 0,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 4,
+       "name": "Trail",
+       "kind": "toggle",
+       "min": 0,
+       "max": 1,
+       "step": 1,
+       "options": [
+        "Off",
+        "On"
+       ],
+       "default": 0,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      }
+     ]
+    },
+    {
+     "id": 184549387,
+     "name": "Tube",
+     "source": "sonicmaster",
+     "params": [
+      {
+       "id": 0,
+       "name": "Mix",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 20,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 1,
+       "name": "Time",
+       "kind": "range",
+       "min": 20,
+       "max": 1000,
+       "step": 1,
+       "default": 500,
+       "sync": 3,
+       "unit": "ms",
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 2,
+       "name": "F.Back",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 30,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 3,
+       "name": "Sync",
+       "kind": "toggle",
+       "min": 0,
+       "max": 1,
+       "step": 1,
+       "options": [
+        "Off",
+        "On"
+       ],
+       "default": 0,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 4,
+       "name": "Trail",
+       "kind": "toggle",
+       "min": 0,
+       "max": 1,
+       "step": 1,
+       "options": [
+        "Off",
+        "On"
+       ],
+       "default": 0,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      }
+     ]
+    },
+    {
+     "id": 184549395,
+     "name": "Reverse",
+     "source": "sonicmaster",
+     "params": [
+      {
+       "id": 0,
+       "name": "Mix",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 20,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 1,
+       "name": "Time",
+       "kind": "range",
+       "min": 20,
+       "max": 500,
+       "step": 1,
+       "default": 500,
+       "sync": 3,
+       "unit": "ms",
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 2,
+       "name": "F.Back",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 30,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 3,
+       "name": "Sync",
+       "kind": "toggle",
+       "min": 0,
+       "max": 1,
+       "step": 1,
+       "options": [
+        "Off",
+        "On"
+       ],
+       "default": 0,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 4,
+       "name": "Trail",
+       "kind": "toggle",
+       "min": 0,
+       "max": 1,
+       "step": 1,
+       "options": [
+        "Off",
+        "On"
+       ],
+       "default": 0,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "name": "RVB",
+   "effects": [
+    {
+     "id": 201326603,
+     "name": "Air",
+     "source": "sonicmaster",
+     "params": [
+      {
+       "id": 0,
+       "name": "Mix",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 30,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 2,
+       "name": "Decay",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 4,
+       "name": "Damp",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 0,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 6,
+       "name": "Trail",
+       "kind": "toggle",
+       "min": 0,
+       "max": 1,
+       "step": 1,
+       "options": [
+        "Off",
+        "On"
+       ],
+       "default": 0,
+       "sync": null,
+       "source": "vendor-name-approved"
+      }
+     ]
+    },
+    {
+     "id": 201326592,
+     "name": "Room",
+     "source": "sonicmaster",
+     "params": [
+      {
+       "id": 0,
+       "name": "Mix",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 30,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 2,
+       "name": "Decay",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 3,
+       "name": "Trail",
+       "kind": "toggle",
+       "min": 0,
+       "max": 1,
+       "step": 1,
+       "options": [
+        "Off",
+        "On"
+       ],
+       "default": 0,
+       "sync": null,
+       "source": "vendor-name-approved"
+      }
+     ]
+    },
+    {
+     "id": 201326593,
+     "name": "Hall",
+     "source": "sonicmaster",
+     "params": [
+      {
+       "id": 0,
+       "name": "Mix",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 30,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 2,
+       "name": "Decay",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 3,
+       "name": "Trail",
+       "kind": "toggle",
+       "min": 0,
+       "max": 1,
+       "step": 1,
+       "options": [
+        "Off",
+        "On"
+       ],
+       "default": 0,
+       "sync": null,
+       "source": "vendor-name-approved"
+      }
+     ]
+    },
+    {
+     "id": 201326594,
+     "name": "Church",
+     "source": "sonicmaster",
+     "params": [
+      {
+       "id": 0,
+       "name": "Mix",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 30,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 2,
+       "name": "Decay",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 3,
+       "name": "Trail",
+       "kind": "toggle",
+       "min": 0,
+       "max": 1,
+       "step": 1,
+       "options": [
+        "Off",
+        "On"
+       ],
+       "default": 0,
+       "sync": null,
+       "source": "vendor-name-approved"
+      }
+     ]
+    },
+    {
+     "id": 201326608,
+     "name": "Plate 1",
+     "source": "sonicmaster",
+     "params": [
+      {
+       "id": 0,
+       "name": "Mix",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 30,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 2,
+       "name": "Decay",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 6,
+       "name": "Trail",
+       "kind": "toggle",
+       "min": 0,
+       "max": 1,
+       "step": 1,
+       "options": [
+        "Off",
+        "On"
+       ],
+       "default": 0,
+       "sync": null,
+       "source": "vendor-name-approved"
+      }
+     ]
+    },
+    {
+     "id": 201326607,
+     "name": "Plate 2",
+     "source": "sonicmaster",
+     "params": [
+      {
+       "id": 0,
+       "name": "Mix",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 30,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 2,
+       "name": "Decay",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 4,
+       "name": "Damp",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 6,
+       "name": "Trail",
+       "kind": "toggle",
+       "min": 0,
+       "max": 1,
+       "step": 1,
+       "options": [
+        "Off",
+        "On"
+       ],
+       "default": 0,
+       "sync": null,
+       "source": "vendor-name-approved"
+      }
+     ]
+    },
+    {
+     "id": 201326596,
+     "name": "Spring",
+     "source": "sonicmaster",
+     "params": [
+      {
+       "id": 0,
+       "name": "Mix",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 30,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 1,
+       "name": "Decay",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 3,
+       "name": "Trail",
+       "kind": "toggle",
+       "min": 0,
+       "max": 1,
+       "step": 1,
+       "options": [
+        "Off",
+        "On"
+       ],
+       "default": 0,
+       "sync": null,
+       "source": "vendor-name-approved"
+      }
+     ]
+    },
+    {
+     "id": 201326598,
+     "name": "Light",
+     "source": "sonicmaster",
+     "params": [
+      {
+       "id": 0,
+       "name": "Mix",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 30,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 1,
+       "name": "Decay",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 2,
+       "name": "Trail",
+       "kind": "toggle",
+       "min": 0,
+       "max": 1,
+       "step": 1,
+       "options": [
+        "Off",
+        "On"
+       ],
+       "default": 0,
+       "sync": null,
+       "source": "vendor-name-approved"
+      }
+     ]
+    },
+    {
+     "id": 201326599,
+     "name": "Ocean",
+     "source": "sonicmaster",
+     "params": [
+      {
+       "id": 0,
+       "name": "Mix",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 30,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 1,
+       "name": "Decay",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 2,
+       "name": "Trail",
+       "kind": "toggle",
+       "min": 0,
+       "max": 1,
+       "step": 1,
+       "options": [
+        "Off",
+        "On"
+       ],
+       "default": 0,
+       "sync": null,
+       "source": "vendor-name-approved"
+      }
+     ]
+    },
+    {
+     "id": 201326613,
+     "name": "Dream",
+     "source": "sonicmaster",
+     "params": [
+      {
+       "id": 0,
+       "name": "Mix",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 30,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 2,
+       "name": "Decay",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 4,
+       "name": "Damp",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 0,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 5,
+       "name": "Mod",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 6,
+       "name": "Trail",
+       "kind": "toggle",
+       "min": 0,
+       "max": 1,
+       "step": 1,
+       "options": [
+        "Off",
+        "On"
+       ],
+       "default": 0,
+       "sync": null,
+       "source": "vendor-name-approved"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 9,
+   "name": "Clone",
+   "effects": [
+    {
+     "id": 251658240,
+     "name": "User Profile 1",
+     "source": "sonicmaster",
+     "params": [
+      {
+       "id": 0,
+       "name": "Gain",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 1,
+       "name": "Vol",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 2,
+       "name": "Bass",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 3,
+       "name": "Middle",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 4,
+       "name": "Treble",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      }
+     ],
+     "idSource": "verified-on-pedal"
+    },
+    {
+     "id": 251658241,
+     "name": "User Profile 2",
+     "source": "sonicmaster",
+     "params": [
+      {
+       "id": 0,
+       "name": "Gain",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 1,
+       "name": "Vol",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 2,
+       "name": "Bass",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 3,
+       "name": "Middle",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 4,
+       "name": "Treble",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      }
+     ]
+    },
+    {
+     "id": 251658242,
+     "name": "User Profile 3",
+     "source": "sonicmaster",
+     "params": [
+      {
+       "id": 0,
+       "name": "Gain",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 1,
+       "name": "Vol",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 2,
+       "name": "Bass",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 3,
+       "name": "Middle",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 4,
+       "name": "Treble",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      }
+     ]
+    },
+    {
+     "id": 251658243,
+     "name": "User Profile 4",
+     "source": "sonicmaster",
+     "params": [
+      {
+       "id": 0,
+       "name": "Gain",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 1,
+       "name": "Vol",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 2,
+       "name": "Bass",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 3,
+       "name": "Middle",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 4,
+       "name": "Treble",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      }
+     ]
+    },
+    {
+     "id": 251658244,
+     "name": "User Profile 5",
+     "source": "sonicmaster",
+     "params": [
+      {
+       "id": 0,
+       "name": "Gain",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 1,
+       "name": "Vol",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 2,
+       "name": "Bass",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 3,
+       "name": "Middle",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      },
+      {
+       "id": 4,
+       "name": "Treble",
+       "kind": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "default": 50,
+       "sync": null,
+       "source": "sonicmaster",
+       "rangeAcceptedOnPedal": true
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
