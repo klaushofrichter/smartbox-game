@@ -1,0 +1,23 @@
+{
+  "name": "smartbox-game",
+  "license": "MIT",
+  "private": true,
+  "description": "Remote control for a SONICAKE Smart Box (QME-20) as a game for Game Table (games/smartbox), tested against games-service",
+  "type": "module",
+  "engines": {
+    "node": ">=26"
+  },
+  "scripts": {
+    "setup": "scripts/games-service.sh",
+    "build:assets": "node scripts/build-assets.mjs",
+    "sync": "node scripts/sync-protocol.mjs",
+    "test": "vitest run && node --test src/smartbox/protocol/",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}
