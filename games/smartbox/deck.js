@@ -103,9 +103,10 @@ export function mount(root, ctx) {
   });
 
   /** Replace an element's content only when it changed (keeps a pressed button pressed). */
+  const drawn = new WeakMap();
   const setHtml = (el, markup) => {
-    if (el.dataset.html === markup) return;
-    el.dataset.html = markup;
+    if (drawn.get(el) === markup) return;
+    drawn.set(el, markup);
     el.innerHTML = markup;
   };
   const configById = (id) => view?.configs.find((c) => c.id === id);
@@ -388,14 +389,13 @@ export function mount(root, ctx) {
   // ---- the pedal's drums, tuner and looper (sent by the board, E-008, E-009) --------------------------------------
   $(".sd-drum-play").addEventListener("click", () => control("drumPlaying", view.controls.drumPlaying !== true));
   $(".sd-drum-screen").addEventListener("click", () => control("drumEditor", view.controls.drumEditor !== true));
-  $(".sd-rhythms").addEventListener("click", (e) => {
-    const b = e.target.closest("[data-v]");
-    if (b) control("drumRhythm", Number(b.dataset.v));
-  });
-  $(".sd-drum-vol").addEventListener("click", (e) => {
-    const b = e.target.closest("[data-v]");
-    if (b) control("drumVolume", Number(b.dataset.v));
-  });
+  // the rows of value chips: a chip sends its value
+  for (const [row, name] of [[".sd-rhythms", "drumRhythm"], [".sd-drum-vol", "drumVolume"], [".sd-loop-rec", "looperRecordVolume"], [".sd-loop-play", "looperPlayVolume"]]) {
+    $(row).addEventListener("click", (e) => {
+      const b = e.target.closest("[data-v]");
+      if (b) control(name, Number(b.dataset.v));
+    });
+  }
   const tempo = (bpm) => view.pedal.bpm !== null && control("tempo", Math.min(260, Math.max(40, Math.round(bpm))));
   $(".sd-ptempo-minus").addEventListener("click", () => tempo(view.pedal.bpm - 1));
   $(".sd-ptempo-plus").addEventListener("click", () => tempo(view.pedal.bpm + 1));
@@ -412,14 +412,6 @@ export function mount(root, ctx) {
       { label: "Delete", cls: "sd-loop-del-yes", run: () => control("looperDelete", null, { confirmed: true }) },
       { label: "Cancel", primary: true, cls: "sd-loop-del-no", run: () => {} },
     ]));
-  $(".sd-loop-rec").addEventListener("click", (e) => {
-    const b = e.target.closest("[data-v]");
-    if (b) control("looperRecordVolume", Number(b.dataset.v));
-  });
-  $(".sd-loop-play").addEventListener("click", (e) => {
-    const b = e.target.closest("[data-v]");
-    if (b) control("looperPlayVolume", Number(b.dataset.v));
-  });
   root.querySelectorAll(".sd-place").forEach((b) => b.addEventListener("click", () => {
     const place = b.dataset.place;
     // on the pedal, changing Pre/Post empties the looper (E-009)

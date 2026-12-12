@@ -406,7 +406,8 @@ export default defineGame<State>({
         const pedal = pedalPatch(state, p);
         if ("reject" in pedal) return pedal;
         next = { ...next, pedal };
-        if (JSON.stringify(next) === JSON.stringify(state)) return { state };
+        // only the pedal and the controls can differ here: compare those, not the whole state
+        if (JSON.stringify(next.pedal) === JSON.stringify(state.pedal) && JSON.stringify(next.controls) === JSON.stringify(state.controls)) return { state };
         return { state: next };
       }
       case "done": {
