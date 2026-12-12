@@ -56,9 +56,8 @@ Records are history: an older record is not edited when a newer one changes it.
 - **E-005 · 2026-12-11 · Claude** — Safety, as the editor's SB-005 and GE150 E-009: everything reaches the pedal
   through the library's guarded client, so the never-send list (factory reset `11 3F`, the firmware family `11 6x`,
   count `FF`, `12 30`) and the allow-list hold for every byte; the game builds no bytes. Persistent writes pass the
-  library's `confirm` only after a yes given for that write: **Save preset…** (`11 4A`) and a rename (`11 4C`) on
-  the board, and "Save and switch" in the board's or the phone's own question (E-019), each only for the user preset
-  that plays and that the yes was given for (the case verified on the pedal). Deleting the loop is confirmed on the phone. Nothing
+  library's `confirm` only after a yes on the board: **Save preset…** (`11 4A`) and a rename (`11 4C`), each only for
+  the user preset that plays (the case verified on the pedal). Deleting the loop is confirmed on the phone. Nothing
   passes `untestedOnHardware`. **Not in this version:** copying presets, restoring backups, importing presets, IR and
   Clone uploads, global settings (master volume, levels, the EXP/FS jack and its targets), footswitch assignment,
   switching the footswitches between preset and stomp mode. `tests/safety.test.ts` checks the source and the bundle.
@@ -182,5 +181,6 @@ Records are history: an older record is not edited when a newer one changes it.
   save; the board does not ask again**: one player holds both. As before, the save is only for the user preset that
   plays and only for the one the question was about: the rules refuse an answer about a preset that no longer plays,
   and the board stores nothing (and says so) if the pedal plays another one when the save comes to run. The board's
-  own "Save and switch" keeps the preset it asked about the same way. *Why:* one player at the table answers both
+  own "Save and switch" keeps the preset it asked about the same way. This changes E-005's "only after a yes on
+  the board" for that one question. *Why:* one player at the table answers both
   screens; asking twice adds nothing.
