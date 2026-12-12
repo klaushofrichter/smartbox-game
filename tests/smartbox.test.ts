@@ -249,6 +249,59 @@ describe("Smart Box", () => {
     expect((rt.state as any).stats).toMatchObject({ switched: 2, applied: 1 });
   });
 
+  it("keeps the unsaved changes a configuration applied by the pedal's own switch leaves", () => {
+    const { rt } = connected();
+    rt.submit(0, { name: "capture", payload: { config: config("a", { trigger: 9 }) } }, "board");
+    // the board applied the configuration, then says the preset has unsaved changes now
+    expect(rt.submit(0, { name: "switched", payload: { index: 9, config: "a", dirty: true } }, "board")).toEqual({ ok: true });
+    expect(v(rt).pedal).toMatchObject({ current: 9, dirty: true });
+    // the phone sees them: its switch offers to save first, and only for P10
+    rt.submit(0, { name: "confirm", payload: { from: "deck", on: true } }, "human");
+    expect(rt.submit(0, { name: "select", payload: { step: 1, save: true, saveIndex: 9 } }, "human")).toEqual({ ok: true });
+    expect(v(rt).commands.map(({ n, ...c }: any) => c)).toEqual([{ kind: "save", index: 9 }, { kind: "select", index: 10 }]);
+    expect(rt.submit(0, { name: "switched", payload: { index: 12, dirty: false } }, "board")).toEqual({ ok: true });
+    expect(v(rt).pedal.dirty).toBe(false);
+    const before = JSON.stringify(rt.state);
+    expect(rt.submit(0, { name: "switched", payload: { index: 13, dirty: "yes" } }, "board")).toEqual({ ok: false, reason: "Unknown state of unsaved changes" });
+    expect(JSON.stringify(rt.state)).toBe(before);
+  });
+
+  it("gives a beat count out of range its own reason", () => {
+    const { rt } = connected();
+    const before = JSON.stringify(rt.state);
+    for (const beats of [0, 13, 2.5, "4"]) expect(rt.submit(0, { name: "click", payload: { beats } }, "human")).toEqual({ ok: false, reason: "A bar has 1 to 12 beats" });
+    expect(rt.submit(0, { name: "click", payload: { bpm: 20, beats: 4 } }, "human")).toEqual({ ok: false, reason: "That tempo is out of range (30 to 300 BPM)" });
+    expect(JSON.stringify(rt.state)).toBe(before);
+    expect(rt.submit(0, { name: "click", payload: { beats: 12 } }, "human")).toEqual({ ok: true });
+    expect(v(rt).click.beats).toBe(12);
+  });
+
+  it("on an exchange keeps the board's open question, drops the phone's, and counts the new player's minutes from then", () => {
+    const { rt, clock } = connected();
+    rt.submit(0, { name: "confirm", payload: { from: "board", on: true } }, "board");
+    wait(clock, 10 * 60_000);
+    rt.seatChanged({ seat: 0, playerId: "p9", name: "Zoe", kind: "human", edge: "south" });
+    // the board still asks: the new phone may not switch meanwhile
+    expect(v(rt).confirming).toBe("board");
+    expect(rt.submit(0, { name: "select", payload: { step: 1 } }, "human")).toEqual({ ok: false, reason: "The board is asking about unsaved changes" });
+    rt.submit(0, { name: "confirm", payload: { from: "board", on: false } }, "board");
+    // the last phone's question goes with it
+    rt.submit(0, { name: "confirm", payload: { from: "deck", on: true } }, "human");
+    rt.seatChanged({ seat: 0, playerId: "p8", name: "Yan", kind: "human", edge: "south" });
+    expect(v(rt).confirming).toBe(null);
+    wait(clock, 3 * 60_000);
+    rt.submit(0, { name: "capture", payload: { config: config("t", { trigger: 4 }) } }, "board");
+    rt.submit(0, { name: "switched", payload: { index: 4, config: "t", dirty: true } }, "board");
+    rt.submit(0, { name: "switched", payload: { index: 5 } }, "board");
+    expect(rt.submit(0, { name: "finish", payload: {} }, "human")).toEqual({ ok: true });
+    const over = game.def.isOver(rt.state) as any;
+    expect(over.text).toBe("Yan played for three minutes and had one configuration applied by the footswitches and saved one new configuration.");
+    expect(over.highlights).toMatchObject({ minutes: 3, applied: 1, switched: 2 });
+    // the footswitches' column counts the configurations they applied, as the text does
+    expect(over.table).toEqual({ columns: ["Player", "Recalls", "Footswitch", "Minutes"], rows: [["Yan", 0, 1, 3]] });
+    expect(replaysExactly(game, rt)).toBe(true);
+  });
+
   it("gives board and phone the click's tempo: the preset's when following the pedal, else its own", () => {
     const { rt } = connected();
     rt.submit(0, { name: "click", payload: { bpm: 96, follow: true } }, "human");

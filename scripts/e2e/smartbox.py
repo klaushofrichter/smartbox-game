@@ -12,7 +12,7 @@ Checks on the way:
   - Save configuration… puts a configuration on quick slot 1 and on the pedal's own choice of the current preset;
     a configuration's and the preset's windows; files of configurations; deleting asks, on the board and the phone;
   - the phone's ▶ selects the next preset, a quick slot recalls the configuration there, and the pedal choosing the
-    trigger preset applies it;
+    trigger preset applies it, and its unsaved changes show on the phone;
   - Save preset… asks first and stores the preset; a rename from the phone asks on the board first;
   - "Confirm when changing presets after edits": the phone asks, saves, then switches;
   - the Rhythm tab runs the pedal's drums (control changes 92-95) and the table's click; the Pedal tab the tuner
@@ -235,6 +235,10 @@ def main():
             board.evaluate("() => window.__pedal.press(2)")
             wait(lambda: abs(pedal(board, "p.live.values[3][0]") - amp) < 0.01, 5, "the pedal's choice of P03 to apply the configuration")
             wait(lambda: "User 03" in deck.locator(".sd-name").inner_text(), 5, "the phone on P03")
+            # the configuration applied on top leaves unsaved changes, and the phone sees them (its switch offers to save)
+            wait(lambda: board.locator(".sb-name").inner_text().endswith("*"), 5, "the board to mark the applied configuration")
+            time.sleep(0.6)  # (past the board's merged reports: the mark must stay)
+            wait(lambda: deck.locator(".sd-name").inner_text().endswith("*"), 5, "the phone to see the applied configuration's changes")
 
             # Save preset… asks first, then stores P03 under its name.
             stores = sent(board, 0x114A)
