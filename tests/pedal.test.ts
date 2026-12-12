@@ -159,7 +159,8 @@ describe("the library against the simulated pedal, through fake WebMIDI", () => 
     expect(fake.pedal.looper.state).toBe("empty");
     await client.setLooperRecordVolume(40);
     await client.setLooperPlayVolume(100);
-    await client.setLooperPlacement("pre");
+    await expect(client.setLooperPlacement("pre")).rejects.toThrow(/confirm/); // it empties the looper
+    await client.setLooperPlacement("pre", { confirm: true });
     expect(fake.pedal.looper).toMatchObject({ recordVolume: 40, playVolume: 100, placement: "pre" });
     expect(client.shadow.looper).toEqual({ lastSent: "delete", recordVolume: 40, playVolume: 100, placement: "pre" });
     expect(reports.slice(before)).toEqual([]);

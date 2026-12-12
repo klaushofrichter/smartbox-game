@@ -31,7 +31,7 @@ repository (private), where the protocol specification and its evidence live. It
 - Never send a factory reset (`11 3F`), anything of the firmware update (`11 6x`, frames with count `FF`), `12 30`,
   or any opcode, argument or control change the library's allow-list does not hold. Never pass `untestedOnHardware`.
 - Persistent writes ask first, every time, on the board: Save preset… (`11 4A`) and a rename (`11 4C`), each only for
-  the user preset that plays. Only that yes passes the library's `confirm`. Deleting the loop asks first on the phone.
+  the user preset that plays. Only that yes passes the library's `confirm`. Deleting the loop and changing Pre/Post (which empties it) ask first on the phone.
   Keep it that way. Copy, restore, import, global settings and footswitch assignment are not in the game (E-005).
 - What the pedal never reports (drums, tuner, looper, settings) is shown as last sent, never as the pedal's state.
   Volumes the phone sends are fixed values, never a step from an unknown one.

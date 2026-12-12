@@ -14,14 +14,18 @@
 // - a value outside a parameter's range is clamped at both ends, with Sync on or off (8.3);
 // - 11 48 with a parameter number the current effect does not have overwrites parameter 0 (8.3);
 // - 11 4A answers 12 45 00 if there were changes, 12 1B 02 00 00 00, then the acknowledgement; 11 4C the last two.
-//   The new record and name can be read at once (section 9); names are zero-padded (8.6);
+//   The acknowledgement of a save comes before the preset is stored: the new record and name land `storeDelay.save`
+//   ms after it (80 by default; on the hardware a stored read 53 ms after the acknowledgement still held the old
+//   preset and one at 81 ms the new one, docs/editor-hardware-test.md, restore run 2). A rename lands
+//   `storeDelay.rename` ms after it (0 by default: one stored read 61 ms after it held the new name, section 9).
+//   Names are zero-padded (8.6);
 // - edits "by hand" (the `hand` API) and control changes send the report first and 12 45 01 after it;
 // - tap tempo (control change 70): nothing on the first tap, the tempo report from the second on, nothing for
 //   taps slower than 40 BPM (section 2);
 // - 11 4B copies a stored preset onto a user preset, name included, and answers with the acknowledgement only:
 //   no 12 1B 02 although the name directory changes, and the live buffer and the current preset stay (section 9);
 // - the looper (control changes 60, 62, 64-67): record on an empty looper, play ends a recording and plays, stop,
-//   delete, the two volumes and the placement (section 2);
+//   delete, the two volumes and the placement, a change of which empties the looper (section 2);
 // - drum rhythm and volume take effect with the drum editor open or closed and do not start the drums (section 2);
 // - global settings, drums, tuner and looper are never reported.
 //
@@ -124,11 +128,14 @@ export class SimulatedPedal {
    * @param {{ setTimeout: Function, clearTimeout: Function, now: () => number }} [options.timers]
    * @param {number} [options.frameInterval] milliseconds between frames (the hardware: about 1)
    * @param {'before' | 'after'} [options.heldAckPosition] where a held acknowledgement lands relative to the next answer
+   * @param {{ save?: number, rename?: number }} [options.storeDelay] milliseconds from the acknowledgement of a save
+   *   (default 80) or a rename (default 0) until the new record or name is stored and can be read; 0 stores at once
    * @param {{ saveKeepsUnusedSlots?: boolean, effectSelectKeepsOtherSlots?: boolean }} [options.assumptions]
    *   behaviour that is not established on the hardware (both default to true); false models the alternative:
    *   a save stores 0 in every slot the module's effect does not use, an effect select sets them to 0
    */
-  constructor({ deliver, catalog, state, timers, frameInterval = 1, heldAckPosition = 'before', assumptions = {} } = {}) {
+  constructor({ deliver, catalog, state, timers, frameInterval = 1, heldAckPosition = 'before', storeDelay = {}, assumptions = {} } = {}) {
+    this.storeDelay = { save: 80, rename: 0, ...storeDelay };
     this.assumptions = { saveKeepsUnusedSlots: true, effectSelectKeepsOtherSlots: true, ...assumptions };
     this._deliver = deliver ?? (() => {});
     this.catalog = catalog ? indexCatalog(catalog) : null;
@@ -648,11 +655,13 @@ export class SimulatedPedal {
           ignore('factory presets cannot be overwritten');
           return this._acknowledge();
         }
-        // The name field is zero-padded (8.6); the new record and name are there for the next read (section 9).
+        // The name field is zero-padded (8.6).
         const field = d.subarray(6, 16);
         const end = field.indexOf(0) < 0 ? field.length : field.indexOf(0);
         const name = String.fromCharCode(...field.subarray(0, end));
         const reports = [];
+        /** @type {() => void} */
+        let store;
         if (save) {
           // Section 0004 is 1, 1 in every stored preset seen, a saved one included (8.7).
           // ASSUMPTION for restoring: the record holds the live buffer as it is, slots the effects do not use
@@ -665,16 +674,22 @@ export class SimulatedPedal {
               return used ? slots.map((v, k) => (used.includes(k) ? v : 0)) : slots;
             });
           }
-          this.presets[index] = { name, preset: stored };
+          store = () => { this.presets[index] = { name, preset: stored }; };
           // ASSUMPTION: saving to another slot than the current one leaves the change mark as it is.
           if (index === this.current && this.dirty) {
             this.dirty = false;
             reports.push(report.dirty(false));
           }
         } else {
-          this.presets[index].name = name;
+          store = () => { this.presets[index].name = name; };
         }
-        return this._acknowledge([...reports, report.changed(2)]);
+        this._acknowledge([...reports, report.changed(2)]);
+        // The acknowledgement comes before the store (docs/editor-hardware-test.md, restore run 2): until the
+        // delay after it has passed, a read gets the old record and name.
+        const delay = save ? this.storeDelay.save : this.storeDelay.rename;
+        if (delay > 0) this._timers.setTimeout(store, Math.max(0, this._cursor - this._timers.now()) + delay);
+        else store();
+        return;
       }
       case 0x114b: {
         // Copy: destination, then source, 16 bits each (section 9).
@@ -750,7 +765,15 @@ export class SimulatedPedal {
     if (number === 64 && value === 127) return void (this.looper.state = 'empty');
     if (number === 65 && value <= 100) return void (this.looper.recordVolume = value);
     if (number === 66 && value <= 100) return void (this.looper.playVolume = value);
-    if (number === 67 && (value === 0 || value === 127)) return void (this.looper.placement = value === 127 ? 'pre' : 'post');
+    if (number === 67 && (value === 0 || value === 127)) {
+      // Verified with a stopped loop: Post changed to Pre left the looper empty (section 2); the volumes above do
+      // not. ASSUMPTION: a change of the placement empties the looper from every state, in both directions, and
+      // the placement it already has changes nothing.
+      const placement = value === 127 ? 'pre' : 'post';
+      if (placement !== this.looper.placement) this.looper.state = 'empty';
+      this.looper.placement = placement;
+      return undefined;
+    }
     if (number === 92) return void (this.drums.editorOpen = on);
     if (number === 93) return void (this.drums.playing = on);
     // Rhythm and volume take effect with the drum editor open or closed and do not start the drums (section 2).

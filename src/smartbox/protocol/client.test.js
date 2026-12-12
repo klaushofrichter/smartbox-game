@@ -246,17 +246,18 @@ test('rule 3: the same for a persistent write and for a write with reports befor
   clean(rig);
 });
 
-test('rule 4: no acknowledgement and no answer to 12 43: the client stops after exactly two messages', async () => {
+test('rule 4: no acknowledgement and no answer to 12 43, asked twice: the client stops after exactly three messages', async () => {
   const rig = createRig();
   const { client, pedal, run, sent, clock } = rig;
   await run(client.readLive());
   const from = sent.length;
   pedal.faults.goSilent();
   await assert.rejects(run(client.setModule(M.DRV, false)), PedalSilentError);
-  assert.deepEqual(log(sent, from), ['11 49 02 00 00 00 00 00 00 00', '12 43']);
+  // the 12 43 check is a read like any other: asked once more (rule 2), then the client stops
+  assert.deepEqual(log(sent, from), ['11 49 02 00 00 00 00 00 00 00', '12 43', '12 43']);
   assert.equal(client.state, 'stopped');
   await clock.advance(10000);
-  assert.equal(sent.length, from + 2, 'never keeps sending into silence');
+  assert.equal(sent.length, from + 3, 'never keeps sending into silence');
   clean(rig);
 });
 
@@ -286,6 +287,100 @@ test('14 08 01 is never taken as the acknowledgement of a write', async () => {
   assert.deepEqual(strays, [1]);
   assert.deepEqual(log(sent), ['11 42 01 20 01 00 0A', '12 43']);
   assert.equal(client.stats.lateAcks, 1);
+});
+
+// From a review of the code (not seen on the pedal): an acknowledgement says nothing about which write it answers.
+test('a late acknowledgement of an earlier write does not complete the write now waiting', async () => {
+  const rig = createRig();
+  const { client, pedal, run, sent, clock } = rig;
+  await run(client.readLive());
+  const volume = client.shadow.live.volume;
+  let dropAcks = true;
+  pedal.connect((bytes) => {
+    if (dropAcks && hexBytes(decodeFrame(bytes).data) === '14 08 00') return; // write A's acknowledgement is held up
+    client.receive(bytes);
+  });
+  await assert.rejects(run(client.setPresetVolume(10, { readBack: false })), NotAcknowledgedError);
+  // write B never reaches the pedal; while it waits, A's acknowledgement arrives after all
+  const send = pedal.send.bind(pedal);
+  pedal.send = (bytes) => { if (!(bytes[0] === 0xf0 && hexBytes(decodeFrame(bytes).data).startsWith('11 42'))) send(bytes); };
+  dropAcks = false;
+  const late = [];
+  client.on('lateAnswer', (a) => late.push(a.kind));
+  const shadow = [];
+  client.on('presetVolume', () => shadow.push('report'));
+  const mark = sent.length;
+  const b = client.setPresetVolume(20, { readBack: false });
+  await clock.advance(5);
+  client.receive(wire('14 08 00'));
+  await assert.rejects(run(b), NotAcknowledgedError, 'B was never applied and must not count as done');
+  assert.deepEqual(late, ['ack']);
+  assert.notEqual(client.shadow.live.volume, 20);
+  assert.equal(pedal.live.volume, 10, 'A was applied, B not');
+  assert.deepEqual(opcodes(sent, mark), ['11 42', '12 43']);
+  // B's ack was taken for A's, so nothing more is owed: the next write is acknowledged normally
+  pedal.send = send;
+  await run(client.setPresetVolume(volume, { readBack: false }));
+  assert.equal(client.stats.lateAnswers, 1);
+  assert.deepEqual(shadow, []);
+});
+
+test('the 12 43 check after a missing acknowledgement is asked once more when its answer is lost, and does not stop the client', async () => {
+  const rig = createRig();
+  const { client, pedal, run, sent } = rig;
+  let answers = 0;
+  pedal.connect((bytes) => {
+    const text = hexBytes(decodeFrame(bytes).data);
+    if (text === '14 08 00') return; // the acknowledgement is lost
+    if (text.startsWith('12 43') && answers++ === 0) return; // and so is the first answer to the check
+    client.receive(bytes);
+  });
+  await assert.rejects(run(client.setPresetVolume(10, { readBack: false })), NotAcknowledgedError);
+  assert.deepEqual(log(sent), ['11 42 01 20 01 00 0A', '12 43', '12 43']);
+  assert.equal(client.state, 'ready');
+  assert.equal(client.stats.retriedReads, 1);
+  // an answer to the check that does not fit: the pedal answers, so the write is unconfirmed, and nothing stops
+  pedal.connect((bytes) => {
+    const text = hexBytes(decodeFrame(bytes).data);
+    if (text === '14 08 00') return;
+    client.receive(text.startsWith('12 43') ? wire('12 43 00') : bytes);
+  });
+  await assert.rejects(run(client.setPresetVolume(11, { readBack: false })), (e) => e instanceof NotAcknowledgedError && /does not fit/.test(e.message));
+  assert.equal(client.state, 'ready');
+});
+
+test('a framing error from other traffic does not turn the client’s own late answers into somebody else’s', async () => {
+  // a read: its answer comes 1.5 s late, and a damaged frame of something else arrives while the client waits
+  const rig = createRig();
+  const { client, pedal, run, clock } = rig;
+  const late = [];
+  const reports = [];
+  const strays = [];
+  client.on('lateAnswer', (a) => late.push(a.kind));
+  client.on('report', (r) => { if (r.type !== 'dirty') reports.push(r.type); }); // 12 45 01 is the pedal's own report
+  client.on('stray', (s) => strays.push(s.status));
+  const damaged = () => { const bad = Uint8Array.from(wire('12 45 01')); bad[9] ^= 1; client.receive(bad); };
+  pedal.faults.when(0x1243, 'delay', 1, 1500);
+  const read = client.readCurrentPreset();
+  await clock.advance(10);
+  damaged();
+  assert.equal(await run(read), 0);
+  await clock.drain();
+  assert.equal(client.stats.framingErrors, 1);
+  assert.deepEqual([late, reports, strays], [['read'], [], []]);
+
+  // a write: its acknowledgement comes after the 12 43 check gave up on it
+  let held = null;
+  pedal.connect((bytes) => {
+    if (held === null && hexBytes(decodeFrame(bytes).data) === '14 08 00') { held = bytes; return; }
+    client.receive(bytes);
+  });
+  const write = client.setPresetVolume(10, { readBack: false });
+  await clock.advance(10);
+  damaged();
+  await assert.rejects(run(write), NotAcknowledgedError);
+  client.receive(held);
+  assert.deepEqual([late, reports, strays], [['read', 'ack'], [], []], 'the own late acknowledgement, not another program writing');
 });
 
 // --- the stray message after port open -------------------------------------------------------------------------------
@@ -868,9 +963,9 @@ test('savePreset stores the live buffer in the current preset, waits, and checks
   assert.deepEqual(log(sent, from), ['12 43', ...LIVE_READ, '11 4A 31 00 00 00 4D 69 6E 65 00 00 00 00 00 00 00 00 00', '12 4F 31 00 00 00', '12 40']);
   const acknowledged = pedal._answerUntil;
   const elapsed = clock.time - started;
-  assert.ok(elapsed >= 50 && elapsed < 500, `the read-back follows 50 ms after the acknowledgement, not a second later (${elapsed} ms)`);
+  assert.ok(elapsed >= 150 && elapsed < 500, `the read-back follows 150 ms after the acknowledgement, not a second later (${elapsed} ms)`);
   assert.ok(acknowledged > started);
-  assert.deepEqual([result.index, result.name, result.preset.volume], [49, 'Mine', 61]);
+  assert.deepEqual([result.index, result.name, result.preset.volume, result.reads], [49, 'Mine', 61, 1]);
   assert.equal(pedal.presets[49].name, 'Mine');
   assert.equal(pedal.presets[49].preset.volume, 61);
   assert.equal(client.shadow.names[49], 'Mine');
@@ -904,15 +999,59 @@ test('savePreset and renamePreset refuse factory presets and invalid names befor
   assert.equal(sent.length, 0);
 });
 
-test('savePreset notices a stored preset that differs from the live buffer', async () => {
-  const rig = createRig();
-  const { client, pedal, run } = rig;
+test('savePreset notices a stored preset that differs from the live buffer, after reading it twice', async () => {
+  const rig = createRig({ pedal: { storeDelay: { save: 0 } } });
+  const { client, pedal, run, sent } = rig;
   const send = pedal.send.bind(pedal);
   pedal.send = (bytes) => {
     send(bytes);
     if (bytes[0] === 0xf0 && decodeFrame(bytes).data[1] === 0x4a) pedal.presets[0].preset.volume = 1; // the store went wrong
   };
-  await assert.rejects(run(client.savePreset(0, 'Broken', OK)), (e) => e instanceof VerifyError && /differs from the live buffer/.test(e.message));
+  await assert.rejects(run(client.savePreset(0, 'Broken', OK)), (e) => e instanceof VerifyError && /differs from the live buffer \(2 reads\)/.test(e.message));
+  assert.equal(opcodes(sent).filter((op) => op === '12 4F').length, 2);
+});
+
+// The hardware acknowledges a save before it stores it: a stored read 53 ms after the acknowledgement still held
+// the old preset, one at 81 ms the new one (docs/editor-hardware-test.md, restore run 2). The simulated pedal
+// stores 80 ms after the acknowledgement by default.
+test('the acknowledgement of a save comes before the store: 50 ms after it is too early, the default wait is not', async () => {
+  // the timing before the hardware showed it: one read 50 ms after the acknowledgement finds the old preset
+  const early = createRig({ client: { timeouts: { storeSettle: 50 } } });
+  await early.run(early.client.setPresetVolume(61));
+  const mark = early.sent.length;
+  const result = await early.run(early.client.savePreset(0, 'Early', OK));
+  assert.equal(result.reads, 2, 'the first read held the old preset');
+  assert.deepEqual(opcodes(early.sent, mark).filter((op) => op === '12 4F'), ['12 4F', '12 4F']);
+  clean(early);
+  // the defaults: one read, and it already holds the save
+  const rig = createRig();
+  await rig.run(rig.client.setPresetVolume(61));
+  assert.equal((await rig.run(rig.client.savePreset(0, 'Mine', OK))).reads, 1);
+  clean(rig);
+});
+
+test('savePreset reads the stored preset once more when the first read does not show the save yet, and reports two reads', async () => {
+  const rig = createRig({ pedal: { storeDelay: { save: 200 } } });
+  const { client, pedal, run, sent, clock } = rig;
+  await run(client.setPresetVolume(61));
+  const mark = sent.length;
+  const started = clock.time;
+  const result = await run(client.savePreset(0, 'Slow', OK));
+  assert.deepEqual(log(sent, mark).slice(-3), ['12 4F 00 00 00 00', '12 4F 00 00 00 00', '12 40']);
+  assert.ok(clock.time - started >= 300, 'the second read follows 150 ms after the first');
+  assert.deepEqual([result.reads, result.name, result.preset.volume, pedal.presets[0].name], [2, 'Slow', 61, 'Slow']);
+  clean(rig);
+});
+
+test('savePreset fails when the second read still holds the old preset, and says it read twice', async () => {
+  const rig = createRig({ pedal: { storeDelay: { save: 1000 } } });
+  const { client, run, sent } = rig;
+  await run(client.setPresetVolume(61));
+  const mark = sent.length;
+  await assert.rejects(run(client.savePreset(0, 'Late', OK)), (e) => e instanceof VerifyError && /stored name reads "Sim 01" \(2 reads\)/.test(e.message));
+  assert.deepEqual(opcodes(sent, mark).filter((op) => op === '12 4F').length, 2, 'not more than two stored reads');
+  assert.equal(opcodes(sent, mark).includes('11 4A'), true);
+  assert.equal(opcodes(sent, mark).filter((op) => op === '11 4A').length, 1, 'the save is never repeated');
 });
 
 test('renamePreset renames the current preset and checks the name directory', async () => {
@@ -922,10 +1061,39 @@ test('renamePreset renames the current preset and checks the name directory', as
   const started = clock.time;
   const result = await run(client.renamePreset(0, 'New Name', OK));
   assert.deepEqual(log(sent), ['12 43', '11 4C 00 00 00 00 4E 65 77 20 4E 61 6D 65 00 00', '12 40']);
-  assert.ok(clock.time - started >= 50 && clock.time - started < 500, 'no settle second before the read-back');
+  assert.ok(clock.time - started >= 150 && clock.time - started < 500, 'no settle second before the read-back');
   assert.equal(result.names[0], 'New Name');
+  assert.equal(result.reads, 1);
   assert.equal(pedal.presets[0].name, 'New Name');
   assert.equal(JSON.stringify(pedal.presets[0].preset), sound);
+  clean(rig);
+});
+
+test('renamePreset reads the name directory once more when the new name is not there yet, and fails only after the second read', async () => {
+  const slow = createRig({ pedal: { storeDelay: { rename: 200 } } });
+  const result = await slow.run(slow.client.renamePreset(0, 'Slow', OK));
+  assert.deepEqual(log(slow.sent), ['12 43', '11 4C 00 00 00 00 53 6C 6F 77 00 00 00 00 00 00', '12 40', '12 40']);
+  assert.deepEqual([result.reads, result.names[0]], [2, 'Slow']);
+  clean(slow);
+  const never = createRig({ pedal: { storeDelay: { rename: 1000 } } });
+  await assert.rejects(never.run(never.client.renamePreset(0, 'Never', OK)), (e) => e instanceof VerifyError && /name directory reads "Sim 01" \(2 reads\)/.test(e.message));
+  assert.equal(opcodes(never.sent).filter((op) => op === '12 40').length, 2);
+});
+
+test('copyPreset keeps its 50 ms: a copy is stored when it is acknowledged', async () => {
+  const rig = createRig();
+  const { client, pedal, run, sent, clock } = rig;
+  const mark = sent.length;
+  const started = clock.time;
+  let readAt = null;
+  const send = pedal.send.bind(pedal);
+  pedal.send = (bytes) => {
+    if (readAt === null && bytes[0] === 0xf0 && hexBytes(decodeFrame(bytes).data).startsWith('12 4F')) readAt = clock.time;
+    send(bytes);
+  };
+  await run(client.copyPreset(49, 50, OK));
+  assert.ok(readAt - started >= 50 && readAt - started < 150, `the first stored read follows about 50 ms after the copy (${readAt - started} ms)`);
+  assert.equal(opcodes(sent, mark).filter((op) => op === '12 4F').length, 2, 'source and destination, no extra read');
   clean(rig);
 });
 
@@ -1062,7 +1230,7 @@ test('the looper: what was last sent is kept in the shadow, as the pedal reports
   client.on('report', () => assert.fail('the pedal reports nothing for the looper'));
   await run(client.setLooperRecordVolume(80));
   await run(client.setLooperPlayVolume(90));
-  await run(client.setLooperPlacement('pre'));
+  await run(client.setLooperPlacement('pre', OK));
   assert.deepEqual(client.shadow.looper, { lastSent: null, recordVolume: 80, playVolume: 90, placement: 'pre' });
   await run(client.looperRecord());
   assert.deepEqual([client.shadow.looper.lastSent, pedal.looper.state], ['record', 'recording']);
@@ -1072,7 +1240,7 @@ test('the looper: what was last sent is kept in the shadow, as the pedal reports
   assert.deepEqual([client.shadow.looper.lastSent, pedal.looper.state], ['stop', 'stopped']);
   await run(client.looperDelete(OK));
   assert.deepEqual([client.shadow.looper.lastSent, pedal.looper.state], ['delete', 'empty']);
-  await run(client.setLooperPlacement('post'));
+  await run(client.setLooperPlacement('post', OK));
   assert.deepEqual(log(sent), ['CC 65 80', 'CC 66 90', 'CC 67 127', 'CC 60 127', 'CC 62 127', 'CC 62 0', 'CC 64 127', 'CC 67 0']);
   assert.deepEqual(pedal.looper, { state: 'empty', recordVolume: 80, playVolume: 90, placement: 'post' });
   // the shadow is what was sent, not the looper's state: a loop recorded on the pedal itself stays unseen
@@ -1093,11 +1261,19 @@ test('the looper: delete sends nothing without confirm: true, and values outside
   assert.throws(() => client._send([0xb0, 64, 127]), GuardError);
   for (const attempt of [
     () => client.setLooperRecordVolume(101), () => client.setLooperPlayVolume(-1), () => client.setLooperPlayVolume(1.5),
-    () => client.setLooperPlacement('middle'), () => client.setLooperPlacement(127),
+    () => client.setLooperPlacement('middle', OK), () => client.setLooperPlacement(127, OK), () => client.setLooperPlacement('middle'),
   ]) assert.throws(attempt, RangeError);
   for (const bytes of [[0xb0, 60, 0], [0xb0, 64, 0], [0xb0, 62, 64], [0xb0, 61, 127], [0xb0, 63, 127], [0xb0, 67, 1]]) assert.throws(() => client._send(bytes, OK), GuardError);
   assert.equal(sent.length, mark);
   assert.deepEqual([pedal.looper.state, client.shadow.looper.lastSent], ['playing', 'play']);
+  // the placement empties the looper: nothing is sent without confirm: true either, and the shadow keeps "not known"
+  for (const options of [undefined, {}, { confirm: false }, { confirm: 1 }]) await assert.rejects(client.setLooperPlacement('pre', options), /confirm: true/);
+  for (const value of [0, 127]) assert.throws(() => client._send([0xb0, 67, value]), GuardError);
+  assert.equal(sent.length, mark);
+  assert.deepEqual([pedal.looper.state, pedal.looper.placement, client.shadow.looper.placement], ['playing', 'post', null]);
+  // with it, the loop is gone, as on the pedal; the last transport command sent stays what it was
+  await run(client.setLooperPlacement('pre', OK));
+  assert.deepEqual([pedal.looper.state, pedal.looper.placement, client.shadow.looper.placement, client.shadow.looper.lastSent], ['empty', 'pre', 'pre', 'play']);
   clean(rig);
 });
 

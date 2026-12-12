@@ -159,3 +159,19 @@ Records are history: an older record is not edited when a newer one changes it.
   production and development groups, pip, GitHub Actions; labels `dependencies`, `ci`). The browser checks take their Table Host
   ports from `E2E_PORT` (default 8187) so they can run beside the GE150's. *Why:* the same release process for both
   pedal games.
+- **E-018 · 2026-12-12 · Claude** — The protocol library synced from the Smart Box Editor (its SB-043, library
+  commit 41666b7). **A save is read back after 150 ms, and once more if needed.** Found on the pedal on
+  11 December 2026 (restore run 2 of the editor's hardware session, research repository
+  `docs/editor-hardware-test.md`, "After the save, read back too early"): the pedal acknowledged a save (`11 4A`)
+  before it stored it; a stored read of P50 answered 53 ms after the acknowledgement still held the old preset, one
+  at 81 ms held the new one, equal to the live buffer. The library's check after a save, 50 ms after the
+  acknowledgement, therefore failed although the save had worked. Save preset… and a rename (`11 4C`, treated like a
+  save) now wait 150 ms, read, and read once more 150 ms later if the save does not show yet; only a second read
+  that differs is an error. A copy is not used by the game. The library's simulated pedal, which the tests and the
+  browser checks use, stores a save 80 ms after the acknowledgement. The same sync brings three fixes from a code
+  review of the library (a late acknowledgement no longer completes the next write; the `12 43` check after a
+  missing acknowledgement is asked once more before the client stops; a broken frame from other traffic no longer
+  makes the game's own late answer look like another program), and an earlier library change: changing the
+  looper's Pre/Post takes the library's `confirm`, as it empties the looper. The phone already asks first and the
+  rules accept only a confirmed change (E-009), so the board now passes `confirm` for it, and `tests/safety.test.ts`
+  lists it. *Why:* a save that worked must not be reported as failed, and one that did not must still be.

@@ -8,7 +8,8 @@
 // - The never-send list (never.js) is checked first and separately, so that a later edit of the allow-list cannot
 //   let those messages through.
 // - Persistent writes (save, copy, rename, global settings: they survive a power cycle) need `{ confirm: true }`,
-//   and so does the one control change that erases something the user made (64, looper delete).
+//   and so do the two control changes that erase something the user made (64, looper delete, and 67, the
+//   looper's placement, which empties the looper).
 // - Host messages are single frames. A multi-part frame from the host is refused: the only multi-part messages a
 //   host could send are imports and uploads, which this library does not implement.
 
@@ -169,7 +170,8 @@ export function assertMessageAllowed(message, options = {}) {
 
 /**
  * Three plain MIDI bytes: a verified control change on channel 1 with an allowed value. `needsConfirm` is true
- * for one that erases something the user made (64, looper delete): it is sent only with `{ confirm: true }`.
+ * for one that erases something the user made (64, looper delete; 67, the looper's placement, which empties
+ * the looper): it is sent only with `{ confirm: true }`.
  * @param {ArrayLike<number>} bytes
  * @returns {{ allowed: boolean, reason: string, name: string, needsConfirm: boolean }}
  */

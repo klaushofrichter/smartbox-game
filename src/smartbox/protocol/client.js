@@ -69,11 +69,21 @@ export const DEFAULT_TIMEOUTS = Object.freeze({
   /** how long after the answer to the rule-3 check a late acknowledgement still counts as "arrived with it" */
   lateAck: 50,
   /**
-   * pause between the acknowledgement of a save or rename and its read-back. No settle time is needed: a read
-   * 50 ms after the acknowledgement held the new record, three times out of three (section 9). 50 ms is that
-   * verified gap, not a guess at something shorter
+   * pause between the acknowledgement of a save or rename and the first read-back. The pedal acknowledges a save
+   * before it stores it: a stored read 53 ms after the acknowledgement still held the old preset, one at 81 ms the
+   * new one (docs/editor-hardware-test.md, restore run 2; specification section 9). 150 ms is about twice that
    */
-  storeSettle: 50,
+  storeSettle: 150,
+  /**
+   * pause before the one further read when the first read after a save or rename does not show it yet; only a
+   * second read that still differs is a failure
+   */
+  storeRetry: 150,
+  /**
+   * pause between the acknowledgement of a copy and its read-back. A copy is stored when it is acknowledged: a
+   * read 53 ms after the acknowledgement held the copy, three runs out of three (docs/editor-hardware-test.md)
+   */
+  copySettle: 50,
   /** pause after a control change, which the pedal does not acknowledge */
   controlChange: 50,
   /** quiet time after a report before the client reads again on its own, so that it does not send into a run of reports */
@@ -324,14 +334,18 @@ export class SmartBoxClient {
     }
     const pending = this._pending;
     if (parsed.type === 'ack') {
-      if (parsed.status === 0 && pending && pending.kind === 'write') {
-        pending.done({ ok: true, reports: pending.reports });
-      } else if (parsed.status === 0 && pending && pending.wantAck && !pending.ackSeen) {
+      if (parsed.status === 0 && pending && pending.wantAck && !pending.ackSeen) {
         this._settleOwed('ack'); // the held acknowledgement the rule-3 check waits for
         pending.ackSeen = true;
       } else if (parsed.status === 0 && this._settleOwed('ack')) {
-        // The acknowledgement of a write this client gave up on, later than the rule-3 check allows for.
+        // The acknowledgement of a write this client gave up on, later than the rule-3 check allows for. It is
+        // that write's, not the one now waiting: acknowledgements carry nothing that says which write they
+        // answer, and they come in order. Taking it for the waiting write would let a write that was never
+        // applied count as done. The waiting write goes on waiting for its own.
+        if (pending && pending.kind === 'write') pending.tookEarlierAck = true;
         this._lateAnswer('ack', 0x1408, 'ack');
+      } else if (parsed.status === 0 && pending && pending.kind === 'write') {
+        pending.done({ ok: true, reports: pending.reports });
       } else {
         // 14 08 01 arrives about 0.3 s after the port is opened (section 4.1). It is never taken as the
         // acknowledgement of a write: only status 0 means "accepted".
@@ -494,6 +508,7 @@ export class SmartBoxClient {
         reports: [],
         broken: false,
         ackSeen: false,
+        tookEarlierAck: false,
         wantAck,
         done: (result) => {
           if (this._pending !== pending) return;
@@ -504,8 +519,12 @@ export class SmartBoxClient {
       };
       this._pending = pending;
       timer = this._timers.setTimeout(() => {
-        // Nothing came at all: the answer may still be on its way (a broken one has arrived, in pieces).
-        if (!pending.broken) this._owe(kind === 'write' ? 'ack' : opcode);
+        // The answer may still be on its way, so one late answer of this kind is excused. Also when a framing
+        // error was seen meanwhile: it may have come from other traffic on the port, and the client cannot tell
+        // (an excused answer that never comes only lapses after `timeouts.lateAnswer`). Not for a write whose
+        // acknowledgement was taken for an earlier write's: one acknowledgement did come after it, so owing
+        // another would make each following write's acknowledgement look late in turn.
+        if (!pending.tookEarlierAck) this._owe(kind === 'write' ? 'ack' : opcode);
         pending.done({ ok: false, reason: pending.broken ? 'incomplete answer' : 'no answer' });
       }, limit);
       try {
@@ -530,21 +549,34 @@ export class SmartBoxClient {
    * @returns {Promise<import('./messages.js').PedalMessage>}
    */
   async _read(message) {
+    return (await this._readAsking(message)).message;
+  }
+
+  /**
+   * `_read`, and with `wantAck` also whether a held acknowledgement arrived during any of the attempts (the
+   * rule-3 check). `stop` gives the reason and the error when both attempts get no complete answer.
+   * @param {Uint8Array} message
+   * @param {{ wantAck?: boolean, stop?: { reason: string, message: string } }} [options]
+   * @returns {Promise<{ message: import('./messages.js').PedalMessage, ackSeen: boolean }>}
+   */
+  async _readAsking(message, { wantAck = false, stop } = {}) {
     const wire = encodeHostMessage(message);
     const opcode = (message[0] << 8) | message[1];
     const what = hexBytes(message);
+    let ackSeen = false;
     for (let attempt = 0; attempt < 2; attempt++) {
       if (attempt === 1) {
         this.stats.retriedReads++;
         await this._delay(this.timeouts.retryDelay);
         this._assembler.reset();
       }
-      const result = await this._sendAndWait(wire, { kind: 'read', opcode, limit: this.timeouts.read });
-      if (result.ok) return result.message;
+      const result = await this._sendAndWait(wire, { kind: 'read', opcode, limit: this.timeouts.read, wantAck: wantAck && !ackSeen });
+      ackSeen ||= result.ackSeen;
+      if (result.ok) return { message: result.message, ackSeen };
       if (result.error) throw result.error; // a complete answer that does not fit the specification: asking again would not help
     }
-    this._stop(`no complete answer to ${what}, asked twice`);
-    throw new PedalSilentError(`no complete answer to ${what} after asking twice; the client has stopped sending`);
+    this._stop(stop?.reason ?? `no complete answer to ${what}, asked twice`);
+    throw new PedalSilentError(stop?.message ?? `no complete answer to ${what} after asking twice; the client has stopped sending`);
   }
 
   /**
@@ -559,13 +591,21 @@ export class SmartBoxClient {
     const result = await this._sendAndWait(wire, { kind: 'write', opcode: 0x1408, limit: this.timeouts.ack, confirm: options.confirm === true });
     if (result.ok) return { reports: result.reports, late: false };
     // Rule 3: do not repeat the write. One 12 43 read shows whether the pedal still answers; a held
-    // acknowledgement arrives together with its answer.
-    const check = await this._sendAndWait(encodeHostMessage(build.readCurrentPreset()), {
-      kind: 'read', opcode: OP_READ_CURRENT, limit: this.timeouts.read, wantAck: true,
-    });
-    if (!check.ok) {
-      this._stop(`no acknowledgement for ${what} and no answer to 12 43`);
-      throw new PedalSilentError(`no acknowledgement for ${what} and no answer to the 12 43 check; the client has stopped sending`);
+    // acknowledgement arrives together with its answer. The check is a read like any other: asked once more when
+    // its answer is lost or broken (rule 2, section 4.1), and only two failures stop the client.
+    let check;
+    try {
+      check = await this._readAsking(build.readCurrentPreset(), {
+        wantAck: true,
+        stop: {
+          reason: `no acknowledgement for ${what} and no answer to 12 43`,
+          message: `no acknowledgement for ${what} and no answer to the 12 43 check, asked twice; the client has stopped sending`,
+        },
+      });
+    } catch (error) {
+      // A complete answer that does not fit the specification: the pedal answers, the write stays unconfirmed.
+      if (!(error instanceof ProtocolError)) throw error;
+      throw new NotAcknowledgedError(`no acknowledgement for ${what}, and the 12 43 check got an answer that does not fit (${error.message}); whether it was applied is unknown, read back before going on`);
     }
     if (check.message.type === 'currentPreset') this.shadow.currentPreset = check.message.index;
     let acknowledged = check.ackSeen;
@@ -1019,9 +1059,27 @@ export class SmartBoxClient {
   }
 
   /**
+   * The read-back after a save or rename: waits `timeouts.storeSettle`, reads, and when `landed` says the write
+   * is not there yet, waits `timeouts.storeRetry` and reads once more. The caller judges the last read.
+   * @template T
+   * @param {() => Promise<T>} read @param {(value: T) => boolean} landed
+   * @returns {Promise<{ value: T, reads: 1 | 2 }>}
+   */
+  async _readStoredBack(read, landed) {
+    await this._delay(this.timeouts.storeSettle);
+    const first = await read();
+    if (landed(first)) return { value: first, reads: 1 };
+    await this._delay(this.timeouts.storeRetry);
+    return { value: await read(), reads: 2 };
+  }
+
+  /**
    * Store the live buffer in a user preset under a name (`11 4A`), then read the stored preset and the name
    * directory and check both. PERSISTENT: overwrites the preset. The pedal's acknowledgement of a save takes about
-   * 110 ms; the read-back follows `timeouts.storeSettle` after it (specification section 9).
+   * 110 ms, and it comes before the preset is stored (between 53 and 81 ms later, docs/editor-hardware-test.md,
+   * restore run 2). So the read-back follows `timeouts.storeSettle` after it, and a stored preset that does not
+   * show the save yet is read once more `timeouts.storeRetry` later; only then is a difference a `VerifyError`.
+   * `reads` in the result says how many stored reads it took (1 or 2).
    *
    * Verified for the preset that is current. Saving to another slot is untested on hardware and needs
    * `{ untestedOnHardware: true }`.
@@ -1040,20 +1098,23 @@ export class SmartBoxClient {
       const current = await this._needCurrent(index, 'Saving', options);
       const { live } = await this._readLiveChecked();
       await this._write(message, { confirm: true });
-      await this._delay(this.timeouts.storeSettle);
-      const stored = await this._readStored(index);
-      if (stored.name !== name) throw new VerifyError(`the preset was saved as ${JSON.stringify(name)}, but its stored name reads ${JSON.stringify(stored.name)}`);
-      if (!samePreset(stored.preset, live)) throw new VerifyError('the stored preset read after the save differs from the live buffer');
+      // The acknowledgement comes before the store: wait, read, and read once more if it has not landed yet.
+      const landed = (record) => record.name === name && samePreset(record.preset, live);
+      const { value: stored, reads } = await this._readStoredBack(() => this._readStored(index), landed);
+      if (stored.name !== name) throw new VerifyError(`the preset was saved as ${JSON.stringify(name)}, but its stored name reads ${JSON.stringify(stored.name)} (${reads} reads)`);
+      if (!samePreset(stored.preset, live)) throw new VerifyError(`the stored preset read after the save differs from the live buffer (${reads} reads)`);
       const names = await this._readNames();
       if (names[index] !== name) throw new VerifyError(`the name directory reads ${JSON.stringify(names[index])} after the save`);
       if (current === index) this.shadow.dirty = false;
       this._emit('shadow', this.shadow);
-      return { index, name, preset: stored.preset };
+      return { index, name, preset: stored.preset, reads };
     });
   }
 
   /**
-   * Rename a user preset (`11 4C`), then read the name directory and check. PERSISTENT.
+   * Rename a user preset (`11 4C`), then read the name directory and check, with the same timing as a save:
+   * `timeouts.storeSettle`, and one more read `timeouts.storeRetry` later if the name is not there yet (`reads`
+   * in the result). PERSISTENT.
    *
    * Verified for the preset that is current. Renaming another one is untested on hardware and needs
    * `{ untestedOnHardware: true }`.
@@ -1071,10 +1132,11 @@ export class SmartBoxClient {
     return this._run(async () => {
       await this._needCurrent(index, 'Renaming', options);
       await this._write(message, { confirm: true });
-      await this._delay(this.timeouts.storeSettle);
-      const names = await this._readNames();
-      if (names[index] !== name) throw new VerifyError(`the preset was renamed to ${JSON.stringify(name)}, but the name directory reads ${JSON.stringify(names[index])}`);
-      return { index, name, names: names.slice() };
+      // Treated like a save: one read 61 ms after the acknowledgement held the new name (section 9), too few to
+      // count on after what a save showed.
+      const { value: names, reads } = await this._readStoredBack(() => this._readNames(), (list) => list[index] === name);
+      if (names[index] !== name) throw new VerifyError(`the preset was renamed to ${JSON.stringify(name)}, but the name directory reads ${JSON.stringify(names[index])} (${reads} reads)`);
+      return { index, name, names: names.slice(), reads };
     });
   }
 
@@ -1105,7 +1167,7 @@ export class SmartBoxClient {
     }
     return this._run(async () => {
       await this._write(message, { confirm: true });
-      await this._delay(this.timeouts.storeSettle);
+      await this._delay(this.timeouts.copySettle);
       const from = await this._readStored(source);
       const to = await this._readStored(destination);
       if (to.name !== from.name || !samePreset(to.preset, from.preset)) {
@@ -1241,7 +1303,8 @@ export class SmartBoxClient {
 
   // The looper (control changes 60-67, specification section 2). The pedal reports none of them and no read
   // shows the looper, so `shadow.looper` holds what this client last sent and nothing more. Each was verified
-  // with the looper screen open (`setLooperScreen(true)`), one value each for record and delete.
+  // with the looper screen open (`setLooperScreen(true)`), one value each for record and delete. Two of them erase
+// the loop and need `{ confirm: true }`: delete, and the placement.
 
   /** CC 60: start recording (verified on an empty looper). */
   looperRecord() {
@@ -1283,8 +1346,22 @@ export class SmartBoxClient {
     return this._shadowControl(cc.looperPlayVolume(volume), (s) => { s.looper.playVolume = volume; });
   }
 
-  /** CC 67: the looper before the effects ("pre") or after them ("post"). @param {'pre' | 'post'} placement */
-  setLooperPlacement(placement) {
-    return this._shadowControl(cc.looperPlacement(placement), (s) => { s.looper.placement = placement; });
+  /**
+   * CC 67: the looper before the effects ("pre") or after them ("post"). Changing the placement empties the
+   * looper (seen on the pedal with a stopped loop), and the loop cannot be brought back: ask the user first, then
+   * pass `{ confirm: true }`. Without it nothing is sent. `shadow.looper.lastSent` stays what it was: it is the
+   * last transport command, and the placement is none.
+   * @param {'pre' | 'post'} placement
+   * @param {{ confirm: true }} options
+   */
+  setLooperPlacement(placement, options) {
+    let bytes;
+    try {
+      bytes = cc.looperPlacement(placement, options);
+    } catch (error) {
+      if (error instanceof RangeError) throw error; // a placement that does not exist, like every other value out of range
+      return Promise.reject(error);
+    }
+    return this._shadowControl(bytes, (s) => { s.looper.placement = placement; }, { confirm: true });
   }
 }
