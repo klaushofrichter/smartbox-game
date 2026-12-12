@@ -25,9 +25,9 @@ describe("what reaches the pedal", () => {
     expect(board + deck).not.toMatch(/untestedOnHardware/);
   });
 
-  it("the library's confirm is passed only for Save preset…, a rename and deleting the loop, each asked first", () => {
+  it("the library's confirm is passed only for Save preset…, a rename, deleting the loop and Pre/Post, each asked first", () => {
     const lines = board.split("\n").filter((l) => /confirm:\s*true/.test(l));
-    expect(lines.map((l) => l.match(/(savePreset|renamePreset|looperDelete)\(/)?.[1]).sort()).toEqual(["looperDelete", "renamePreset", "savePreset"]);
+    expect(lines.map((l) => l.match(/(savePreset|renamePreset|looperDelete|setLooperPlacement)\(/)?.[1]).sort()).toEqual(["looperDelete", "renamePreset", "savePreset", "setLooperPlacement"]);
     // and never anything the game leaves out in this version: settings, copy, footswitch targets, the expression pedal
     expect(board).not.toMatch(/\b(writeSetting|copyPreset|setFootswitchTarget|setExpressionTarget|assignFootswitch|controlMasterVolume)\(/);
   });

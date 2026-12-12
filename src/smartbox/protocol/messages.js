@@ -262,9 +262,16 @@ export const cc = Object.freeze({
   looperRecordVolume: (volume) => controlChange(65, volume),
   /** CC 66. @param {number} volume 0-100 */
   looperPlayVolume: (volume) => controlChange(66, volume),
-  /** CC 67: the looper before the effects ("pre", 127) or after them ("post", 0). @param {'pre' | 'post'} placement */
-  looperPlacement(placement) {
+  /**
+   * CC 67: the looper before the effects ("pre", 127) or after them ("post", 0). Changing the placement empties
+   * the looper (seen on the pedal: a stopped loop was gone after Post was changed to Pre), and the loop cannot be
+   * brought back, so this needs `{ confirm: true }`, like the send guard.
+   * @param {'pre' | 'post'} placement
+   * @param {{ confirm: true }} options
+   */
+  looperPlacement(placement, options) {
     need(Object.hasOwn(LOOPER_PLACEMENTS, placement), 'placement must be "pre" or "post"');
+    if (!options || options.confirm !== true) throw new Error('changing the placement empties the looper, and the loop cannot be brought back: ask the user, then pass { confirm: true }');
     return controlChange(67, LOOPER_PLACEMENTS[placement]);
   },
   /** CC 92: the drum machine's editor. @param {boolean} open */

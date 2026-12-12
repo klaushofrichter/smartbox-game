@@ -516,7 +516,8 @@ export function mount(root, ctx) {
       looperDelete: () => c.looperDelete({ confirm: true }),
       looperRecordVolume: () => c.setLooperRecordVolume(value),
       looperPlayVolume: () => c.setLooperPlayVolume(value),
-      looperPlacement: () => c.setLooperPlacement(value),
+      // the phone asked and the player said yes (the rules accept it only then): it empties the looper
+      looperPlacement: () => c.setLooperPlacement(value, { confirm: true }),
     }[name];
     if (!call) return;
     await call();

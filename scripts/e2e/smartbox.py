@@ -248,7 +248,8 @@ def main():
             board.locator(".sb-sheet .sb-yes").click()
             wait(lambda: sent(board, 0x114A) == stores + 1, 5, "the store on the pedal")
             wait(lambda: not board.locator(".sb-name").inner_text().endswith("*"), 5, "Save preset… to clear the mark")
-            assert abs(pedal(board, "p.presets[2].preset.values[3][0]") - amp) < 0.01, "the stored preset holds the sound"
+            # the pedal stores a save shortly after its acknowledgement (E-018), as the simulated pedal does
+            wait(lambda: abs(pedal(board, "p.presets[2].preset.values[3][0]") - amp) < 0.01, 5, "the stored preset to hold the sound")
 
             # A rename from the phone asks on the board before it is written.
             deck.once("dialog", lambda d: d.accept("Lead Tone"))

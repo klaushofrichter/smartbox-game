@@ -270,6 +270,39 @@ test('11 4A stores the live buffer under the name: 12 45 00 if there were change
   assert.notDeepEqual(pedal.presets[0], pedal.presets[50]);
 });
 
+test('11 4A is acknowledged before it is stored: a read 53 ms after the acknowledgement gets the old preset, 81 ms the new', async () => {
+  // docs/editor-hardware-test.md, restore run 2: the stored read at +53 ms held the old P50, the one at +81 ms the new
+  const { pedal, frames, clock } = bench();
+  const old = pedal.presets[0].name;
+  const reads = [];
+  const read = (at) => clock.setTimeout(() => {
+    reads.push({ at });
+    pedal.send(encodeFrame({ count: 1, index: 0, data: fromHex('12 4F 00 00 00 00') }));
+  }, at);
+  pedal.send(encodeFrame({ count: 1, index: 0, data: fromHex('11 4A 00 00 00 00 4E 65 77 00 00 00 00 00 00 00 00 00 00') }));
+  await clock.advance(5);
+  const ackAt = frames.find(({ frame }) => hexBytes(frame.data) === ACK).at;
+  read(ackAt + 53 - clock.time);
+  await clock.advance(60);
+  read(ackAt + 81 - clock.time);
+  await clock.drain();
+  const assembler = new Assembler();
+  const names = frames.map(({ frame }) => assembler.push(frame).message).filter(Boolean).map(parsePedalMessage).filter((m) => m.type === 'stored').map((m) => m.name);
+  assert.deepEqual(names, [old, 'New']);
+  assert.equal(reads.length, 2);
+  // configurable: 0 stores at once, as before the hardware showed otherwise
+  const atOnce = bench({ storeDelay: { save: 0 } });
+  atOnce.pedal.send(encodeFrame({ count: 1, index: 0, data: fromHex('11 4A 00 00 00 00 4E 65 77 00 00 00 00 00 00 00 00 00 00') }));
+  assert.equal(atOnce.pedal.presets[0].name, 'New');
+  // a rename is stored at once by default, later when asked
+  const slow = bench({ storeDelay: { rename: 100 } });
+  slow.pedal.send(encodeFrame({ count: 1, index: 0, data: fromHex('11 4C 03 00 00 00 52 65 6E 00 00 00 00 00 00 00') }));
+  await slow.clock.advance(50);
+  assert.equal(slow.pedal.presets[3].name, 'Sim 04');
+  await slow.clock.drain();
+  assert.equal(slow.pedal.presets[3].name, 'Ren');
+});
+
 test('11 4C renames and leaves the sound: 12 1B 02, acknowledgement', async () => {
   const { hex, ask, pedal } = bench();
   const before = JSON.stringify(pedal.presets[3].preset);
@@ -486,6 +519,21 @@ test('the looper: volumes 0 to 100 and the placement, silently; other values are
   assert.deepEqual(pedal.looper, { state: 'empty', recordVolume: 0, playVolume: 100, placement: 'post' });
   pedal.hand.setLooperState({ state: 'playing' });
   assert.equal(pedal.looper.state, 'playing');
+});
+
+test('the looper: a change of the placement empties it, the volumes and the same placement again do not', async () => {
+  const { hex, pedal } = bench();
+  for (const state of ['stopped', 'playing', 'recording']) {
+    for (const [message, placement] of [['B0 43 7F', 'pre'], ['B0 43 00', 'post']]) {
+      pedal.hand.setLooperState({ state });
+      // as on the pedal: record volume, play volume and the placement it already has leave the loop
+      for (const same of ['B0 41 50', 'B0 42 46', placement === 'pre' ? 'B0 43 00' : 'B0 43 7F']) assert.deepEqual(await hex(same), []);
+      assert.equal(pedal.looper.state, state, `${state}, before ${placement}`);
+      assert.deepEqual(await hex(message), []);
+      assert.deepEqual([pedal.looper.state, pedal.looper.placement], ['empty', placement], `${state} to ${placement}`);
+    }
+  }
+  assert.deepEqual(pedal.rejected, []);
 });
 
 test('opening the port on a fresh MIDI server brings 14 08 01 after 0.3 s', async () => {

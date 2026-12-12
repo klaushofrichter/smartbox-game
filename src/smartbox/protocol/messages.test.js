@@ -161,13 +161,14 @@ test('control change builders', () => {
   assert.equal(h(cc.looperDelete({ confirm: true })), 'B0 40 7F');
   assert.equal(h(cc.looperRecordVolume(80)), 'B0 41 50');
   assert.equal(h(cc.looperPlayVolume(96)), 'B0 42 60');
-  assert.equal(h(cc.looperPlacement('pre')), 'B0 43 7F');
-  assert.equal(h(cc.looperPlacement('post')), 'B0 43 00');
+  assert.equal(h(cc.looperPlacement('pre', { confirm: true })), 'B0 43 7F');
+  assert.equal(h(cc.looperPlacement('post', { confirm: true })), 'B0 43 00');
   const refused = [
     () => cc.selectPreset(100), () => cc.selectPreset(-1), () => cc.masterVolume(101), () => cc.presetVolume(-1), () => cc.module(9, true),
     () => cc.module(0, 1), () => cc.tempo(39), () => cc.tempo(261), () => cc.tuner(127), () => cc.drumRhythm(10), () => cc.drumVolume(101), () => cc.drumVolume(1.5),
     () => cc.looperPlay(127), () => cc.looperPlay(0), () => cc.looperRecordVolume(101), () => cc.looperRecordVolume(-1), () => cc.looperPlayVolume(101),
-    () => cc.looperPlayVolume(50.5), () => cc.looperPlacement(127), () => cc.looperPlacement('Pre'), () => cc.looperPlacement('toString'), () => cc.looperPlacement(undefined),
+    () => cc.looperPlayVolume(50.5), () => cc.looperPlacement(127, { confirm: true }), () => cc.looperPlacement('Pre', { confirm: true }), () => cc.looperPlacement('toString', { confirm: true }), () => cc.looperPlacement(undefined, { confirm: true }),
+    () => cc.looperPlacement(127), () => cc.looperPlacement('middle'),
   ];
   for (const attempt of refused) assert.throws(attempt, RangeError, attempt.toString());
 });
