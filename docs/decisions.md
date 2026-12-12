@@ -56,8 +56,9 @@ Records are history: an older record is not edited when a newer one changes it.
 - **E-005 · 2026-12-11 · Claude** — Safety, as the editor's SB-005 and GE150 E-009: everything reaches the pedal
   through the library's guarded client, so the never-send list (factory reset `11 3F`, the firmware family `11 6x`,
   count `FF`, `12 30`) and the allow-list hold for every byte; the game builds no bytes. Persistent writes pass the
-  library's `confirm` only after a yes on the board: **Save preset…** (`11 4A`) and a rename (`11 4C`), each only for
-  the user preset that plays (the case verified on the pedal). Deleting the loop is confirmed on the phone. Nothing
+  library's `confirm` only after a yes given for that write: **Save preset…** (`11 4A`) and a rename (`11 4C`) on
+  the board, and "Save and switch" in the board's or the phone's own question (E-019), each only for the user preset
+  that plays and that the yes was given for (the case verified on the pedal). Deleting the loop is confirmed on the phone. Nothing
   passes `untestedOnHardware`. **Not in this version:** copying presets, restoring backups, importing presets, IR and
   Clone uploads, global settings (master volume, levels, the EXP/FS jack and its targets), footswitch assignment,
   switching the footswitches between preset and stomp mode. `tests/safety.test.ts` checks the source and the bundle.
@@ -175,3 +176,11 @@ Records are history: an older record is not edited when a newer one changes it.
   looper's Pre/Post takes the library's `confirm`, as it empties the looper. The phone already asks first and the
   rules accept only a confirmed change (E-009), so the board now passes `confirm` for it, and `tests/safety.test.ts`
   lists it. *Why:* a save that worked must not be reported as failed, and one that did not must still be.
+- **E-019 · 2026-12-12 · Klaus** — Asked whether the phone's yes alone is enough for "Save and switch" answered on the
+  phone (the board then stores the preset with the library's `confirm`), or whether the board must ask too: "Ok for
+  the board. This is a one player game". **The phone's yes in its own "Save and switch" question is the yes for that
+  save; the board does not ask again**: one player holds both. As before, the save is only for the user preset that
+  plays and only for the one the question was about: the rules refuse an answer about a preset that no longer plays,
+  and the board stores nothing (and says so) if the pedal plays another one when the save comes to run. The board's
+  own "Save and switch" keeps the preset it asked about the same way. *Why:* one player at the table answers both
+  screens; asking twice adds nothing.

@@ -118,6 +118,8 @@ export interface State {
   stats: { recalls: number; applied: number; switched: number; captured: number; controls: number };
   /** An open "save before switching?" question. */
   confirming: Confirming;
+  /** Game time when the player now in the seat took it (0, or an exchange): the summary counts their minutes from it. */
+  since?: number;
 }
 
 const PRESETS = 100;
@@ -341,7 +343,7 @@ function view(s: State) {
 }
 
 function minutes(s: State) {
-  return Math.max(0, Math.round((s.endedAt ?? 0) / 60000));
+  return Math.max(0, Math.round(((s.endedAt ?? 0) - (s.since ?? 0)) / 60000));
 }
 
 function describeStep(step: StepInfo<State>): StepDescription | null {
@@ -388,6 +390,7 @@ export default defineGame<State>({
       click: { on: false, bpm: 100, follow: true, beats: 4, run: 0 },
       stats: { recalls: 0, applied: 0, switched: 0, captured: 0, controls: 0 },
       confirming: null,
+      since: ctx.now(),
     };
   },
 
@@ -421,13 +424,16 @@ export default defineGame<State>({
         // a footswitch (or the knob) on the pedal selected a preset; the board applied the configuration triggered by it
         const index = int(p.index, 0, PRESETS - 1);
         if (index === null) return { reject: "That is not a preset of the Smart Box" };
+        // a configuration applied on top leaves unsaved changes: the board says so (a fresh preset has none)
+        if ("dirty" in p && typeof p.dirty !== "boolean") return { reject: "Unknown state of unsaved changes" };
+        const dirty = p.dirty === true;
         const applied = typeof p.config === "string" && state.configs.some((c) => c.id === p.config);
         return {
           // (a question about switching is moot: the pedal switched by itself)
           state: {
             ...state,
             confirming: null,
-            pedal: { ...state.pedal, current: index, dirty: false },
+            pedal: { ...state.pedal, current: index, dirty },
             stats: { ...state.stats, switched: state.stats.switched + 1, applied: state.stats.applied + (applied ? 1 : 0) },
           },
           events: applied ? [{ name: "applied", data: { id: p.config, index } }] : [],
@@ -518,7 +524,8 @@ export default defineGame<State>({
       case "click": {
         const bpm = "bpm" in p ? int(p.bpm, 30, 300) : state.click.bpm;
         const beats = "beats" in p ? int(p.beats, 1, 12) : state.click.beats;
-        if (bpm === null || beats === null) return { reject: "That tempo is out of range (30 to 300 BPM)" };
+        if (bpm === null) return { reject: "That tempo is out of range (30 to 300 BPM)" };
+        if (beats === null) return { reject: "A bar has 1 to 12 beats" };
         const on = typeof p.on === "boolean" ? p.on : state.click.on;
         const follow = typeof p.follow === "boolean" ? p.follow : state.click.follow;
         const click: Click = { on, bpm, beats, follow, run: on && !state.click.on ? state.click.run + 1 : state.click.run };
@@ -564,14 +571,25 @@ export default defineGame<State>({
     return {
       text: `${state.player || "The player"} played${m ? ` for ${count(m, "minute")}` : ""}${parts.length ? ` and ${list(parts)}` : ""}.`,
       highlights: { minutes: m, recalls, applied, switched, captured, controls },
-      table: { columns: ["Player", "Recalls", "Footswitch", "Minutes"], rows: [[state.player, recalls, switched, m]] },
+      // (the footswitches' column counts what the text says: configurations they applied)
+      table: { columns: ["Player", "Recalls", "Footswitch", "Minutes"], rows: [[state.player, recalls, applied, m]] },
     };
   },
 
-  onSeatChanged(state, seat) {
-    // Another person: the last player's queued commands and counts end. The configurations are the table's,
-    // everyone's who plays here (E-012), so they stay.
-    return { state: { ...state, player: seat.name, commands: [], confirming: null, stats: { recalls: 0, applied: 0, switched: 0, captured: 0, controls: 0 } } };
+  onSeatChanged(state, seat, ctx) {
+    // Another person: the last player's queued commands and counts end, and their minutes count from now. The
+    // configurations are the table's, everyone's who plays here (E-012), so they stay. A question the last player's
+    // phone had open goes with that phone; one the board shows stays open on the board, which still closes it.
+    return {
+      state: {
+        ...state,
+        player: seat.name,
+        commands: [],
+        confirming: state.confirming === "board" ? "board" : null,
+        since: ctx.now(),
+        stats: { recalls: 0, applied: 0, switched: 0, captured: 0, controls: 0 },
+      },
+    };
   },
 
   describe: describeStep,

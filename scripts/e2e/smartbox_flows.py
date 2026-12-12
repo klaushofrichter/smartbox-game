@@ -2,10 +2,12 @@
   - a board that was away (reloaded) carries out what the phone asked meanwhile, exactly once (E-003);
   - the board asking about unsaved changes: the phone waits, Cancel keeps the preset, Discard and switch switches
     without storing;
+  - a rename asked on the phone waits while the board asks, then asks (it does not replace the question);
+  - Save configuration… beyond 32 configurations says why it saved nothing;
   - the configurations are the table's: the next game has them (E-012).
   python3 scripts/e2e/smartbox_flows.py out/
 """
-import os, sys, time
+import json, os, sys, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
@@ -83,7 +85,16 @@ def main():
             wait(lambda: deck.locator(".sd-next").is_disabled(), 5, "the phone's arrows to wait for the board")
             assert deck.locator(".sd-board-asks").is_visible()
             shot(board, "board-confirm")
+            # a rename asked on the phone meanwhile waits until the board's question is answered, then asks
+            renames = sent(board, 0x114C)
+            deck.once("dialog", lambda d: d.accept("Waits"))
+            deck.locator(".sd-rename").click()
+            time.sleep(1)
+            assert board.locator(".sb-sheet .sb-discard").is_visible(), "the rename does not replace the board's question"
             board.locator(".sb-sheet .sb-no").click()
+            wait(lambda: "Rename P04?" in board.locator(".sb-sheet-title").inner_text(), 5, "the rename to ask once the question closed")
+            board.locator(".sb-sheet .sb-no").click()
+            assert sent(board, 0x114C) == renames, "Cancel renames nothing"
             wait(lambda: deck.locator(".sd-next").is_enabled(), 5, "the phone free again after Cancel")
             assert board.evaluate("() => window.__pedal.pedal.current") == 3, "Cancel keeps the preset"
             board.locator(".sb-preset[data-index='5']").click()
@@ -91,6 +102,29 @@ def main():
             wait(lambda: board.evaluate("() => window.__pedal.pedal.current") == 5, 5, "Discard and switch to switch")
             assert sent(board, 0x114A) == stores, "Discard and switch stores nothing"
             a("POST", "/game/prefs", {"prefs": {"confirm": False}})
+
+            # At most 32 configurations: Save configuration… says why it saved nothing.
+            kept = a("GET", "/game-data/smartbox")["data"]["configs"]
+            assert len(kept) == 1, kept
+            more = [{**kept[0], "id": f"more-{k}", "name": f"More {k}", "slot": None, "trigger": None} for k in range(31)]
+            full = os.path.join(OUT, "smartbox-flows-32.json")
+            with open(full, "w") as f:
+                json.dump({"format": "smartbox-configurations", "version": 1, "configs": kept + more}, f)
+            board.locator(".sb-tab[data-tab=configs]").click()
+            board.locator(".sb-file-input").set_input_files(full)
+            board.locator(".sb-sheet .sb-yes").click()
+            wait(lambda: board.locator(".sb-config").count() == 32, 5, "32 configurations")
+            board.locator(".sb-capture").click()
+            board.locator(".sb-sheet .sb-yes").click()
+            wait(lambda: board.locator(".sb-sheet-title").inner_text() == "Not saved", 5, "the board to say the configuration was not saved")
+            assert "At most 32 configurations" in board.locator(".sb-sheet-text").inner_text()
+            board.locator(".sb-sheet .sb-yes").click()
+            with open(full, "w") as f:
+                json.dump({"format": "smartbox-configurations", "version": 1, "configs": kept}, f)
+            board.locator(".sb-file-input").set_input_files(full)
+            board.locator(".sb-sheet .sb-yes").click()
+            wait(lambda: board.locator(".sb-config").count() == 1, 5, "the one configuration back")
+            wait(lambda: len(a("GET", "/game-data/smartbox")["data"].get("configs", [])) == 1, 5, "the table to keep it")
 
             # The next game has the table's configuration.
             a("POST", "/game/end")
