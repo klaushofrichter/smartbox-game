@@ -168,9 +168,10 @@ export function mount(root, ctx) {
   const forTable = (configs) => (configs ?? []).map(({ id, name, slot, trigger, preset, modules, clone }) => ({ id, name, slot, trigger, preset, modules, clone }));
   let tableAsked = false, tableHas = null, tableWriting = false, tableRetry = null;
   async function syncTable() {
-    if (dead || !plays() || view.done) return;
+    if (dead || !plays()) return;
     if (!view.synced) {
-      if (tableAsked) return;
+      // (a session that is over brings nothing; a write-back still in flight when it ended finishes below)
+      if (tableAsked || view.done) return;
       tableAsked = true;
       try {
         // A table that can't be asked just now throws: asked again later, never taken for a table without
@@ -436,7 +437,8 @@ export function mount(root, ctx) {
     later(async () => {
       const c = view?.configs.find((x) => x.trigger === index);
       if (c) await applyConfig({ ...c, preset: index }, true);
-      if (plays()) ctx.act(playerSeat(), "switched", c ? { index, config: c.id } : { index });
+      // with its unsaved changes: a configuration applied on top leaves some, which the rules cannot know
+      if (plays()) ctx.act(playerSeat(), "switched", c ? { index, config: c.id, dirty: dirty === true } : { index, dirty: dirty === true });
     });
   }
 
@@ -465,14 +467,18 @@ export function mount(root, ctx) {
     return busy;
   }
 
-  /** The phone's "Save and switch": stores only the preset it asked about, never one the pedal switched to meanwhile. */
-  async function savePhoneAsked(index) {
+  /**
+   * "Save and switch", answered on the phone (`who` "phone") or the board: stores only the preset the question was
+   * about, never one the pedal switched to meanwhile. The yes given in that question is the yes for this save (E-019).
+   */
+  async function saveAsked(index, who) {
     if (index !== current()) {
-      notice(`not saved: the phone asked about ${lib.presetLabel(index)}, the pedal plays ${lib.presetLabel(current())}`);
+      notice(`not saved: the ${who} asked about ${lib.presetLabel(index)}, the pedal plays ${lib.presetLabel(current())}`);
       return;
     }
     await storeCurrent();
   }
+  const savePhoneAsked = (index) => saveAsked(index, "phone");
 
   async function select(index) {
     const c = client();
@@ -829,9 +835,24 @@ export function mount(root, ctx) {
   }
   function closeSheet() {
     $(".sb-sheet-wrap").hidden = true;
+    if (waiting.length) setTimeout(nextWaiting); // (after the button that closed it has run)
     if (!asking) return;
     asking = false;
     if (plays()) ctx.act(playerSeat(), "confirm", { from: "board", on: false });
+  }
+  const sheetOpen = () => !$(".sb-sheet-wrap").hidden;
+  /**
+   * Questions that do not come from a touch here (a rename asked on the phone, an answer that came later) wait while
+   * another sheet is open, rather than replace it and lose what it asked; each opens when the sheet before it closed.
+   */
+  const waiting = [];
+  function whenFree(open) {
+    if (sheetOpen() || waiting.length) waiting.push(open);
+    else open();
+  }
+  function nextWaiting() {
+    // (one that opens nothing, a rename the pedal has switched away from, lets the next one ask)
+    while (!dead && !sheetOpen() && waiting.length) waiting.shift()();
   }
 
   /**
@@ -873,7 +894,8 @@ export function mount(root, ctx) {
       `"${name}" has unsaved changes. ${to === from ? `Selecting ${to} again reloads it and` : `Switching to ${to}`} discards them${factory ? " (a factory preset cannot be saved)" : `, unless you save them to ${from} first`}.`,
       [
         { label: "Discard and switch", cls: "sb-discard", run: () => later(go) },
-        ...(factory ? [] : [{ label: "Save and switch", primary: true, run: () => later(async () => (await storeCurrent(), await go())) }]),
+        // (the save is for the preset asked about: `now`, not whatever plays when the job runs)
+        ...(factory ? [] : [{ label: "Save and switch", primary: true, run: () => later(async () => (await saveAsked(now, "board"), await go())) }]),
       ],
     );
   }
@@ -985,8 +1007,14 @@ export function mount(root, ctx) {
     reportLive();
   }
 
-  /** A new name for the playing user preset, typed on the phone: asked here before it is written (E-006). */
+  /**
+   * A new name for the playing user preset, typed on the phone: asked here before it is written (E-006), once the
+   * board's open question or sheet is closed.
+   */
   function askRename(index, name) {
+    whenFree(() => openRename(index, name));
+  }
+  function openRename(index, name) {
     if (index !== current()) return notice(`not renamed: the phone asked about ${label(index)}, the pedal plays ${label(current())}`);
     ask(
       `Rename ${label(index)}?`,
@@ -1059,7 +1087,7 @@ export function mount(root, ctx) {
         primary: true,
         run: async () => {
           const r = await ctx.act(playerSeat(), "configs", { list, replace: true });
-          if (r && !r.ok) ask("Not loaded", r.reason || "The game did not take the file.", [{ label: "OK", primary: true, run: () => {} }]);
+          if (r && !r.ok) whenFree(() => ask("Not loaded", r.reason || "The game did not take the file.", [{ label: "OK", primary: true, run: () => {} }]));
         },
       }],
     );
@@ -1185,8 +1213,11 @@ export function mount(root, ctx) {
             clone: mods.includes(3) ? lib.usesClone(now) : null,
           };
           closeSheet();
-          ctx.act(playerSeat(), "capture", { config });
           tab = "configs";
+          // a refused one (at most 32 configurations) says why, as Load all from file… does
+          Promise.resolve(ctx.act(playerSeat(), "capture", { config }))
+            .then((r) => r && !r.ok && whenFree(() => ask("Not saved", r.reason || "The game did not take the configuration.", [{ label: "OK", primary: true, run: () => {} }])))
+            .catch(() => {});
           return;
         } else return;
         el.innerHTML = render();
