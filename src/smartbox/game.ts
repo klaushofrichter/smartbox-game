@@ -11,7 +11,7 @@ export const catalog = catalogJson as unknown as {
   counts: Record<string, number>;
   modules: { id: number; name: string; effects: CatalogEffect[] }[];
 };
-export const catalogIndex = indexCatalog(catalog as any);
+const catalogIndex = indexCatalog(catalog as any);
 
 export interface CatalogParam {
   id: number;
@@ -49,7 +49,7 @@ export const SUPPORTED_FIRMWARE = ["V1.0.5"];
 /** The nine modules of the signal chain, by number (Clone, 9, is the AMP's other side). */
 export const CHAIN_MODULES = [0, 1, 2, 3, 4, 5, 6, 7, 8];
 /** DRV, AMP, IR and EQ move as one block (the library's isValidChain). */
-export const BLOCK = [2, 3, 4, 5];
+const BLOCK = [2, 3, 4, 5];
 
 export const moduleName = (m: number) => MODULES[m] ?? `Module ${m}`;
 export const isOn = (live: Live, m: number) => ((live.enabledMask >>> m) & 1) === 1;
@@ -93,11 +93,6 @@ export function formatParam(live: Live, m: number, p: CatalogParam, v = live.val
   return p.unit ? `${text} ${p.unit}` : text;
 }
 
-/** Where a value sits between the ends of its range, 0..1. */
-export function fractionOf(live: Live, m: number, p: CatalogParam, v = live.values[m]?.[p.id] ?? 0): number {
-  const r = rangeOf(live, m, p);
-  return r.max > r.min ? Math.min(1, Math.max(0, (v - r.min) / (r.max - r.min))) : 0;
-}
 
 /**
  * The chain after moving a module (or the DRV-AMP-IR-EQ block it belongs to) one place: -1 towards the input, 1
@@ -183,4 +178,3 @@ export async function applyModules(client: ApplyClient, modules: Record<string, 
   return live;
 }
 
-export { NOTE_DIVISIONS, MODULES };

@@ -181,11 +181,6 @@
 .sb-cfg-mod-head b { font-size: 15px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--brass); }
 .sb-cfg-mod-head span { font-family: var(--display); font-size: 22px; }
 .sb-cfg-vals { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 6px; font-size: 19px; }
-/* unsaved changes in the preset view (E-030): brass, with the saved value */
-.sb-cfg-mod.changed { border: 2px solid var(--brass); }
-.sb-cfg-vals .chg, .sb-cfg-mod-head .chg { color: var(--brass); font-weight: 700; font-style: normal; }
-.sb-cfg-vals small, .sb-cfg-mod-head small { font-size: 14px; color: var(--ink-soft); font-weight: 400; }
-.sb-chg-note { color: var(--brass); }
 .sb-sheet-head-btns { display: flex; gap: 14px; }
 .sb-cfg-vals i { font-style: normal; font-size: 14px; letter-spacing: 0.14em; color: var(--ink-soft); margin-right: 4px; }
 
