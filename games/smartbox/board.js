@@ -218,7 +218,6 @@ export function mount(root, ctx) {
       if (Object.keys(p).length) ctx.act(playerSeat(), "pedal", p);
     }, REPORT_MS);
   }
-  const round = (v) => Math.round(v * 1e4) / 1e4;
   /** The live sound for the table: chain, the ten modules, Clone, volume, tempo, unsaved changes. */
   function reportLive() {
     const l = live();
@@ -226,7 +225,7 @@ export function mount(root, ctx) {
     report({
       current: current(),
       chain: lib.chainOf(l),
-      modules: l.effects.map((effect, m) => ({ on: lib.isOn(l, m), effect, values: l.values[m].map(round) })),
+      modules: l.effects.map((_, m) => lib.snapModule(l, m)),
       clone: lib.usesClone(l),
       volume: l.volume,
       bpm: l.bpm,
@@ -369,11 +368,18 @@ export function mount(root, ctx) {
     draw();
   }
 
+  /** The names without padding; the library replaces its list with every read, so one copy per list. */
+  let namesFrom = null, namesTrimmed = null;
+  function trimmedNames(names) {
+    if (names !== namesFrom) [namesFrom, namesTrimmed] = [names, names.map((n) => n.trim())];
+    return namesTrimmed;
+  }
+
   function wire(c, gen) {
     const mine = (fn) => (...args) => gen === generation && fn(...args);
     c.on("shadow", mine(() => {
       if (!ready) return;
-      if (c.shadow.names) report({ names: c.shadow.names.map((n) => n.trim()) }); // (a rename reads them again)
+      if (c.shadow.names) report({ names: trimmedNames(c.shadow.names) }); // (a rename reads them again)
       reportLive();
       reportControls();
       draw();
@@ -510,7 +516,8 @@ export function mount(root, ctx) {
       looperDelete: () => c.looperDelete({ confirm: true }),
       looperRecordVolume: () => c.setLooperRecordVolume(value),
       looperPlayVolume: () => c.setLooperPlayVolume(value),
-      looperPlacement: () => c.setLooperPlacement(value),
+      // the phone asked and the player said yes (the rules accept it only then): it empties the looper
+      looperPlacement: () => c.setLooperPlacement(value, { confirm: true }),
     }[name];
     if (!call) return;
     await call();
@@ -564,33 +571,32 @@ export function mount(root, ctx) {
     });
   }
 
+  /** A module changed for Save configuration…; Clone (9) counts as the AMP (3). */
+  const touch = (m) => touched.add(m === 9 ? 3 : m);
+  /** A live write after the ones in flight, then the table is told. */
+  const editLater = (write) => later(async () => {
+    await write(client());
+    edited();
+  });
+
   function toggle(m) {
     const l = live();
     if (!l || !canEdit()) return;
     const on = !lib.isOn(l, m);
     touched.add(m);
-    later(async () => {
-      await client()?.setModule(m, on);
-      edited();
-    });
+    editLater((c) => c?.setModule(m, on));
   }
 
   function setEffect(m, id) {
     if (!canEdit()) return;
-    touched.add(m === 9 ? 3 : m);
-    later(async () => {
-      await client()?.setEffect(m, id);
-      edited();
-    });
+    touch(m);
+    editLater((c) => c?.setEffect(m, id));
   }
 
   function setClone(on) {
     if (!canEdit() || lib.usesClone(live()) === on) return;
     touched.add(3);
-    later(async () => {
-      await client()?.setAmpMode(on);
-      edited();
-    });
+    editLater((c) => c?.setAmpMode(on));
   }
 
   function move(dir) {
@@ -598,20 +604,14 @@ export function mount(root, ctx) {
     if (!l || !canEdit() || selected === PRESET_TILE) return;
     const next = lib.moveInChain(l.chain, selected, dir);
     if (!next) return;
-    later(async () => {
-      await client()?.setChain(next);
-      edited();
-    });
+    editLater((c) => c?.setChain(next));
   }
 
   /** A Sync switch: the time or rate it governs becomes a note division (or back), as the library does it. */
   function setSync(m, governed, on) {
     if (!canEdit()) return;
-    touched.add(m === 9 ? 3 : m);
-    later(async () => {
-      await client()?.setSynced(m, governed.id, { sync: on });
-      edited();
-    });
+    touch(m);
+    editLater((c) => c?.setSynced(m, governed.id, { sync: on }));
   }
 
   // ---- drawing ---------------------------------------------------------------------------------------------------
@@ -688,10 +688,11 @@ export function mount(root, ctx) {
     setHtml($(".sb-chain"), tiles + presetTile);
   }
 
+  const drawn = new WeakMap();
   /** Replace an element's content only when it changed (keeps focus and pressed states); says whether it did. */
   function setHtml(el, markup) {
-    if (el.dataset.html === markup) return false;
-    el.dataset.html = markup;
+    if (drawn.get(el) === markup) return false;
+    drawn.set(el, markup);
     el.innerHTML = markup;
     return true;
   }
@@ -1236,31 +1237,15 @@ export function mount(root, ctx) {
     if (mode) return setClone(mode.dataset.clone === "1");
     const mv = e.target.closest(".sb-move-btn");
     if (mv) return move(Number(mv.dataset.dir));
-    if (e.target.closest(".sb-tap") && canEdit()) {
-      later(async () => {
-        await client()?.tapTempo();
-        edited();
-      });
-    }
+    if (e.target.closest(".sb-tap") && canEdit()) editLater((c) => c?.tapTempo());
   });
   $(".sb-config-list").addEventListener("click", (e) => {
-    const a = e.target.closest(".sb-apply");
-    if (a) {
-      const c = configById(a.dataset.id);
-      if (c) loadConfig(c);
-      return;
-    }
-    const t = e.target.closest(".sb-config-text");
-    if (t) {
-      const c = configById(t.dataset.id);
-      if (c) openConfig(c);
-      return;
-    }
-    const d = e.target.closest(".sb-delete");
-    if (d && plays()) {
-      const c = configById(d.dataset.id);
-      if (c) confirmDelete(c);
-    }
+    const b = e.target.closest(".sb-apply, .sb-config-text, .sb-delete");
+    const c = b && configById(b.dataset.id);
+    if (!c) return;
+    if (b.matches(".sb-apply")) loadConfig(c);
+    else if (b.matches(".sb-config-text")) openConfig(c);
+    else if (plays()) confirmDelete(c);
   });
 
   // faders: drag anywhere on the track; − and + step by one step
@@ -1275,7 +1260,7 @@ export function mount(root, ctx) {
     if (it.key === "volume") return sendLatest("volume", v, (x) => client()?.setPresetVolume(x, { readBack: false }));
     if (it.key === "bpm") return sendLatest("bpm", v, (x) => client()?.setTempo(x, { readBack: false }));
     const [m, p] = it.key.split(".").map(Number);
-    touched.add(m === 9 ? 3 : m);
+    touch(m);
     sendLatest(it.key, v, (x) => client()?.setParameter(m, p, x, { readBack: false }));
   }
   const itemAt = (i) => editorItems()?.items[i];
@@ -1314,11 +1299,8 @@ export function mount(root, ctx) {
       const m = lib.editedModule(l, selected);
       if (it.governed) return setSync(m, it.governed, !it.value);
       const p = it.p;
-      touched.add(m === 9 ? 3 : m);
-      later(async () => {
-        await client()?.setParameter(m, p.id, it.value ? 0 : 1);
-        edited();
-      });
+      touch(m);
+      editLater((c) => c?.setParameter(m, p.id, it.value ? 0 : 1));
       return;
     }
     const b = e.target.closest(".sb-f-dec, .sb-f-inc");

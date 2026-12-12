@@ -20,8 +20,6 @@
 .sd-slot.empty { opacity: 0.45; }
 .sd-slot:active:not(:disabled) { background: var(--brass); color: #1b1407; }
 .sd-slot:disabled:not(.empty) { opacity: 0.7; }
-.sd-others { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.sd-others:empty { display: none; }
 
 .sd-note { font-size: 0.8em; margin-top: 6px; }
 .sd-bpm-row { display: grid; grid-template-columns: 64px 1fr 64px; align-items: center; gap: 8px; margin-top: 6px; }

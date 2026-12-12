@@ -123,6 +123,8 @@ export function isValidChain(order) {
  * The control changes verified on this pedal, on MIDI channel 1 (section 2), with the values this library sends.
  * `values` is either a [min, max] range or a list of the only values allowed.
  * `confirm: true` marks a control change that erases something the user made: it needs `{ confirm: true }`.
+ * Two do: 64 deletes the loop, and 67 (the placement) empties the looper as well: on 11 December a stopped loop
+ * was gone after Post was changed to Pre, while the two volumes left it alone.
  * The looper ones (60, 62, 64-67) are of 11 December, each seen on the looper screen; for 60 and 64 only 127 was
  * sent, so only 127 is allowed. Not here on purpose, because they were never sent: 29 footswitch mode, 71/72 CTRL,
  * and 61 and 63, which no source lists.
@@ -151,7 +153,7 @@ export const CONTROL_CHANGES = Object.freeze({
   64: { name: 'looper delete', only: [127], confirm: true },
   65: { name: 'looper record volume', range: [0, 100] },
   66: { name: 'looper play volume', range: [0, 100] },
-  67: { name: 'looper placement', only: [0, 127] },
+  67: { name: 'looper placement', only: [0, 127], confirm: true },
   68: { name: 'tempo, high part', range: [0, 2] },
   69: { name: 'tempo, low part', range: [0, 127] },
   70: { name: 'tap tempo', only: [127] },

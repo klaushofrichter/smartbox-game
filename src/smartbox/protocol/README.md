@@ -32,8 +32,9 @@ editing (section 10). The library is built so that it cannot send them, even by 
 4. **Persistent writes need `{ confirm: true }`.** Save (`11 4A`), copy (`11 4B`), rename (`11 4C`) and the
    global settings (`11 11`, `11 16`, `11 17`) overwrite data that survives a power cycle. The builders, the
    client methods and the guard each refuse them without `confirm: true`. Your user interface must ask the user
-   first, and pass the flag only after a yes. The same holds for the one control change that erases something
-   the user made, looper delete (64): it is not stored data, but the loop cannot be brought back.
+   first, and pass the flag only after a yes. The same holds for the two control changes that erase something
+   the user made: looper delete (64), and the looper's placement (67), which empties the looper when it changes.
+   The loop is not stored data, but it cannot be brought back.
 5. **Untested cases need `{ untestedOnHardware: true }`** (see the table below). The opt-in never reaches past
    the allow-list or the never-send list.
 6. **The client stops instead of insisting** (section 4.1): when the pedal does not answer, it stops sending and
@@ -92,8 +93,9 @@ Builders return the message data (opcode and payload); `encodeHostMessage` makes
 | `build.savePreset(index, name, { confirm: true })`, `renamePreset(index, name, { confirm: true })` | `11 4A`, `11 4C` | **persistent** |
 | `build.copyPreset(destination, source, { confirm: true })` | `11 4B`: a stored preset (0–99) onto a user preset (0–49), name included; never onto itself | **persistent** |
 | `cc.selectPreset`, `presetUp`, `presetDown`, `bankUp`, `bankDown`, `masterVolume`, `presetVolume`, `module`, `tempo`, `tapTempo`, `tuner`, `looperScreen`, `drumEditor`, `drumPlay`, `drumRhythm`, `drumVolume` | control changes 1, 25/24, 23/22, 6, 7, 43–51, 68+69, 70, 58, 59, 92–95 on channel 1 | live (6: persistent in effect, as every global setting) |
-| `cc.looperRecord()`, `looperPlay(playing)`, `looperRecordVolume(volume)`, `looperPlayVolume(volume)`, `looperPlacement('pre' \| 'post')` | control changes 60 (127), 62 (127 play, 0 stop), 65 and 66 (0–100), 67 (127 Pre, 0 Post) | live |
+| `cc.looperRecord()`, `looperPlay(playing)`, `looperRecordVolume(volume)`, `looperPlayVolume(volume)` | control changes 60 (127), 62 (127 play, 0 stop), 65 and 66 (0–100) | live |
 | `cc.looperDelete({ confirm: true })` | control change 64 (127) | live, **erases the loop**: needs `confirm` |
+| `cc.looperPlacement('pre' \| 'post', { confirm: true })` | control change 67 (127 Pre, 0 Post) | live, **empties the looper** when the placement changes: needs `confirm` |
 
 `parsePedalMessage(data)` returns `{ type, … }` for everything the pedal sends: `currentPreset` (the 4-byte
 answer to `12 43`), `presetSelected` (its 6-byte report), `settings`, `names`, `live`, `stored`, `irNames`,
@@ -120,18 +122,23 @@ The client is transport-agnostic: `send(bytes)` out, `receive(bytes)` in. It fol
    count has arrived in order with a valid CRC; a write is complete with `14 08 00`.
 2. A read without a complete answer within 1 s is asked once more.
 3. A write without an acknowledgement within 1 s is **not repeated**. The client sends `12 43`; a held
-   acknowledgement arrives with its answer, and the write counts as acknowledged.
-4. If that fails too, the client stops: the call rejects with `PedalSilentError`, the `stopped` event fires,
+   acknowledgement arrives with its answer, and the write counts as acknowledged. This check is a read like any
+   other: without a complete answer it is asked once more (rule 2).
+4. If the check gets no complete answer twice, the client stops: the call rejects with `PedalSilentError`, the `stopped` event fires,
    and every later call rejects with `ClientStoppedError` without sending anything, until `resume()`.
 
 A write that got no acknowledgement although the pedal answers rejects with `NotAcknowledgedError`; whether it
-was applied is then unknown, and a read shows it. `14 08 01`, which can arrive shortly after a port is opened,
+was applied is then unknown, and a read shows it. So does a write whose check got an answer that does not fit the
+specification. Acknowledgements carry nothing that says which write they answer: one that arrives while a write
+is waiting, when an earlier write's acknowledgement is still owed (below), is taken as the earlier one's, and the
+waiting write goes on waiting for its own. If none comes, it rejects with `NotAcknowledgedError` and no further
+acknowledgement is owed for it, so the count does not drift. `14 08 01`, which can arrive shortly after a port is opened,
 is reported as a `stray` event and never counts as an acknowledgement.
 
 **Late answers are told apart from somebody else's traffic.** An answer can arrive after the client stopped
 waiting for it: seen on the pedal 1.5 s late, when the client had asked again and both answers came. For each of
-its own messages that ran into the time limit with nothing received, the client excuses one late answer of that
-kind for `timeouts.lateAnswer` (10 s): it fires `lateAnswer` (`{ kind: 'read' | 'ack', opcode, type }`), counts
+its own messages that ran into the time limit, the client excuses one late answer of that kind (also when a
+broken frame arrived meanwhile: it may have been other traffic) for `timeouts.lateAnswer` (10 s): it fires `lateAnswer` (`{ kind: 'read' | 'ack', opcode, type }`), counts
 it in `stats.lateAnswers`, and drops it without touching the shadow. Only what has no question of this client
 behind it is still reported as before: an answer to a read it never sent as a `report` with the answer's type,
 an acknowledgement without a write as `stray` with status 0. That is another program on the port.
@@ -146,8 +153,8 @@ An acknowledgement only says the frame arrived (section 4). So:
 | `setParameter(module, parameter, value)` | reads the live buffer; resolves with `{ requested, applied, clamped, live }` |
 | `setSynced(module, parameter, { sync, value })` | writes the Sync switch if it has to change, then the value, then reads the live buffer (section 8.3) |
 | `writeSetting`, `setFootswitchTarget`, `setExpressionTarget` | read `12 10` and check |
-| `savePreset(index, name, { confirm: true })` | waits 50 ms, reads the stored preset and the name directory, checks both |
-| `renamePreset(index, name, { confirm: true })` | waits 50 ms, reads the name directory and checks |
+| `savePreset(index, name, { confirm: true })` | waits 150 ms, reads the stored preset, and once more 150 ms later if it does not show the save yet; then reads the name directory and checks both. `reads` in the result is 1 or 2 |
+| `renamePreset(index, name, { confirm: true })` | waits 150 ms, reads the name directory, and once more 150 ms later if the new name is not there yet; `reads` as for a save |
 | `copyPreset(destination, source, { confirm: true })` | waits 50 ms, reads both stored presets and checks that they are equal, reads the name directory (the pedal sends no `12 1B 02` for a copy, section 9), then `12 43` |
 
 **After a copy** the pedal's live buffer and current preset are as before (section 9). `copyPreset` resolves with
@@ -156,9 +163,19 @@ current preset, the client does not assume what the pedal plays: it reads the li
 `liveEqualsStored` whether it is the copied sound. It selects nothing; selecting the preset again
 (`selectPreset`) loads the copy and drops unsaved changes, and that is your application's decision.
 
-A save needs no settle time: the pedal's acknowledgement takes about 110 ms (inside the 1 s limit for an
-acknowledgement), and a read 50 ms after it held the new record, three times out of three (section 9). The 50 ms
-are `timeouts.storeSettle`.
+**A save is acknowledged before it is stored.** The pedal's acknowledgement of `11 4A` takes about 110 ms (inside
+the 1 s limit for an acknowledgement), and the preset is stored only after it: in the restore runs from the editor on
+11 December 2026 a stored read 53 ms after the acknowledgement still held the old preset, and one at 81 ms held the
+new one, equal to the live buffer (`docs/editor-hardware-test.md`, "After the save, read back too early"; specification
+section 9). So the client waits `timeouts.storeSettle` (150 ms) before it reads the stored preset back, and if that
+read does not show the save yet, it waits `timeouts.storeRetry` (150 ms) and reads once more. Only a second read that
+still differs is a `VerifyError`, and its message says that it read twice; a successful result's `reads` says how
+many stored reads it took, so an application can tell a slow store from a failed one. The save itself is never sent
+again. A rename (`11 4C`) gets the same timing: one stored read 61 ms after its acknowledgement held the new name
+(section 9), too little to count on after what a save showed.
+
+A copy (`11 4B`) is different: a stored read 53 ms after its acknowledgement already held the copy, in three runs
+(`docs/editor-hardware-test.md`), so `copyPreset` keeps `timeouts.copySettle` (50 ms) and reads once.
 
 **What `setParameter` refuses, always.** There is no opt-in for either:
 
@@ -192,7 +209,8 @@ client sent, not the looper's state: show it as that.
 Control-change methods: `controlSelectPreset`, `controlPresetStep`, `controlBankStep`, `controlMasterVolume`,
 `controlPresetVolume`, `controlModule`, `controlTempo`, `tapTempo`, `setTuner`, `setLooperScreen`,
 `setDrumEditor`, `setDrumPlaying`, `setDrumRhythm`, `setDrumVolume`, `looperRecord`, `looperPlay`, `looperStop`,
-`looperDelete({ confirm: true })`, `setLooperRecordVolume`, `setLooperPlayVolume`, `setLooperPlacement`. The
+`looperDelete({ confirm: true })`, `setLooperRecordVolume`, `setLooperPlayVolume`,
+`setLooperPlacement(placement, { confirm: true })`. The
 pedal does not acknowledge a control change; those that change the preset, a module or a preset value are
 followed through its reports. Drum rhythm and volume need no open drum editor and do not start the drums.
 
@@ -219,7 +237,9 @@ It holds 100 presets, a live buffer, the settings and the drum, tuner and looper
 specification describes the hardware: frame by frame, reports before the acknowledgement, `12 45 01` before the
 acknowledgement of the first write to a clean preset, the `11 43` answer sequence, no echo of host writes,
 `11 47` leaving unused slots, clamping at both ends, a parameter number the effect lacks landing in parameter 0,
-Sync (a switch written with the state it already has is only acknowledged), tap tempo, save and rename, copy
+Sync (a switch written with the state it already has is only acknowledged), tap tempo, save and rename (a save is
+stored `storeDelay.save` ms after its acknowledgement, 80 by default as on the hardware, so a read 50 ms after it
+gets the old preset; a rename `storeDelay.rename` ms, 0 by default; `{ storeDelay: { save: 0 } }` stores at once), copy
 (the acknowledgement alone, the directory changed, the live buffer untouched), the looper and the drum machine
 (nothing reported; rhythm and volume with the drum editor open or closed). `pedal.hand.*` makes edits "by hand" with the
 reports the hardware sends. `pedal.faults` injects the three faults of section 4.1: `holdNextAck()`,
@@ -238,7 +258,8 @@ Sync switch written with the state it already has sets no change mark on a clean
 tempo of 260 give nothing; a copy onto a factory preset is acknowledged and ignored, and a copy onto the current
 preset leaves the live buffer as one onto any other preset does; record with a loop in the looper changes
 nothing, play starts a stopped loop and does nothing on an empty looper, stop ends a recording and keeps it,
-delete empties the looper from every state. A looper control change with a value that was not sent to the
+delete empties the looper from every state; a change of the placement empties it from every state and in both
+directions (seen: Post to Pre with a stopped loop), and the placement it already has changes nothing. A looper control change with a value that was not sent to the
 hardware is recorded in `pedal.rejected`. Do not take these as facts about the pedal. The one effect seen to take an unlisted
 parameter number where it was written (section 8.3) follows no stated rule and is not modelled.
 
@@ -293,7 +314,9 @@ Verified more narrowly than the library allows, without an opt-in. Know this bef
   What the pedal answers to a factory preset as destination is unknown; the guard refuses it.
 - **The looper** (control changes 60–67) was verified with the looper screen open, in one sequence: the two
   volumes, the placement, record on an empty looper, play while recording, stop, delete with the loop stopped
-  (section 2). For record and delete only the value 127 was sent, so the guard allows no other. What record does
+  (section 2). For record and delete only the value 127 was sent, so the guard allows no other. Changing the
+  placement empties the looper (a stopped loop was gone after Post was changed to Pre; the volumes left it
+  alone), so the placement needs `confirm` like delete. What record does
   with a loop in the looper, what play does on an empty one, what delete does while a loop plays, and whether
   any of them acts from the main screen is not established. Nothing reports the looper's state.
 - **Note divisions** `NOTE_DIVISIONS` were read on a delay; whether modulation rates show the same names is

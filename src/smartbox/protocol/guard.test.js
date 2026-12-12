@@ -201,7 +201,7 @@ test('control changes: only the verified numbers and values on channel 1', () =>
         if (ok) {
           passed++;
           assert.equal(status, 0xb0);
-          assert.ok([1, 6, 7, 22, 23, 24, 25, 58, 59, 60, 62, 65, 66, 67, 68, 69, 70, 92, 93, 94, 95].includes(number) || (number >= 43 && number <= 51), `cc ${number}`);
+          assert.ok([1, 6, 7, 22, 23, 24, 25, 58, 59, 60, 62, 65, 66, 68, 69, 70, 92, 93, 94, 95].includes(number) || (number >= 43 && number <= 51), `cc ${number}`);
         }
       }
     }
@@ -226,10 +226,30 @@ test('looper delete (control change 64) erases the loop and passes only with con
   assert.deepEqual(sent, [wire]);
   assert.throws(() => cc.looperDelete(), /confirm: true/);
   assert.throws(() => cc.looperDelete({ confirm: 1 }), /confirm: true/);
-  // no other control change asks for it
+  // only the looper's placement asks for it as well
   for (let number = 0; number < 128; number++) {
-    for (const value of [0, 127]) assert.equal(classifyControlChange([0xb0, number, value]).needsConfirm, number === 64 && value === 127, `cc ${number}`);
+    for (const value of [0, 127]) assert.equal(classifyControlChange([0xb0, number, value]).needsConfirm, (number === 64 && value === 127) || number === 67, `cc ${number}`);
   }
+});
+
+test('the looper placement (control change 67) empties the looper and passes only with confirm: true', () => {
+  for (const wire of [[0xb0, 67, 127], [0xb0, 67, 0]]) {
+    assert.deepEqual(classifyControlChange(wire), { allowed: true, reason: '', name: 'looper placement', needsConfirm: true });
+    const sent = [];
+    const send = guardedSender((bytes) => sent.push(Array.from(bytes)));
+    for (const options of [undefined, {}, { confirm: false }, { confirm: 1 }, { confirm: 'yes' }]) {
+      assert.throws(() => assertWireAllowed(wire, options), code('needs-confirm'));
+      assert.throws(() => send(wire, options), code('needs-confirm'));
+    }
+    assert.throws(() => send([0xb0, 65, 80, ...wire]), code('needs-confirm'));
+    assert.deepEqual(sent, []);
+    assert.deepEqual(assertWireAllowed(wire, { confirm: true }).map((item) => [item.kind, item.risk]), [['control-change', 'live']]);
+    send(wire, { confirm: true });
+    assert.deepEqual(sent, [wire]);
+  }
+  for (const options of [undefined, {}, { confirm: false }, { confirm: 1 }]) assert.throws(() => cc.looperPlacement('pre', options), /confirm: true/);
+  // the two volumes ask for nothing: they were seen to leave the loop alone
+  for (const number of [65, 66]) assert.equal(classifyControlChange([0xb0, number, 80]).needsConfirm, false);
 });
 
 test('wire bytes that are no complete, valid MIDI are refused', () => {
