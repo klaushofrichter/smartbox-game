@@ -1,0 +1,80 @@
+/* Smart Box on the phone: 360 px wide, short screens, one hand. The game's tabs sit at the top, under the platform's
+   tabs; then the current preset's card, then the tab's page (which should fit without scrolling, E-020). */
+.sd { display: flex; flex-direction: column; gap: 8px; }
+.sd-page { display: flex; flex-direction: column; gap: 10px; }
+.sd button { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; touch-action: manipulation; }
+.sd-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.sd-tab { min-height: 48px; transition: none; } /* instant: the platform's fade left two tabs half-lit */
+.sd-tab:hover { border-color: var(--felt-line, rgba(255, 255, 255, 0.12)); }
+.sd-tab.on, .sd-tab.on:hover { background: var(--brass); color: #1b1407; border-color: var(--brass); }
+
+.sd-name { font-family: var(--display); font-size: 1.9em; line-height: 1.15; margin-top: 2px; word-break: break-word; }
+.sd-conn { font-size: 0.85em; margin-top: 4px; }
+.sd-step { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.sd-step button { min-height: 64px; font-size: 1.5em; }
+.sd-slots { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.sd-slot { min-height: 76px; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px;
+  padding: 8px 12px; text-align: left; border-radius: 14px; }
+.sd-slot span { font-size: 0.8em; color: var(--ink-soft); }
+.sd-slot b { font-size: 1.05em; word-break: break-word; }
+.sd-slot.empty { opacity: 0.45; }
+.sd-slot:active:not(:disabled) { background: var(--brass); color: #1b1407; }
+.sd-slot:disabled:not(.empty) { opacity: 0.7; }
+.sd-others { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.sd-others:empty { display: none; }
+
+.sd-note { font-size: 0.8em; margin-top: 6px; }
+.sd-bpm-row { display: grid; grid-template-columns: 64px 1fr 64px; align-items: center; gap: 8px; margin-top: 6px; }
+.sd-bpm-row button { min-height: 64px; font-size: 1.6em; }
+.sd-bpm { text-align: center; }
+.sd-bpm b { display: block; font-size: 2.4em; line-height: 1; }
+.sd-bpm span { font-size: 0.8em; color: var(--ink-soft); }
+.sd-start.on, .sd-start.on:hover { background: rgba(210, 87, 74, 0.18); border-color: var(--ruby); color: #f1a197; }
+.sd-follow[aria-pressed="true"] { background: rgba(214, 169, 74, 0.18); border-color: var(--brass); }
+
+.sd-status-text { font-size: 1.05em; margin-top: 2px; }
+.sd-req { font-size: 0.8em; margin-top: 6px; }
+.sd-empty { font-size: 0.9em; padding: 6px 2px; }
+
+/* The "save before switching?" question : over the page, the buttons stacked for one thumb. */
+.sd-ask-wrap { position: fixed; inset: 0; z-index: 5; display: flex; align-items: center; justify-content: center;
+  padding: 16px; background: rgba(0, 0, 0, 0.6); }
+.sd-ask { width: 100%; max-width: 420px; display: flex; flex-direction: column; gap: 8px; background: var(--felt, #0b1f1b); }
+.sd-ask-title { font-family: var(--display); font-size: 1.4em; }
+.sd-ask-text { font-size: 0.9em; }
+.sd-ask-btns { display: flex; flex-direction: column; gap: 8px; margin-top: 6px; }
+.sd-ask-btns button { min-height: 52px; }
+
+/* What the current preset plays (tap the preset card, E-024): read only, scrolls when long. */
+.sd-now { cursor: pointer; }
+.sd-info { max-height: calc(100dvh - 32px); }
+.sd-info-mods { display: flex; flex-direction: column; gap: 6px; overflow-y: auto; min-height: 0; }
+.sd-info-mod { padding: 6px 10px; border-radius: 10px; background: rgba(255, 255, 255, 0.05); font-size: 0.9em; }
+.sd-info-mod b { color: var(--brass); font-size: 0.8em; letter-spacing: 0.14em; }
+.sd-info-mod.off { opacity: 0.5; }
+.sd-info-vals { display: flex; flex-wrap: wrap; gap: 2px 12px; font-size: 0.85em; margin-top: 2px; }
+.sd-info-vals i { font-style: normal; color: var(--ink-soft); font-size: 0.85em; margin-right: 3px; }
+
+/* Smart Box: the preset card's volume and tempo, two- and three-button rows, chips of fixed values (marked: the
+   value last sent), the configurations on the Pedal tab. */
+.sd-now { cursor: pointer; -webkit-user-select: none; user-select: none; }
+.sd-now-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.sd-pv { font-size: 0.8em; white-space: nowrap; }
+.sd-row2, .sd-row3 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+.sd-row3 { grid-template-columns: 1fr 1fr 1fr; }
+.sd-row2 button, .sd-row3 button { min-height: 52px; }
+.sd-sub { font-size: 0.75em; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-soft); margin-top: 12px; }
+.sd-chips { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-top: 6px; }
+.sd-drum-vol, .sd-loop-rec, .sd-loop-play { grid-template-columns: repeat(6, 1fr); }
+.sd-chip { min-height: 44px; padding: 0 4px; font-size: 0.85em; }
+.sd-chip.on, .sd-row2 button.on, .sd-row3 button.on, .sd-chip.on:hover { background: rgba(214, 169, 74, 0.22); border-color: var(--brass); color: var(--ink); }
+.sd-drum-play.on, .sd-drum-play.on:hover { background: rgba(210, 87, 74, 0.18); border-color: var(--ruby); color: #f1a197; }
+.sd-ptap, .sd-loop-delete, .sd-rename { width: 100%; min-height: 48px; margin-top: 8px; }
+.sd-rename { margin-top: 4px; }
+.sd-pages .card + .card { margin-top: 2px; }
+.sd-config { display: flex; align-items: stretch; gap: 6px; margin-top: 6px; }
+.sd-config-name { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 6px 10px; text-align: left; }
+.sd-config-name b, .sd-config-name span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sd-config-name span { font-size: 0.75em; }
+.sd-config-rename { flex: none; padding: 0 10px; font-size: 0.85em; }
+.sd-config-remove { flex: none; width: 48px; padding: 0; }

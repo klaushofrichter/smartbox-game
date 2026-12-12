@@ -1,0 +1,45 @@
+{
+  "id": "smartbox",
+  "name": "Smart Box",
+  "version": "2026.12.11.1",
+  "sdk": "^0.1",
+  "description": "Needs a SONICAKE Smart Box (QME-20, firmware V1.0.5) connected to the table by USB: shape its signal chain on the board, recall your sounds, run its drums and looper from your phone.",
+  "players": {
+    "min": 1,
+    "max": 1
+  },
+  "turnModel": "simultaneous",
+  "seatLayouts": [
+    1
+  ],
+  "edges": [
+    "north",
+    "south"
+  ],
+  "localSeat": "south",
+  "dynamicPlayers": false,
+  "settings": [],
+  "ai": {
+    "supported": false,
+    "options": []
+  },
+  "simulation": {
+    "supported": false,
+    "headless": true
+  },
+  "remoteBoardControl": false,
+  "boardIntents": [
+    "pedal",
+    "done",
+    "switched",
+    "capture",
+    "edit",
+    "apply",
+    "select",
+    "click",
+    "configs",
+    "confirm"
+  ],
+  "storage": true,
+  "lobbyButton": "bottom-right"
+}

@@ -1,0 +1,50 @@
+{
+  "note": "Copied by scripts/sync-protocol.mjs. Do not edit src/smartbox/protocol/ or src/smartbox/catalog/ here: change them where they are made, then sync again.",
+  "source": "klaushofrichter/smartbox-editor (public)",
+  "commit": "86f8fcee8eddda9b956eecef00a7240b159d32f3",
+  "committed": "2026-12-11T14:45:29-06:00",
+  "protocol": {
+    "from": "src/lib/protocol",
+    "fileCommit": "48f76b95562c56865414f533e4dae7c8cada8a5a",
+    "upstreamCommit": "d588f3b3d4db430226f72d2e09f01ad41c0b3169",
+    "files": {
+      "README.md": "61bfc9cccd4f6da0aa11fdc98fec434d8411d029e13a1783b45ddef86b9a027b",
+      "bytes.js": "5ac5350500b0ef7dadeddab2d7e4a6ba2f02a429fb553720927b7584cb524739",
+      "catalog.js": "419f6f644ae3e95d02e9b0abeec546089a0027f101fa6a9518680db056cea802",
+      "client.js": "181d2cec7a99b41cf553b8dea252b8a051cbb573d9dc1972f291c5acd97bdbe0",
+      "client.test.js": "7bc2cb0816ef6e007c8c4d9a305b11c35e0c7c2cd3d25f04cdd0cec8c4fd993e",
+      "constants.js": "df19c689c728ee7b21765196de12129b74c5cf3aa8e4080c17a38b860cebe1a3",
+      "framing.js": "9f2ccd41eceaadf4b167b59888ca1a2a28db9a811a03b59a64ddeac36562a414",
+      "framing.test.js": "9706e33bc93ca6b6490dad9f91bb38bad54f9e63d6da06f35492f1661c87c3a8",
+      "guard.js": "273f229c8643bfff635bc2a28dfbd16a11dcce33c8519cac6bc8e6cbe112b8a3",
+      "guard.test.js": "48674722585c7b5bb53169adfd159c43ece2c4e6b057991408706a77a84cade6",
+      "index.js": "4af5fbedb36d810759ce7841f7bd1699008b2685fa8e858a36805b8181ce5b70",
+      "messages.js": "b25880ac82ce87cdadcc4c3482516eb08ae9f2eb6a5d25240c759fa64f53e73e",
+      "messages.test.js": "c68fbe50aa9af757e1d1cfa209acfab2a1c9a3658fb8d8150e2268860aa6e623",
+      "never.js": "e9ff6b709f6e597697bdebe53c25872eb31fa35caa9c9b21b740510d457cc95f",
+      "package.json": "6c8279979617e4fd21a41f27f1e7ee1693767f3fbc987fc9ceb42475889222b5",
+      "sim/encode.js": "526a533383000aacd64000260a149797c9c1e4e574c1dd1c3741446aabbb4908",
+      "sim/pedal.js": "1f22343455df55eb5d275beef782c58b18cce3cdee4d657f839bca481acc9899",
+      "sim/pedal.test.js": "40fe3c66474d61aa96ab601f09161e67c3d86f07661b716abb6227658ec63dbd",
+      "standalone.test.js": "f065c9c0b04286461b501bdfb0c636870690d1298368b5595f093c904a79c083",
+      "testkit/clock.js": "1786040d17ea79337b79476ac24e1057440a6898c3957e58d2ce6e2322788b31",
+      "testkit/fixtures.js": "edf4c6dc1ded927b5767d7ec0b7cf80aa30d8a5a7181ed6536e00eebc49594ad",
+      "testkit/rig.js": "19c639883352dfdce21bffc3b75c1ec45c51a74c6362151b44f5e80be140cbc7",
+      "webmidi.js": "f3aae4011ba7401669b2e1fd6df4ce1d8656bd120761f1c4c3c28b0fe6560b57",
+      "webmidi.test.js": "b6369b05c2d472bf22a8c639811b95204c4a12f9c4c724c76611af1c9ed0adda"
+    }
+  },
+  "catalog": {
+    "from": "src/lib/catalog/public-catalog.json",
+    "fileCommit": "49905780a93f24033df515ba5545dd697d8f94be",
+    "upstreamCommit": "74ff84b0ca3b553d83b73d608d3f5712ec68414a",
+    "sha256": "e77e50525c1f411acaa62fbf8815f3d2c91dab2b377b2ab85aca5bdc5feddfbe",
+    "counts": {
+      "modules": 10,
+      "effects": 159,
+      "parameters": 637,
+      "parametersWithoutName": 0,
+      "syncedParameters": 60
+    }
+  }
+}
