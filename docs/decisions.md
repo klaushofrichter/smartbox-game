@@ -184,3 +184,5 @@ Records are history: an older record is not edited when a newer one changes it.
   own "Save and switch" keeps the preset it asked about the same way. This changes E-005's "only after a yes on
   the board" for that one question. *Why:* one player at the table answers both
   screens; asking twice adds nothing.
+
+- **E-020 · 2026-12-28 · Klaus** — **The game brings its own poster for the table's new lobby** (games-service D-509): a wide picture for the lobby facing north or south, a square one for east or west, a small one for its card, and a line, in the manifest's `poster`. Klaus: "we want the games to provide their own artwork as part of the manifest". Made with Higgsfield from a description of the game's own world; in `assets/lobby/`. A table without the new lobby ignores them.
