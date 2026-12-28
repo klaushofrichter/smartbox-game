@@ -1,7 +1,7 @@
 {
   "id": "smartbox",
   "name": "Smart Box",
-  "version": "2026.12.11.4",
+  "version": "2026.12.28.1",
   "sdk": "^0.1",
   "description": "Needs a SONICAKE Smart Box (QME-20, firmware V1.0.5) connected to the table by USB: shape its signal chain on the board, recall your sounds, run its drums and looper from your phone.",
   "players": {
@@ -41,5 +41,11 @@
     "confirm"
   ],
   "storage": true,
-  "lobbyButton": "bottom-right"
+  "lobbyButton": "bottom-right",
+  "poster": {
+    "wide": "assets/lobby/wide.webp",
+    "square": "assets/lobby/square.webp",
+    "card": "assets/lobby/card.webp",
+    "tagline": "Shape your tone, start the drums, and loop yourself."
+  }
 }
