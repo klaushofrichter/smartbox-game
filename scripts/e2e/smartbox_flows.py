@@ -11,7 +11,7 @@ import json, os, sys, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
-sys.path.insert(0, os.path.join(ROOT, ".games-service", "scripts", "e2e"))
+sys.path.insert(1, os.path.join(ROOT, ".games-service", "scripts", "e2e"))
 from playwright.sync_api import sync_playwright  # noqa: E402
 from common import errors, pick_game, start_table, wait  # noqa: E402
 from game_check import CHECK, TableCheck, launch, port, sent  # noqa: E402
