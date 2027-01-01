@@ -140,10 +140,13 @@ const same = (a: number, b: number) => Math.fround(a) === Math.fround(b);
  * Put modules on the pedal as a configuration keeps them (E-007): the AMP's side (amp models or Clone) first, then
  * per module its effect, its Sync switches, its values that differ, and its switch. Only the catalogue's parameters
  * of the module's effect are written, each inside its range, with the library's checks; a module whose effect the
- * catalogue does not know is left as it is. Ends with a read of the live sound, which it returns.
+ * catalogue does not know is left as it is. Ends with a read of the live sound, which it returns. With `preset`, the
+ * modules are for that one only: nothing is written, and null returned, when the pedal has gone on to another (E-021).
  */
-export async function applyModules(client: ApplyClient, modules: Record<string, ModuleSnap>, clone: boolean | null): Promise<Live> {
-  let { live } = await client.readLive();
+export async function applyModules(client: ApplyClient, modules: Record<string, ModuleSnap>, clone: boolean | null, preset: number | null = null): Promise<Live | null> {
+  const now = await client.readLive();
+  if (preset !== null && now.index !== preset) return null;
+  let live = now.live;
   if (clone !== null && usesClone(live) !== clone) {
     await client.setAmpMode(clone);
     ({ live } = await client.readLive());

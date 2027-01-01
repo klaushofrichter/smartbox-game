@@ -250,7 +250,7 @@ function pedalPatch(state: State, p: Record<string, unknown>): Pedal | { reject:
     if (typeof p.connected !== "boolean") return { reject: "Unknown connection state" };
     next.connected = p.connected;
   }
-  if ("text" in p) next.text = text(p.text, 160);
+  if ("text" in p) next.text = text(p.text, 300);
   if ("firmware" in p) next.firmware = text(p.firmware, 16);
   if ("current" in p) {
     const c = p.current === null ? null : int(p.current, 0, PRESETS - 1);
@@ -495,7 +495,9 @@ export default defineGame<State>({
         if (state.confirming === "board") return { reject: BOARD_ASKS };
         const a = answered(state, p);
         if ("reject" in a) return a;
-        const next = queue(a, { kind: "apply", config: c });
+        // (one on another preset selects it first: shown at once, as `select` does, so that the next ▶ counts from it)
+        const pedal = c.preset === null || c.preset === state.pedal.current ? state.pedal : { ...state.pedal, current: c.preset, dirty: Object.keys(c.modules).length > 0 };
+        const next = queue({ ...a, pedal }, { kind: "apply", config: c });
         return { state: { ...next, stats: { ...state.stats, recalls: state.stats.recalls + 1 } }, events: [{ name: "apply", data: { id: c.id } }] };
       }
       case "select": {
@@ -537,7 +539,9 @@ export default defineGame<State>({
         if (!state.pedal.connected) return { reject: NOT_CONNECTED };
         const c = control(p);
         if ("reject" in c) return c;
-        const next = queue(state, { kind: "control", ...c });
+        // (the tempo shows at once, so that quick taps on + count on from it)
+        const now = c.control === "tempo" ? { ...state, pedal: { ...state.pedal, bpm: c.value as number, dirty: true } } : state;
+        const next = queue(now, { kind: "control", ...c });
         return { state: { ...next, stats: { ...state.stats, controls: state.stats.controls + 1 } } };
       }
       case "rename": {
