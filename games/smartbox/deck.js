@@ -5,20 +5,14 @@
 // The game is left through the platform's player tab. Everything for the pedal goes to the board as an intent; the
 // board sends it (E-002, E-003).
 import { esc, useStyles } from "/shared/board-kit.js";
+import { LEVELS, PRESETS, USER_PRESETS, isValidName, presetLabel, switchQuestion } from "/games/smartbox/assets/presets.js";
 /** The version the table loaded this file with (`?v=…`): the stylesheet and the library too. */
 const VERSIONED = new URL(import.meta.url).search;
 
 const ID = "smartbox";
 const LONG_MS = 550;
-const PRESETS = 100;
-const USER_PRESETS = 50;
 /** The ten metronome types of control change 94 (the library's DRUM_RHYTHMS, needed before it loads). */
 const RHYTHMS = ["1/4", "2/4", "3/4", "4/4", "5/4", "6/4", "7/4", "6/8", "7/8", "9/8"];
-/** Volumes the phone sends: fixed values, never a step from a value nobody knows (E-008). */
-const LEVELS = [0, 20, 40, 60, 80, 100];
-
-/** "P03" for preset 2, as the library's presetLabel, without it. */
-const labelOf = (i) => (i === null || i === undefined ? "" : `${i < USER_PRESETS ? "P" : "F"}${String((i % USER_PRESETS) + 1).padStart(2, "0")}`);
 
 export function mount(root, ctx) {
   useStyles(`/games/${ID}/deck.css${VERSIONED}`);
@@ -146,7 +140,7 @@ export function mount(root, ctx) {
     const live = p.connected && !view.done;
     const known = p.current !== null && p.current !== undefined;
     // the preset card
-    $(".sd-label").textContent = known ? `Preset ${labelOf(p.current)}` : "Smart Box";
+    $(".sd-label").textContent = known ? `Preset ${presetLabel(p.current)}` : "Smart Box";
     $(".sd-name").textContent = known ? `${p.names[p.current] || "—"}${p.dirty ? " *" : ""}` : "Waiting for the pedal";
     $(".sd-pv").textContent = live && p.volume !== null ? `Vol ${p.volume} · ${p.bpm} BPM` : "";
     $(".sd-conn").textContent = view.done ? "Done" : p.connected ? "" : p.text || "Connect the pedal on the board";
@@ -203,7 +197,7 @@ export function mount(root, ctx) {
       b.disabled = !live;
     });
     $(".sd-looper-note").textContent = `Last sent: ${c.looper ?? "nothing yet"}. The pedal does not report its looper, so this is what the table sent, not what the looper does; its footswitch is not seen here. Open the looper screen first.`;
-    $(".sd-status-text").textContent = view.done ? "Done" : p.connected ? `Connected · preset ${labelOf(p.current)}${p.firmware ? ` · firmware ${p.firmware}` : ""}` : p.text || "Not connected: tap Connect pedal on the board";
+    $(".sd-status-text").textContent = view.done ? "Done" : p.connected ? `Connected · preset ${presetLabel(p.current)}${p.firmware ? ` · firmware ${p.firmware}` : ""}` : p.text || "Not connected: tap Connect pedal on the board";
   }
 
   /** The eight quick slots: tap loads, a long press shows details, Rename and Remove. */
@@ -218,7 +212,7 @@ export function mount(root, ctx) {
 
   /** Every configuration on the Pedal tab, with Rename and Remove. */
   function drawConfigs() {
-    const rows = view.configs.map((c) => `<div class="sd-config"><button type="button" class="sd-config-name" data-id="${esc(c.id)}"><b>${esc(c.name)}</b><span class="muted">${esc((c.tags ?? []).join(" · ") || "not on a slot")}</span></button>
+    const rows = view.configs.map((c) => `<div class="sd-config"><button type="button" class="sd-config-name" data-id="${esc(c.id)}"><b>${esc(c.name)}</b><span class="muted">${esc(c.tags.join(" · ") || "not on a slot")}</span></button>
       <button type="button" class="sd-config-rename" data-id="${esc(c.id)}" aria-label="Rename ${esc(c.name)}" ${view.done ? "disabled" : ""}>Rename</button>
       <button type="button" class="sd-config-remove" data-id="${esc(c.id)}" aria-label="Remove ${esc(c.name)}" ${view.done ? "disabled" : ""}>✕</button></div>`).join("");
     setHtml($(".sd-config-list"), rows || `<div class="muted sd-empty">None yet: on the board, Save configuration… keeps modules as they are, for a quick slot or the footswitch.</div>`);
@@ -237,8 +231,6 @@ export function mount(root, ctx) {
     if (!view || view.confirming === "board" || pendingSwitch) return;
     const p = view.pedal;
     if (!info?.prefs?.confirm || p.dirty !== true || target === null) return send(intent, payload);
-    const from = labelOf(p.current), to = labelOf(target);
-    const name = p.names[p.current]?.trim() || from;
     const asked = (pendingSwitch = { intent, payload, current: p.current });
     const r = await Promise.resolve(send("confirm", { from: "deck", on: true })).catch(() => null);
     if (pendingSwitch !== asked) return; // answered meanwhile (the pedal switched by itself)
@@ -246,10 +238,10 @@ export function mount(root, ctx) {
       pendingSwitch = null;
       return;
     }
-    const factory = p.current >= USER_PRESETS;
+    const { factory, title, text } = switchQuestion(p.current, target, p.names[p.current]?.trim());
     question(
-      `${factory ? "Discard" : "Save"} the changes to ${from}?`,
-      `"${name}" has unsaved changes. ${to === from ? `Selecting ${to} again reloads it and` : `Switching to ${to}`} discards them${factory ? " (a factory preset cannot be saved)" : `, unless you save them to ${from} first`}.`,
+      title,
+      text,
       [
         ...(factory ? [] : [{ label: "Save and switch", primary: true, cls: "sd-ask-save", run: () => answer(true) }]),
         { label: "Discard and switch", cls: "sd-ask-discard", run: () => answer(false) },
@@ -283,7 +275,7 @@ export function mount(root, ctx) {
   function drawInfo() {
     const p = view?.pedal;
     if (!p || !lib) return;
-    $(".sd-info-wrap .sd-ask-title").textContent = p.current !== null ? `${labelOf(p.current)} · ${p.names[p.current]?.trim() || "—"}${p.dirty ? " *" : ""}` : "Smart Box";
+    $(".sd-info-wrap .sd-ask-title").textContent = p.current !== null ? `${presetLabel(p.current)} · ${p.names[p.current]?.trim() || "—"}${p.dirty ? " *" : ""}` : "Smart Box";
     const entries = p.modules.length ? p.chain.map((m) => (m === 3 && p.clone ? [9, { ...p.modules[9], on: p.modules[3].on }] : [m, p.modules[m]])) : [];
     setHtml($(".sd-info-mods"), modsHtml(entries) || `<div class="muted">Not known yet: the board has not reported the pedal.</div>`);
     $(".sd-info-note").textContent = `${p.volume !== null ? `Volume ${p.volume} · ${p.bpm} BPM. ` : ""}As the pedal plays it now${p.dirty ? ", with unsaved changes (*)" : ""}. Change modules on the board, or in the Smart Box Editor web app.`;
@@ -299,10 +291,10 @@ export function mount(root, ctx) {
   $(".sd-rename").addEventListener("click", () => {
     const p = view?.pedal;
     if (!p || p.current === null || p.current >= USER_PRESETS) return;
-    const name = prompt(`New name for ${labelOf(p.current)} (up to 10 characters; the board asks before it is written):`, p.names[p.current]?.trim() ?? "");
+    const name = prompt(`New name for ${presetLabel(p.current)} (up to 10 characters; the board asks before it is written):`, p.names[p.current]?.trim() ?? "");
     if (name === null) return;
     const n = name.trim();
-    if (!/^[\x20-\x7e]{1,10}$/.test(n) || /["$?^`|]/.test(n)) {
+    if (!isValidName(n)) {
       return question("Not a name the pedal takes", "A name has 1 to 10 letters, digits or signs, without \" $ ? ^ ` |.", [{ label: "OK", primary: true, run: () => {} }]);
     }
     send("rename", { index: p.current, name: n });
@@ -347,8 +339,8 @@ export function mount(root, ctx) {
     openId = id;
     $(".sd-cfg-title").textContent = c.name;
     $(".sd-cfg-where").textContent = [
-      c.preset !== null ? `Selects ${labelOf(c.preset)} ${view.pedal.names[c.preset]?.trim() ?? ""} first.` : "Changes the preset that plays.",
-      ...(c.tags ?? []),
+      c.preset !== null ? `Selects ${presetLabel(c.preset)} ${view.pedal.names[c.preset]?.trim() ?? ""} first.` : "Changes the preset that plays.",
+      ...c.tags,
     ].join(" · ");
     const entries = Object.entries(c.modules ?? {}).map(([k, m]) => [Number(k), m]);
     setHtml($(".sd-cfg-mods"), lib ? modsHtml(entries) || `<div class="muted">No module settings: it only selects the preset.</div>` : "");
@@ -362,7 +354,7 @@ export function mount(root, ctx) {
   function removeConfig(c) {
     if (!c) return;
     // deleting takes it from the table for everyone, without undo: ask first
-    const tags = (c.tags ?? []).filter((t) => !t.startsWith("on "));
+    const tags = c.tags.filter((t) => !t.startsWith("on "));
     question(`Remove "${c.name}"?`, `${tags.length ? `It is on ${tags.join(" and ")}. ` : ""}It is gone for everyone who plays at this table.`, [
       { label: "Remove", cls: "sd-del-yes", run: () => send("edit", { id: c.id, remove: true }) },
       { label: "Cancel", primary: true, cls: "sd-del-no", run: () => {} },

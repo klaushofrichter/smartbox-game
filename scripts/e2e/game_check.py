@@ -6,7 +6,7 @@ Builds on games-service's own e2e helpers (`common`, from .games-service).
     a, shot, check, phone, problems = T.a, T.shot, T.check, T.phone, T.problems
 """
 import json, os, subprocess
-from common import api, join_deck, watch
+from common import join_deck, pick_game, start_game, table_api, watch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FAKE = subprocess.run(["node", os.path.join(HERE, "build_fake.mjs")], check=True, capture_output=True, text=True).stdout
@@ -67,9 +67,7 @@ class TableCheck:
     def __init__(self, base, key, out, prefix, check_js=CHECK):
         self.base, self.key, self.out, self.prefix, self.check_js = base, key, out, prefix, check_js
         self.problems = []
-
-    def a(self, method, path, body=None):
-        return api(method, path, body, base=self.base, key=self.key)
+        self.a = table_api(base, key)
 
     def shot(self, page, name):
         page.screenshot(path=os.path.join(self.out, f"{self.prefix}-{name}.png"))
@@ -95,3 +93,13 @@ class TableCheck:
         watch(page, label)
         page.goto(self.base + "/board/")
         return page
+
+    def start_game(self, board, deck):
+        """Smart Box chosen on the board, the player ready, the game started; the phone on its game tab."""
+        pick_game(board, "smartbox")
+        if board.locator(".dialog [data-x=yes]").count():
+            board.locator(".dialog [data-x=yes]").click()
+        start_game([deck], self.a)
+        board.wait_for_selector(".sb-root")
+        if deck.locator("#tab-game").count():
+            deck.locator("#tab-game").click()

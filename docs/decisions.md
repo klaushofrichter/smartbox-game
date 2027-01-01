@@ -205,3 +205,4 @@ Records are history: an older record is not edited when a newer one changes it.
   does not play all missed beats at once. (15) `games-service-pin.sh` and `games-service.sh` as in the GE150 Pro's
   repository. *Checks:* `scripts/e2e/smartbox_board.py`, the board alone with the simulated pedal and a stand-in for
   the table, `tests/smartbox.test.ts`, `tests/pedal.test.ts`.
+- **E-022 · 2027-01-01 · Klaus** — **Simplified after the review.** Klaus: "Do a full repository /code-review and /simplify on the games-service and all games repositories". The game plays as before, and the pedal receives the same messages. What the rules, the board and the phone each had for themselves about presets (labels, the names the pedal takes, the fixed volumes, the question before a switch) is in `assets/presets.js`; `tests/smartbox.test.ts` holds it equal to the library's. Stand-ins for fields that are always there are gone, and the browser checks start the game in one way.
