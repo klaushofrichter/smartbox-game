@@ -3,6 +3,7 @@
 // (E-002); a remote board shows the state and a note. Everything goes through the protocol library's guarded client
 // (assets/smartbox.js, src/smartbox/); this file builds no bytes (E-005).
 import * as kit from "/shared/board-kit.js";
+import { LEVELS, USER_PRESETS, isValidName, presetLabel, switchQuestion } from "/games/smartbox/assets/presets.js";
 const { audio: sharedAudio, esc, html, seatPlates, useStyles } = kit;
 /** The version the table loaded this file with (`?v=…`): the stylesheet and the library too, so an update is not
  * served from the browser's cache (the table versions only this file). */
@@ -14,7 +15,6 @@ const ID = "smartbox";
 const REPORT_MS = 150; // reports to the rules are merged for this long (each counts as a move)
 const NOTICE_MS = 4000; // how long a passing problem shows in the bar
 const REST_MS = 6000; // the MIDI ports rest this long after the board let go of them, before it connects by itself (E-002)
-const VOLUMES = [0, 20, 40, 60, 80, 100];
 /** The firmware the game controls (src/smartbox/game.ts SUPPORTED_FIRMWARE; the settings window needs it before the library loads). */
 const FIRMWARE = "V1.0.5";
 /** What Save all to file… writes, so Load all from file… recognizes it. */
@@ -48,7 +48,7 @@ const STATES = {
   unsupported: { title: "Firmware not supported", text: `The game is made for firmware ${FIRMWARE}. Nothing is written to this pedal.`, retry: true },
   error: { title: "Pedal error", text: "", retry: true },
 };
-const prefsOf = (info) => ({ volume: VOLUMES.includes(info?.prefs?.volume) ? info.prefs.volume : 60, confirm: info?.prefs?.confirm === true });
+const prefsOf = (info) => ({ volume: LEVELS.includes(info?.prefs?.volume) ? info.prefs.volume : 60, confirm: info?.prefs?.confirm === true });
 
 /**
  * The settings window's items. The running board adds *Connect the pedal again*; before the game is on the table,
@@ -62,7 +62,7 @@ export function settings({ info, setPrefs }, reconnect = null) {
       label: "Click volume",
       hint: "The table's click track, started from the phone's Rhythm tab.",
       value: String(p.volume),
-      options: VOLUMES.map((v) => ({ value: String(v), label: v ? `${v}%` : "Off" })),
+      options: LEVELS.map((v) => ({ value: String(v), label: v ? `${v}%` : "Off" })),
       onChange: (v) => setPrefs({ volume: Number(v) }),
     },
     {
@@ -143,7 +143,10 @@ export function mount(root, ctx) {
   let dirty = null;
   let selected = 3; // module open in the editor (or PRESET_TILE)
   let bank = 0, tab = "presets";
-  let lastDone = 0, lastAcked = 0; // the last command carried out by this board, and the last one reported done
+  // commands from the phone, by number: the last one this board took on, the last one it has finished with, and the
+  // last one it reported done
+  let lastDone = 0, finished = 0, lastAcked = 0;
+  let leftOut = 0; // the switch that came with a save for the phone, while that save has not worked
   let busy = Promise.resolve();
   let pending = {}, reportTimer = null;
   /** This board's "save before switching?" sheet is open; a question left over from before a reload was closed. */
@@ -154,8 +157,9 @@ export function mount(root, ctx) {
   const touched = new Set();
 
   const playerSeat = () => (view ? view.seat : null);
-  /** This board drives the pedal: the table's own board, for the player sitting at the table (controlSeats). */
-  const plays = () => !!info && !!view && info.controlSeats?.includes(view.seat);
+  /** This board drives the pedal: the table's own board, for the player sitting at the table (controlSeats; a remote
+   * player's own board has their seat there, too: it never does, E-002, E-021). */
+  const plays = () => !!info && !!view && !info.remote && info.controlSeats?.includes(view.seat);
   const client = () => conn?.client ?? null;
   const shadow = () => client()?.shadow ?? null;
   const live = () => (ready ? shadow()?.live ?? null : null);
@@ -163,15 +167,16 @@ export function mount(root, ctx) {
 
   // ---- the table's configurations (E-012) -----------------------------------------------------------------------
   // The configurations are the table's: kept in its game data between games, shared by everyone who plays here. The
-  // board that drives the pedal brings them to the game once, then keeps the table's copy in step with the game's.
+  // board that drives the pedal brings them to the game once, then the table's own board keeps the table's copy in step
+  // with the game's, also while a remote player has the seat (E-021).
   /** A configuration as it is kept: without what the view adds for showing it. */
-  const forTable = (configs) => (configs ?? []).map(({ id, name, slot, trigger, preset, modules, clone }) => ({ id, name, slot, trigger, preset, modules, clone }));
+  const forTable = (configs) => configs.map(({ id, name, slot, trigger, preset, modules, clone }) => ({ id, name, slot, trigger, preset, modules, clone }));
   let tableAsked = false, tableHas = null, tableWriting = false, tableRetry = null;
   async function syncTable() {
-    if (dead || !plays()) return;
+    if (dead || !view || info?.remote) return;
     if (!view.synced) {
       // (a session that is over brings nothing; a write-back still in flight when it ended finishes below)
-      if (tableAsked || view.done) return;
+      if (!plays() || tableAsked || view.done) return;
       tableAsked = true;
       try {
         // A table that can't be asked just now throws: asked again later, never taken for a table without
@@ -209,14 +214,29 @@ export function mount(root, ctx) {
     if (!plays() || view?.done) return;
     if (!ready && !("connected" in patch)) return; // nothing about an unchecked pedal reaches the table
     Object.assign(pending, patch);
-    reportTimer ??= setTimeout(() => {
+    sendReports();
+  }
+  /** What the phone asked for and the table shows already, while this board has not finished with it: reported now, the
+   * pedal's value from before would set the phone's next ▶ or + back (E-021). */
+  const waits = (asks) => !!view?.commands.some((c) => c.n > finished && asks(c));
+  const HELD = {
+    current: () => waits((c) => c.kind === "select" || (c.kind === "apply" && c.config.preset !== null)),
+    bpm: () => waits((c) => c.kind === "control" && c.control === "tempo"),
+  };
+  function sendReports() {
+    reportTimer ??= setTimeout(async () => {
       reportTimer = null;
+      if (!plays() || view.done) return void (pending = {});
+      const held = Object.fromEntries(Object.entries(pending).filter(([k]) => HELD[k]?.()));
       // only what the table does not show yet (the rules' current view, so a rejected or reset state is sent again)
-      const shownNow = view?.pedal ?? {};
-      const p = Object.fromEntries(Object.entries(pending).filter(([k, v]) => k === "controls" || !(k in shownNow) || JSON.stringify(v) !== JSON.stringify(shownNow[k])));
+      const shownNow = view.pedal;
+      const p = Object.fromEntries(Object.entries(pending).filter(([k, v]) => !(k in held) && (k === "controls" || !(k in shownNow) || JSON.stringify(v) !== JSON.stringify(shownNow[k]))));
       if (p.controls && JSON.stringify({ ...view.controls, ...p.controls }) === JSON.stringify(view.controls)) delete p.controls;
-      pending = {};
-      if (Object.keys(p).length) ctx.act(playerSeat(), "pedal", p);
+      pending = held;
+      if (!Object.keys(p).length) return;
+      const r = await Promise.resolve(ctx.act(playerSeat(), "pedal", p)).catch(() => null);
+      // not taken (no connection to the table just then): again with the next update, unless there is something newer
+      if (!r?.ok) pending = { ...p, ...pending };
     }, REPORT_MS);
   }
   /** The live sound for the table: chain, the ten modules, Clone, volume, tempo, unsaved changes. */
@@ -301,11 +321,14 @@ export function mount(root, ctx) {
     released = false;
     opening = true; // before any await: a second call waits for this one
     const gen = ++generation;
+    const stale = () => dead || gen !== generation; // (the game ended, or the board let go, while it waited)
     try {
       await loadLib();
+      if (stale()) return;
       if (typeof navigator.requestMIDIAccess !== "function") return status("noMidi");
       if (!fromTouch) {
         const perm = await midiPermission();
+        if (stale()) return;
         if (perm === "denied") return status("denied");
         if (perm !== "granted") return status("needsPermission");
       }
@@ -313,21 +336,22 @@ export function mount(root, ctx) {
       try {
         a = await navigator.requestMIDIAccess({ sysex: true }); // (the browser asks here when it has not been allowed)
       } catch (e) {
+        if (stale()) return;
         return status(e?.name === "NotAllowedError" || e?.name === "SecurityError" ? "denied" : "error", String(e?.message ?? e));
       }
+      if (stale()) return;
       watch(a);
       if (!pedalPresent(a)) return status("noPedal");
       autoTried = true;
       status("loading");
       const c = await lib.connectWebMidi({ navigator: { requestMIDIAccess: async () => a }, client: { catalog: lib.catalog } });
-      if (gen !== generation || dead) return void c.close().catch(() => {});
+      if (stale()) return void c.close().catch(() => {});
       conn = c;
       wire(c.client, gen);
       dirty = null;
       touched.clear();
       const all = await c.client.readAll();
-      if (gen !== generation) return;
-      report({ firmware: all.settings.firmwareText });
+      if (stale()) return;
       if (!lib.SUPPORTED_FIRMWARE.includes(all.settings.firmwareText)) {
         // another firmware: let go of the pedal, write nothing (E-011)
         await letGo();
@@ -336,11 +360,12 @@ export function mount(root, ctx) {
       ready = true;
       bank = Math.floor(all.index / 10);
       status("connected");
-      report({ names: all.names.map((n) => n.trim()) });
+      report({ firmware: all.settings.firmwareText, names: all.names.map((n) => n.trim()) });
+      finished = lastDone; // (what still waited when an earlier connection ended is not sent on this one, E-002)
       reportLive();
       runCommands();
     } catch (e) {
-      if (gen !== generation) return;
+      if (stale()) return;
       await letGo();
       const silent = e?.name === "PedalSilentError" || e?.name === "ClientStoppedError";
       if (/exactly one MIDI input/.test(String(e?.message))) status("noPedal");
@@ -359,6 +384,7 @@ export function mount(root, ctx) {
     generation++;
     opening = false;
     shown.clear();
+    sending.clear();
     restUntil = Date.now() + REST_MS;
     await c?.close().catch(() => {});
   }
@@ -436,9 +462,9 @@ export function mount(root, ctx) {
     bank = Math.floor(index / 10);
     later(async () => {
       const c = view?.configs.find((x) => x.trigger === index);
-      if (c) await applyConfig({ ...c, preset: index }, true);
+      const applied = c && (await applyConfig({ ...c, preset: index }, true));
       // with its unsaved changes: a configuration applied on top leaves some, which the rules cannot know
-      if (plays()) ctx.act(playerSeat(), "switched", c ? { index, config: c.id, dirty: dirty === true } : { index, dirty: dirty === true });
+      if (plays()) ctx.act(playerSeat(), "switched", applied ? { index, config: c.id, dirty: dirty === true } : { index, dirty: dirty === true });
     });
   }
 
@@ -449,37 +475,59 @@ export function mount(root, ctx) {
       if (c.n <= lastDone) continue;
       lastDone = c.n;
       if (c.kind === "rename") askRename(c.index, c.name);
-      else later(() => (c.kind === "select" ? select(c.index) : c.kind === "save" ? savePhoneAsked(c.index) : c.kind === "control" ? control(c.control, c.value) : applyConfig(c.config, false)));
+      else later(() => carryOut(c));
     }
-    later(() => {
-      if (lastDone === lastAcked) return;
-      lastAcked = lastDone;
-      ctx.act(playerSeat(), "done", { n: lastDone });
+    busy = busy.then(acknowledge);
+  }
+
+  /** One command from the phone. A save comes with the switch that follows it (the next number): if the save did not
+   * work, that switch is left out, as it would discard the changes (E-021). */
+  async function carryOut(c) {
+    try {
+      if (c.n === leftOut) return;
+      if (c.kind === "save") {
+        leftOut = c.n + 1;
+        await saveAsked(c.index, "phone");
+        leftOut = 0;
+      } else if (c.kind === "select") await select(c.index);
+      else if (c.kind === "control") await control(c.control, c.value);
+      else await applyConfig(c.config, false);
+    } finally {
+      finished = Math.max(finished, c.n);
+      reportLive(); // (what the pedal has now: the table showed already what was asked for)
+    }
+  }
+  /** Tell the table which commands are done; one it did not take (no connection just then) goes with the next update. */
+  function acknowledge() {
+    if (dead || lastDone === lastAcked) return;
+    const n = (lastAcked = lastDone);
+    Promise.resolve(ctx.act(playerSeat(), "done", { n })).catch(() => null).then((r) => {
+      if (!r?.ok && lastAcked === n) lastAcked = 0;
     });
   }
 
-  /** Pedal work runs one job at a time; a failed job is said in the bar and does not stop the ones after it. */
+  /** Pedal work runs one job at a time; a failed job is said in the bar and does not stop the ones after it. A job
+   * that still waits when its connection ends is dropped, never done on a later one (E-002). */
   function later(job) {
-    busy = busy.then(job).catch((e) => {
+    const gen = generation;
+    busy = busy.then(() => (gen === generation ? job() : undefined)).catch((e) => {
       if (e?.name === "PedalSilentError" || e?.name === "ClientStoppedError") return; // (the stopped event says it)
-      if (conn) notice(String(e?.message ?? e));
+      if (conn && gen === generation) notice(String(e?.message ?? e));
     });
     return busy;
   }
 
   /**
-   * "Save and switch", answered on the phone (`who` "phone") or the board: stores only the preset the question was
-   * about, never one the pedal switched to meanwhile. The yes given in that question is the yes for this save (E-019).
+   * A save after a question on the phone (`who` "phone") or the board: stores only the preset the question was about,
+   * never one the pedal switched to meanwhile. The yes given in that question is the yes for this save (E-019, E-021).
    */
   async function saveAsked(index, who) {
     if (index !== current()) {
-      notice(`not saved: the ${who} asked about ${lib.presetLabel(index)}, the pedal plays ${lib.presetLabel(current())}`);
+      notice(`not saved: the ${who} asked about ${label(index)}, the pedal plays ${label(current())}`);
       return;
     }
     await storeCurrent();
   }
-  const savePhoneAsked = (index) => saveAsked(index, "phone");
-
   async function select(index) {
     const c = client();
     if (!c) return;
@@ -491,15 +539,17 @@ export function mount(root, ctx) {
     reportLive();
   }
 
-  /** Load a configuration on the pedal: its preset first unless the footswitch chose it, then its modules (E-007). */
+  /** Load a configuration on the pedal: its preset first unless the footswitch chose it, then its modules (E-007).
+   * Whether it was done: not when the pedal has gone on to another preset. */
   async function applyConfig(cfg, fromSwitch) {
     const c = client();
-    if (!c) return;
+    if (!c) return false;
     if (cfg.preset !== null && cfg.preset !== current() && !fromSwitch) await select(cfg.preset);
-    if (!Object.keys(cfg.modules).length) return;
-    await lib.applyModules(c, cfg.modules, cfg.clone ?? null);
+    if (!Object.keys(cfg.modules).length) return true;
+    if (!(await lib.applyModules(c, cfg.modules, cfg.clone ?? null, cfg.preset))) return false;
     dirty = true;
     reportLive();
+    return true;
   }
 
   /** Drums, tuner, looper and the preset's values, sent for the phone (E-008, E-009). */
@@ -541,7 +591,7 @@ export function mount(root, ctx) {
   /** The phone has a "save before switching?" question open: the board does not switch meanwhile. */
   const phoneAsks = () => view?.confirming === "deck";
   const canSwitch = () => canEdit() && !phoneAsks();
-  const canSave = () => canEdit() && current() !== null && current() < lib.USER_PRESET_COUNT;
+  const canSave = () => canEdit() && current() !== null && current() < USER_PRESETS;
 
   /**
    * A value that follows a finger: the latest is sent (without a read-back) as soon as the one before is
@@ -556,8 +606,9 @@ export function mount(root, ctx) {
     if (s.busy) return;
     s.busy = true;
     later(async () => {
+      const c = client();
       try {
-        while (s.want !== null) {
+        while (s.want !== null && c === client()) { // (not on a later connection)
           const v = s.want;
           s.want = null;
           await write(v);
@@ -626,7 +677,7 @@ export function mount(root, ctx) {
   const playing = () => (plays() && ready ? current() : view.pedal.current);
   const unsaved = () => (plays() && ready ? dirty === true : view.pedal.dirty === true);
   const configById = (id) => view?.configs.find((c) => c.id === id);
-  const label = (i) => (i === null || i === undefined ? "" : lib ? lib.presetLabel(i) : "");
+  const label = (i) => (i === null || i === undefined ? "" : presetLabel(i));
 
   /**
    * Draw the board: once per animation frame (the pedal's reports come in runs), or `now` where a touch expects its
@@ -751,7 +802,10 @@ export function mount(root, ctx) {
         <div class="sb-move"><span class="muted">Chain</span><button type="button" class="sb-btn sb-move-btn" data-dir="-1" aria-label="Earlier in the chain" ${canEdit() && l && lib.moveInChain(l.chain, selected, -1) ? "" : "disabled"}>◀</button><button type="button" class="sb-btn sb-move-btn" data-dir="1" aria-label="Later in the chain" ${canEdit() && l && lib.moveInChain(l.chain, selected, 1) ? "" : "disabled"}>▶</button></div>`;
     setHtml($(".sb-ed-tools"), plays() && ready ? tools : ""); // (nothing to switch before the pedal is ready)
     const faders = $(".sb-faders");
-    if (!plays()) return void (faders.innerHTML = "");
+    if (!plays()) {
+      faders.dataset.key = ""; // (the faders are gone: built again when this board plays again)
+      return void (faders.innerHTML = "");
+    }
     if (!ed) {
       faders.dataset.key = "";
       faders.innerHTML = `<div class="sb-empty muted">${conn ? "Loading…" : "Connect the pedal to edit its sound."}</div>`;
@@ -810,13 +864,12 @@ export function mount(root, ctx) {
 
   function drawConfigs() {
     $(".sb-capture").disabled = !canEdit();
-    $(".sb-file-save").disabled = !plays() || !(view.configs ?? []).length;
+    $(".sb-file-save").disabled = !plays() || !view.configs.length;
     $(".sb-file-load").disabled = !plays() || !!view.done;
-    const rows = (view.configs ?? []).map((c) => {
+    const rows = view.configs.map((c) => {
       const what = Object.keys(c.modules).filter((k) => k !== "9").map((k) => lib.moduleName(Number(k))).join(", ");
-      const tags = c.tags ?? [];
       return `<div class="sb-config"><div class="sb-config-text" role="button" tabindex="0" data-id="${esc(c.id)}" title="What ${esc(c.name)} sets"><b>${esc(c.name)}</b><span class="muted">${esc(what || "preset only")}</span>
-          <span class="sb-tags">${tags.map((t) => `<i>${esc(t)}</i>`).join("")}</span></div>
+          <span class="sb-tags">${c.tags.map((t) => `<i>${esc(t)}</i>`).join("")}</span></div>
         <button type="button" class="sb-btn sb-apply" data-id="${esc(c.id)}" ${canSwitch() ? "" : "disabled"}>Load</button>
         <button type="button" class="sb-btn sb-delete" data-id="${esc(c.id)}" aria-label="Delete ${esc(c.name)}" ${plays() && !view.done ? "" : "disabled"}>✕</button></div>`;
     }).join("");
@@ -847,7 +900,7 @@ export function mount(root, ctx) {
    */
   const waiting = [];
   function whenFree(open) {
-    if (sheetOpen() || waiting.length) waiting.push(open);
+    if (sheetOpen() || asking || waiting.length) waiting.push(open);
     else open();
   }
   function nextWaiting() {
@@ -871,6 +924,9 @@ export function mount(root, ctx) {
     );
   }
 
+  /** Something to read, with OK. */
+  const tell = (title, text) => ask(title, text, [{ label: "OK", primary: true, run: () => {} }]);
+
   /**
    * A switch to another preset asked for on the board (`go` carries it out). With the setting on and unsaved changes,
    * the board asks first whether to save them; the phone cannot switch while it asks.
@@ -879,19 +935,17 @@ export function mount(root, ctx) {
     if (!canSwitch() || asking) return;
     if (!prefsOf(info).confirm || dirty !== true) return later(go);
     const now = current();
-    const from = label(now), to = label(target ?? now);
-    const name = nameOf(now) || from;
     asking = true; // (first, so a second tap meanwhile asks nothing)
     const r = await Promise.resolve(ctx.act(playerSeat(), "confirm", { from: "board", on: true })).catch(() => null);
     if (!asking) return; // closed meanwhile (the pedal switched by itself)
     if (!r?.ok) {
       asking = false;
-      return;
+      return nextWaiting();
     }
-    const factory = now >= lib.USER_PRESET_COUNT;
+    const { factory, title, text } = switchQuestion(now, target ?? now, nameOf(now));
     ask(
-      `${factory ? "Discard" : "Save"} the changes to ${from}?`,
-      `"${name}" has unsaved changes. ${to === from ? `Selecting ${to} again reloads it and` : `Switching to ${to}`} discards them${factory ? " (a factory preset cannot be saved)" : `, unless you save them to ${from} first`}.`,
+      title,
+      text,
       [
         { label: "Discard and switch", cls: "sb-discard", run: () => later(go) },
         // (the save is for the preset asked about: `now`, not whatever plays when the job runs)
@@ -991,19 +1045,20 @@ export function mount(root, ctx) {
     ask(
       `Save preset ${label(i)}?`,
       `This overwrites the preset stored in ${label(i)} ("${name}") on the pedal with the sound it plays now, under the same name. The pedal keeps it without the table.`,
-      [{ label: `Save to ${label(i)}`, primary: true, run: () => later(storeCurrent) }],
+      [{ label: `Save to ${label(i)}`, primary: true, run: () => later(() => saveAsked(i, "board")) }],
     );
   }
   /** The name a save keeps: the preset's own, or its label if the pedal holds one it would not take back. */
-  const saveName = (i) => (lib.isValidName(nameOf(i)) ? nameOf(i) : label(i));
+  const saveName = (i) => (isValidName(nameOf(i)) ? nameOf(i) : label(i));
 
   /** Store the sound the pedal plays now in the current user preset; the library reads it back and checks it. */
   async function storeCurrent() {
     const c = client();
     const i = current();
-    if (!c || i === null || i >= lib.USER_PRESET_COUNT) return;
-    await c.savePreset(i, saveName(i), { confirm: true });
-    dirty = false;
+    if (!c || i === null || i >= USER_PRESETS) return;
+    const { preset: kept } = await c.savePreset(i, saveName(i), { confirm: true });
+    // (a knob turned on the pedal meanwhile is not in what was stored: it stays unsaved)
+    dirty = ["volume", "bpm", "enabledMask", "chain", "effects", "values"].some((k) => JSON.stringify(kept[k]) !== JSON.stringify(live()?.[k]));
     reportLive();
   }
 
@@ -1044,7 +1099,7 @@ export function mount(root, ctx) {
 
   /** Deleting a configuration takes it from the table for everyone, without undo: ask first. */
   function confirmDelete(c) {
-    const tags = (c.tags ?? []).filter((t) => !t.startsWith("on "));
+    const tags = c.tags.filter((t) => !t.startsWith("on "));
     ask(`Delete "${c.name}"?`, `${tags.length ? `It is on ${tags.join(" and ")}. ` : ""}It is gone for everyone who plays at this table; a file saved before keeps it.`, [{
       label: "Delete",
       primary: true,
@@ -1077,8 +1132,8 @@ export function mount(root, ctx) {
     } catch {
       list = null;
     }
-    if (!list) return ask("Not a configurations file", `${file.name} is not a file saved with Save all to file….`, [{ label: "OK", primary: true, run: () => {} }]);
-    const have = (view.configs ?? []).length;
+    if (!list) return tell("Not a configurations file", `${file.name} is not a file saved with Save all to file….`);
+    const have = view.configs.length;
     ask(
       `Load ${list.length} configurations from ${file.name}?`,
       `They replace ${have ? `the ${have} configurations` : "the configurations"} this table keeps, for everyone who plays here, quick slots and footswitches included.${have ? " Save all to file… first keeps the current ones." : ""}`,
@@ -1087,7 +1142,7 @@ export function mount(root, ctx) {
         primary: true,
         run: async () => {
           const r = await ctx.act(playerSeat(), "configs", { list, replace: true });
-          if (r && !r.ok) whenFree(() => ask("Not loaded", r.reason || "The game did not take the file.", [{ label: "OK", primary: true, run: () => {} }]));
+          if (r && !r.ok) whenFree(() => tell("Not loaded", r.reason || "The game did not take the file."));
         },
       }],
     );
@@ -1140,7 +1195,7 @@ export function mount(root, ctx) {
     if (!lib) return;
     const where = [
       c.preset !== null ? `Selects ${esc(label(c.preset))} ${esc(nameOf(c.preset))} first.` : "Changes the preset that plays.",
-      ...(c.tags ?? []).filter((t) => !t.startsWith("on ")).map((t) => esc(t)),
+      ...c.tags.filter((t) => !t.startsWith("on ")).map((t) => esc(t)),
     ].join(" · ");
     const mods = modulesHtml(Object.entries(c.modules).map(([k, m]) => [Number(k), m]));
     openSheet(
@@ -1161,9 +1216,9 @@ export function mount(root, ctx) {
   }
 
   function openCapture() {
-    const l = live();
-    if (!canEdit() || !l) return;
-    const i = current();
+    if (!canEdit()) return;
+    // the preset and its sound as the sheet shows them, whatever the pedal selects while it is open (E-021)
+    const i = current(), l = structuredClone(live());
     const chain = lib.chainOf(l);
     // the modules changed here since the preset was selected, else the ones that are on
     const pick = new Set(touched.size ? chain.filter((m) => touched.has(m)) : chain.filter((m) => lib.isOn(l, m)));
@@ -1195,28 +1250,26 @@ export function mount(root, ctx) {
         else if (b.dataset.opt === "preset") withPreset = !withPreset;
         else if (b.dataset.opt === "trigger") trigger = !trigger;
         else if (b.classList.contains("sb-yes")) {
-          const now = live();
-          if (!now) return closeSheet();
-          const n = (view.configs?.length ?? 0) + 1;
+          const n = view.configs.length + 1;
           const mods = chain.filter((m) => pick.has(m));
           const names = mods.map((m) => lib.moduleName(m));
           const name = `${names.slice(0, 2).join("+") || "Preset"}${names.length > 2 ? "+…" : ""} ${label(i)}`.slice(0, 24);
           // the AMP keeps its side too: amp models, or Clone with the Clone's effect and values
-          const keys = mods.flatMap((m) => (m === 3 && lib.usesClone(now) ? [3, 9] : [m]));
+          const keys = mods.flatMap((m) => (m === 3 && lib.usesClone(l) ? [3, 9] : [m]));
           const config = {
             id: `c${Date.now().toString(36)}${n}`,
             name,
             slot,
             trigger: trigger ? i : null,
             preset: withPreset ? i : null,
-            modules: Object.fromEntries(keys.map((m) => [String(m), lib.snapModule(now, m)])),
-            clone: mods.includes(3) ? lib.usesClone(now) : null,
+            modules: Object.fromEntries(keys.map((m) => [String(m), lib.snapModule(l, m)])),
+            clone: mods.includes(3) ? lib.usesClone(l) : null,
           };
           closeSheet();
           tab = "configs";
           // a refused one (at most 32 configurations) says why, as Load all from file… does
           Promise.resolve(ctx.act(playerSeat(), "capture", { config }))
-            .then((r) => r && !r.ok && whenFree(() => ask("Not saved", r.reason || "The game did not take the configuration.", [{ label: "OK", primary: true, run: () => {} }])))
+            .then((r) => r && !r.ok && whenFree(() => tell("Not saved", r.reason || "The game did not take the configuration.")))
             .catch(() => {});
           return;
         } else return;
@@ -1298,7 +1351,8 @@ export function mount(root, ctx) {
   const follow = (d, y) => {
     const it = itemAt(d.i);
     if (!it || it.kind !== "fader") return;
-    const f = Math.min(1, Math.max(0, (d.rect.bottom - y) / d.rect.height));
+    // (turned to a north player, the track's low end is at the top of the screen)
+    const f = Math.min(1, Math.max(0, (info.rotation === 180 ? y - d.rect.top : d.rect.bottom - y) / d.rect.height));
     setItem(it, it.min + f * (it.max - it.min));
     drawEditor();
   };
@@ -1349,6 +1403,7 @@ export function mount(root, ctx) {
     const c = view?.click;
     if (!audio || !c?.on) return;
     const vol = prefsOf(info).volume / 100;
+    if (nextAt < audio.currentTime) nextAt = audio.currentTime + 0.02; // (the page slept: no burst of the beats missed)
     while (nextAt < audio.currentTime + 0.12) {
       if (vol > 0 && info?.sound !== false) {
         const o = audio.createOscillator(), g = audio.createGain();
@@ -1415,8 +1470,9 @@ export function mount(root, ctx) {
           connect(false);
         }
         // commands still in the view were not acknowledged yet: carry them out (each once)
-        if (lastDone === 0 && v.commands.length) lastDone = v.commands[0].n - 1;
+        if (lastDone === 0 && v.commands.length) finished = lastDone = v.commands[0].n - 1;
         runCommands();
+        if (Object.keys(pending).length) sendReports(); // (what the table did not take, or what waited)
         // a question this board had open before it was reloaded is gone: said once
         if (!v.confirming) leftoverCleared = false;
         else if (local && v.confirming === "board" && !asking && !leftoverCleared) {

@@ -6,14 +6,14 @@ import os, sys, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
-sys.path.insert(0, os.path.join(ROOT, ".games-service", "scripts", "e2e"))
+sys.path.insert(1, os.path.join(ROOT, ".games-service", "scripts", "e2e"))
 from playwright.sync_api import sync_playwright  # noqa: E402
-from common import pick_game, start_table, wait  # noqa: E402
+from common import start_table, wait  # noqa: E402
 from game_check import TableCheck, launch, port  # noqa: E402
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "docs", "media")
 os.makedirs(OUT, exist_ok=True)
-PORT = port(3)
+PORT = port(4)
 BASE = f"http://127.0.0.1:{PORT}"
 T = TableCheck(BASE, "e2ekey", OUT, "unused")
 a = T.a
@@ -32,16 +32,7 @@ def main():
             board = T.board(browser, viewport=(960, 540), scale=2)
             board.wait_for_selector("button.tile")
             deck = T.phone(browser, "Klaus", 320, 568)
-            pick_game(board, "smartbox")
-            if board.locator(".dialog [data-x=yes]").count():
-                board.locator(".dialog [data-x=yes]").click()
-            time.sleep(0.4)
-            deck.click("#ready")
-            time.sleep(0.4)
-            a("POST", "/game/start")
-            board.wait_for_selector(".sb-root")
-            if deck.locator("#tab-game").count():
-                deck.locator("#tab-game").click()
+            T.start_game(board, deck)
             wait(lambda: board.locator(".sb-dot[data-state=on]").count(), 20, "the board to connect")
             # two configurations for the phone's quick slots
             board.locator(".sb-tab[data-tab=configs]").click()

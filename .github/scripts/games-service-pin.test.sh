@@ -105,6 +105,15 @@ expect "a pull request for that release exists (closed too): nothing" 0 "exists 
 no_push "pull request exists"
 
 world
+rm "$FIXTURES/$(printf '%s' "POST $R/pulls" | tr -c 'A-Za-z0-9' '_')"
+run_pin
+expect "the pull request cannot be opened: an error" 1 "Not Found"
+git -C "$WORK/repo" switch -q main
+fixture "POST $R/pulls" '{"html_url":"https://github.com/o/r/pull/9"}'
+run_pin
+expect "the next run opens it from the branch left behind" 0 "opened https://github.com/o/r/pull/9"
+
+world
 fixture "GET $GS/compare/$OLD...$NEW" '{"status":"behind"}'
 run_pin
 expect "the pin is newer than the release: nothing" 0 "is not behind"

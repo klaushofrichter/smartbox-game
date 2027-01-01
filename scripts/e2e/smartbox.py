@@ -25,9 +25,9 @@ import json, os, sys, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
-sys.path.insert(0, os.path.join(ROOT, ".games-service", "scripts", "e2e"))
-from playwright.sync_api import expect, sync_playwright  # noqa: E402
-from common import errors, pick_game, start_table, wait  # noqa: E402
+sys.path.insert(1, os.path.join(ROOT, ".games-service", "scripts", "e2e"))
+from playwright.sync_api import sync_playwright  # noqa: E402
+from common import errors, start_table, wait  # noqa: E402
 from game_check import CHECK, TableCheck, launch, port, sent  # noqa: E402
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else "e2e-out"
@@ -66,27 +66,18 @@ def main():
             board = T.board(browser)
             board.wait_for_selector("button.tile")
             deck = phone(browser, "Klaus", 320, 568)
-            pick_game(board, "smartbox")
-            if board.locator(".dialog [data-x=yes]").count():
-                board.locator(".dialog [data-x=yes]").click()
-            time.sleep(0.4)
-            deck.click("#ready")
-            time.sleep(0.4)
-            a("POST", "/game/start")
+            T.start_game(board, deck)
             st = a("GET", "/state")
             seat = next(x for x in st["players"] if x["name"] == "Klaus")["seat"]
             assert st["seatEdges"][seat] == "south", f"the player sits {st['seatEdges'][seat]}, not south"
 
             # The board connects by itself (MIDI allowed before) and reads the pedal.
-            board.wait_for_selector(".sb-root")
             wait(lambda: board.locator(".sb-dot[data-state=on]").count(), 20, "the board to connect to the pedal")
             wait(lambda: "User 03" in board.locator(".sb-name").inner_text(), 10, "the board to show the current preset")
             assert board.locator(".sb-label").inner_text() == "P03", board.locator(".sb-label").inner_text()
             assert board.locator(".sb-notice").is_hidden(), "no notice once the pedal is connected and supported"
             assert board.locator(".sb-tile").count() == 10, "nine modules and the preset tile"
             assert board.locator(".sb-preset").count() == 10 and board.locator(".sb-bank-name").inner_text() == "P01–P10"
-            if deck.locator("#tab-game").count():
-                deck.locator("#tab-game").click()
             wait(lambda: "User 03" in deck.locator(".sd-name").inner_text(), 10, "the phone to show the current preset")
             shot(board, "board")
             reads = sorted(set(board.evaluate("() => window.__pedal.pedal.received.filter((r) => r.kind === 'message').map((r) => (r.bytes[0] << 8) | r.bytes[1])")))
@@ -154,7 +145,7 @@ def main():
             wait(lambda: board.locator(".sb-tile").nth(6).get_attribute("data-slot") == "7", 5, "the chain's tiles in the new order")
             shot(board, "board-delay")
             # the preset tile: volume and tempo
-            board.locator(f".sb-tile-body[data-slot='preset']").click()
+            board.locator(".sb-tile-body[data-slot='preset']").click()
             wait(lambda: board.locator(".sb-fader").count() == 2, 5, "the preset's volume and tempo")
             before = sent(board, 0x1142)
             board.locator(".sb-f-inc").nth(1).click()

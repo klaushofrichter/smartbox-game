@@ -186,3 +186,23 @@ Records are history: an older record is not edited when a newer one changes it.
   screens; asking twice adds nothing.
 
 - **E-020 · 2026-12-28 · Klaus** — **The game brings its own poster for the table's new lobby** (games-service D-509): a wide picture for the lobby facing north or south, a square one for east or west, a small one for its card, and a line, in the manifest's `poster`. Klaus: "we want the games to provide their own artwork as part of the manifest". Made with Higgsfield from a description of the game's own world; in `assets/lobby/`. A table without the new lobby ignores them.
+- **E-021 · 2027-01-01 · Claude** — **Fixes from a code review of the whole repository**, many of them the GE150 Pro
+  game's (its E-045). The pedal receives no new message; some are left out, corrected or sent a little later.
+  (1) **Save preset…** stores only the preset its window asked about: a footswitch pressed while the window was open
+  had the save go to another slot. (2) **Save and switch** from the phone does not switch when the save did not work;
+  the changes were lost. (3) **On a board turned to the north** a fader moved against the finger. (4) Two presets in a
+  row by footswitch no longer put the first one's configuration on the second. (5) What waits when a connection ends
+  is dropped (as E-002 says), not sent on the next one; a board whose game ended while the browser asked for MIDI
+  leaves the ports alone. (6) A remote player's own board never connects to a pedal on that computer, and the table's
+  board keeps the configurations they change. (7) **Save configuration…** keeps the preset and the sound its window
+  was opened for. (8) Quick taps on the phone's ▶ and on the tempo's + count on from each other: what was asked for
+  shows at once (also for a quick slot on another preset), and the board does not report the value from before.
+  (9) A change the table did not take while it was not reachable, and finished commands, are told with the next
+  update. (10) A knob turned on the pedal while it saves keeps the unsaved mark. (11) The phone shows the firmware (it
+  was reported too early and dropped) and the board's whole sentence (cut at 160 characters before, 300 now).
+  (12) The faders come back when the seat returns to a player at the table. (13) A rename asked on the phone in the
+  moment the board was about to ask its own question is no longer lost. (14) After a pause of the page the table click
+  does not play all missed beats at once. (15) `games-service-pin.sh` and `games-service.sh` as in the GE150 Pro's
+  repository. *Checks:* `scripts/e2e/smartbox_board.py`, the board alone with the simulated pedal and a stand-in for
+  the table, `tests/smartbox.test.ts`, `tests/pedal.test.ts`.
+- **E-022 · 2027-01-01 · Klaus** — **Simplified after the review.** Klaus: "Do a full repository /code-review and /simplify on the games-service and all games repositories". The game plays as before, and the pedal receives the same messages. What the rules, the board and the phone each had for themselves about presets (labels, the names the pedal takes, the fixed volumes, the question before a switch) is in `assets/presets.js`; `tests/smartbox.test.ts` holds it equal to the library's. Stand-ins for fields that are always there are gone, and the browser checks start the game in one way.

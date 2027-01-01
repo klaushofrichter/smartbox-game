@@ -49,7 +49,7 @@ repository (private), where the protocol specification and its evidence live. It
 npm ci && scripts/games-service.sh     # dependencies, games-service checkout (.games-service)
 npm test && npm run typecheck          # rules, random sessions, library vs simulated pedal, safety, bundle; types
 python3 -m venv .venv && .venv/bin/pip install -r scripts/e2e/requirements.txt && .venv/bin/python -m playwright install chromium
-PATH=$PWD/.venv/bin:$PATH E2E_BROWSER=chrome scripts/e2e/run-all.sh e2e-out   # the three browser checks, in Chrome
+PATH=$PWD/.venv/bin:$PATH E2E_BROWSER=chrome scripts/e2e/run-all.sh e2e-out   # the four browser checks, in Chrome
 ```
 
 Node 26 (`.nvmrc`, `engines`, CI). Commits: Conventional Commits, ending with the Co-Authored-By and Claude-Session
