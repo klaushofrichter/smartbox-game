@@ -15,7 +15,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(1, os.path.join(ROOT, ".games-service", "scripts", "e2e"))
 from playwright.sync_api import expect, sync_playwright  # noqa: E402
-from common import errors, pick_game, start_table, wait  # noqa: E402
+from common import errors, start_table, wait  # noqa: E402
 from game_check import CHECK, TableCheck, launch, port  # noqa: E402
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else "e2e-out"
@@ -56,16 +56,7 @@ def main():
             # No pedal at the start.
             board = board_with(browser, "board (no pedal)", absent=True)
             deck = phone(browser, "Klaus", 320, 568)
-            pick_game(board, "smartbox")
-            if board.locator(".dialog [data-x=yes]").count():
-                board.locator(".dialog [data-x=yes]").click()
-            time.sleep(0.4)
-            deck.click("#ready")
-            time.sleep(0.4)
-            a("POST", "/game/start")
-            board.wait_for_selector(".sb-root")
-            if deck.locator("#tab-game").count():
-                deck.locator("#tab-game").click()
+            T.start_game(board, deck)
             wait(lambda: "No pedal" in conn(board), 10, "the board to say there is no pedal")
             expect(board.locator(".sb-connect"), "Connect pedal is offered in the bar").to_be_visible()
             expect(board.locator(".sb-notice-connect"), "and in the notice panel").to_be_visible()

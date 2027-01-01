@@ -364,8 +364,8 @@ describe("Smart Box", () => {
 });
 
 describe("what the rules share with the protocol library", () => {
-  it("labels presets and checks names as the library does (the rules cannot import it: tables get only games/)", async () => {
-    const rules = await import("../games/smartbox/rules.ts");
+  it("labels presets and checks names as the library does (tables get only games/, E-022)", async () => {
+    const rules = await import("../games/smartbox/assets/presets.js");
     for (let i = 0; i < PRESET_COUNT; i++) expect(rules.presetLabel(i)).toBe(presetLabel(i));
     const samples = ["A", "Lead 2", "0123456789", "01234567890", "", " x", "x ", "a\"b", "a$b", "a?b", "a^b", "a`b", "a|b", "a~b", "Läd", "a\tb", "{}[]<>"];
     for (let c = 0; c < 128; c++) samples.push(`a${String.fromCharCode(c)}`);

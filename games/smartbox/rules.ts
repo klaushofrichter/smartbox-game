@@ -4,6 +4,7 @@
 // commands the phone asks the board to carry out, and the table's click track. No chance and no secrets: every view
 // is the same.
 import { count, defineGame, list, type GameContext, type SeatInfo, type StepDescription, type StepInfo } from "@game-table/sdk";
+import { PRESETS, USER_PRESETS, isValidName, presetLabel } from "./assets/presets.js";
 
 /** One module as the pedal holds it: switch, effect number and its eight parameter values. */
 export interface ModuleSnap {
@@ -119,11 +120,9 @@ export interface State {
   /** An open "save before switching?" question. */
   confirming: Confirming;
   /** Game time when the player now in the seat took it (0, or an exchange): the summary counts their minutes from it. */
-  since?: number;
+  since: number;
 }
 
-const PRESETS = 100;
-const USER_PRESETS = 50;
 const MODULES = 10;
 const CHAIN = 9;
 const SLOTS = 8;
@@ -137,27 +136,6 @@ const int = (v: unknown, lo: number, hi: number): number | null =>
 /** An optional field: null when absent, the number when valid, false when present but invalid. */
 const nullable = (v: unknown, lo: number, hi: number): number | null | false => (v === null || v === undefined ? null : int(v, lo, hi) ?? false);
 const bool = (v: unknown): boolean | null => (typeof v === "boolean" ? v : null);
-
-/**
- * "P03" for preset 2, "F01" for 50. The library has the same function (src/smartbox/protocol/constants.js); the
- * rules keep their own copy because a table installs only the game's folder. tests/smartbox.test.ts keeps them equal.
- */
-export function presetLabel(index: number): string {
-  return `${index < USER_PRESETS ? "P" : "F"}${String((index % USER_PRESETS) + 1).padStart(2, "0")}`;
-}
-
-/**
- * A preset name the pedal takes: 1 to 10 characters of printable ASCII without " $ ? ^ ` |, not starting with a
- * space. The library's isValidName, copied for the same reason; the test keeps them equal.
- */
-export function isValidName(name: unknown): boolean {
-  if (typeof name !== "string" || name.length < 1 || name.length > 10 || name[0] === " ") return false;
-  for (const ch of name) {
-    const c = ch.charCodeAt(0);
-    if (c < 0x20 || c > 0x7e || '"$?^`|'.includes(ch)) return false;
-  }
-  return true;
-}
 
 function module(v: unknown): ModuleSnap | null {
   const m = v as Partial<ModuleSnap> | null;
@@ -343,7 +321,7 @@ function view(s: State) {
 }
 
 function minutes(s: State) {
-  return Math.max(0, Math.round(((s.endedAt ?? 0) - (s.since ?? 0)) / 60000));
+  return Math.max(0, Math.round(((s.endedAt ?? 0) - s.since) / 60000));
 }
 
 function describeStep(step: StepInfo<State>): StepDescription | null {
@@ -394,7 +372,7 @@ export default defineGame<State>({
     };
   },
 
-  onIntent(state, seat, intent, ctx) {
+  onIntent(state, _seat, intent, ctx) {
     if (state.done) return { reject: "The session is over" };
     const p = (intent.payload ?? {}) as Record<string, unknown>;
     switch (intent.name) {
