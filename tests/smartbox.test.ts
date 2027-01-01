@@ -1,6 +1,8 @@
 // Smart Box's rules on games-service's own runtime: the board's pedal reports, commands from the phone carried out
 // once (presets, configurations, drums, tuner, looper, a rename), configurations (captured, edited, the table's),
 // the pedal's own preset changes, the click, Finish, exact replay and a player exchanged mid-game.
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { loadGame, replaysExactly, seats, start } from "./harness.ts";
 import { PRESET_COUNT, isValidName, presetLabel } from "../src/smartbox/protocol/constants.js";
@@ -70,6 +72,34 @@ describe("Smart Box", () => {
     expect(v(rt).pedal).toMatchObject({ current: 99, dirty: false });
     expect(rt.submit(0, { name: "done", payload: { n: 2 } }, "board")).toEqual({ ok: true });
     expect(v(rt).commands.map((c: any) => c.n)).toEqual([3]);
+  });
+
+  it("shows at once what the phone asked for: the next ▶ or + counts from it (E-021)", () => {
+    const { rt } = connected();
+    rt.submit(0, { name: "capture", payload: { config: config("a", { preset: 10 }) } }, "board");
+    rt.submit(0, { name: "capture", payload: { config: config("b", { preset: 20, modules: {} }) } }, "board");
+    rt.submit(0, { name: "apply", payload: { id: "a" } }, "human");
+    expect(v(rt).pedal).toMatchObject({ current: 10, dirty: true });
+    rt.submit(0, { name: "apply", payload: { id: "b" } }, "human");
+    expect(v(rt).pedal).toMatchObject({ current: 20, dirty: false });
+    rt.submit(0, { name: "select", payload: { step: 1 } }, "human");
+    expect(v(rt).pedal.current).toBe(21);
+    rt.submit(0, { name: "control", payload: { control: "tempo", value: 121 } }, "human");
+    expect(v(rt).pedal).toMatchObject({ bpm: 121, dirty: true });
+  });
+
+  it("keeps every sentence the board says about the pedal whole (E-021)", () => {
+    const board = readFileSync(join(import.meta.dirname, "../games/smartbox/board.js"), "utf8");
+    const states = board.slice(board.indexOf("const STATES = {"), board.indexOf("const prefsOf"));
+    const FIRMWARE = "V1.0.5", EDITOR_URL = "klaushofrichter.github.io/smartbox-editor";
+    const said = Object.values(new Function("FIRMWARE", "EDITOR_URL", `${states}; return STATES;`)(FIRMWARE, EDITOR_URL) as Record<string, { title: string; text: string }>);
+    expect(said.length).toBeGreaterThan(8);
+    const { rt } = connected();
+    for (const { title, text } of said) {
+      const whole = [title, text].filter(Boolean).join(" — ");
+      rt.submit(0, { name: "pedal", payload: { text: whole } }, "board");
+      expect(v(rt).pedal.text).toBe(whole);
+    }
   });
 
   it("wraps around the 100 presets", () => {

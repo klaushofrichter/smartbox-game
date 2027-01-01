@@ -44,8 +44,14 @@ branch="ci/games-service-$tag"
 owner=${REPO%%/*}
 n=$(gh api "repos/$REPO/pulls?state=all&head=$owner:$branch&per_page=100" --jq length)
 [ "$n" = 0 ] || { echo "a pull request from $branch exists already; nothing to do"; exit 0; }
+# A branch without a pull request is what a run leaves when it ended between the two (the API did not answer): that
+# branch is used as it is, and its pull request is opened now (E-021).
+pushed=""
 if git ls-remote --exit-code origin "refs/heads/$branch" >/dev/null 2>&1; then
-  echo "branch $branch exists already, without a pull request; nothing to do"; exit 0
+  git fetch -q origin "refs/heads/$branch"
+  [ "$(git show "FETCH_HEAD:$FILE" | sed 's/#.*//' | tr -d '[:space:]')" = "$sha" ] \
+    || { echo "::error::branch $branch exists without a pull request and does not pin $sha"; exit 1; }
+  pushed=1
 fi
 
 {
@@ -58,16 +64,20 @@ body="Moves the games-service pin (\`games-service.ref\`) from \`${pinned}\` to 
 
 Opened by \`.github/workflows/games-service-pin.yml\`, which never merges. The checks run the full suite against the new games-service, since no earlier run had this setup; merge once they are green, or close this pull request to stay on the old pin (the next release proposes again). Its checks were started by hand on the branch (a pull request opened by the workflow's token starts none); closing and reopening it runs them as a pull request."
 if [ -n "$DRY" ]; then
-  echo "would push $branch with:"; cat "$FILE.new"; rm -f "$FILE.new"
+  [ -n "$pushed" ] && echo "$branch is pushed already" || echo "would push $branch with:"; cat "$FILE.new"; rm -f "$FILE.new"
   echo "would open: $title"; echo "$body"
   exit 0
 fi
-mv "$FILE.new" "$FILE"
-git config user.name "github-actions[bot]"
-git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-git switch -q -c "$branch"
-git commit -q -m "$title" -m "games-service's production release $tag ($sha), by .github/workflows/games-service-pin.yml." -- "$FILE"
-git push -q origin "$branch"
+if [ -n "$pushed" ]; then
+  rm -f "$FILE.new"
+else
+  mv "$FILE.new" "$FILE"
+  git config user.name "github-actions[bot]"
+  git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+  git switch -q -c "$branch"
+  git commit -q -m "$title" -m "games-service's production release $tag ($sha), by .github/workflows/games-service-pin.yml." -- "$FILE"
+  git push -q origin "$branch"
+fi
 url=$(gh api "repos/$REPO/pulls" -f title="$title" -f head="$branch" -f base="$BASE" -f body="$body" --jq .html_url)
 echo "opened $url"
 gh api -X POST "repos/$REPO/actions/workflows/checks.yml/dispatches" -f ref="$branch" >/dev/null \

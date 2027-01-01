@@ -113,7 +113,7 @@ describe("the library against the simulated pedal, through fake WebMIDI", () => 
     const keep = [1, 3, 7];
     const mods = Object.fromEntries(keep.map((m) => [String(m), snapModule(l, m)]));
     await client.selectPreset(9);
-    const after = await applyModules(client, mods, false);
+    const after = (await applyModules(client, mods, false))!;
     for (const m of keep) {
       expect(after.effects[m], `module ${m}`).toBe(mods[m].effect);
       expect(isOn(after, m), `module ${m}`).toBe(mods[m].on);
@@ -132,9 +132,13 @@ describe("the library against the simulated pedal, through fake WebMIDI", () => 
     const mods = { "3": snapModule(l, 3), "9": snapModule(l, CLONE_MODULE) };
     await client.selectPreset(10);
     await client.setAmpMode(false);
-    const after = await applyModules(client, mods, true);
+    const after = (await applyModules(client, mods, true))!;
     expect(usesClone(after)).toBe(true);
     expect(after.effects[CLONE_MODULE]).toBe(clone.id);
+    // for another preset than the one that plays: nothing is written (E-021)
+    const writes = () => fake.pedal.received.filter((r: any) => r.bytes[0] === 0x11).length, before = writes();
+    expect(await applyModules(client, mods, false, 11)).toBeNull();
+    expect(writes()).toBe(before);
   });
 
   it("sends the drums, tuner and looper by control change; the pedal reports none of them", async () => {

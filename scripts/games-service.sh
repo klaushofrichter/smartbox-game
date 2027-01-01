@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Brings games-service (public) into .games-service/: the table host, SDK and test helpers these games are tested
 # against. The ref it checks out is the first line of games-service.ref ("#" starts a comment): a commit of a games-service
-# production release, moved forward by a pull request from .github/workflows/games-service-pin.yml (E-017, ge150pro-game E-043). A
+# production release, moved forward by a pull request from .github/workflows/games-service-pin.yml (E-043). A
 # games-service change that breaks a game shows up as a failing check on that pull request, not on a table.
 #
 #   scripts/games-service.sh               clone or update .games-service to the ref, then npm ci in it
@@ -30,5 +30,10 @@ else
   git -C "$DIR" checkout --quiet --detach FETCH_HEAD
   echo "games-service $REF at $(git -C "$DIR" rev-parse --short HEAD)"
 fi
-# Its own dependencies (zod, ws, jszip, …) for the host code the tests import.
-[ -d "$DIR/node_modules" ] && [ "${FORCE_NPM_CI:-0}" != 1 ] || (cd "$DIR" && npm ci --no-audit --no-fund --loglevel=error)
+# Its own dependencies (zod, ws, jszip, …) for the host code the tests import: installed when they are missing, and
+# again when the checkout moved to a commit with another lockfile (E-021; a local checkout's are its owner's).
+STAMP="$DIR/node_modules/.installed-package-lock.json"
+if [ "${FORCE_NPM_CI:-0}" = 1 ] || [ ! -d "$DIR/node_modules" ] || { [ ! -L "$DIR" ] && ! cmp -s "$DIR/package-lock.json" "$STAMP"; }; then
+  (cd "$DIR" && npm ci --no-audit --no-fund --loglevel=error)
+  cp "$DIR/package-lock.json" "$STAMP"
+fi
