@@ -14,6 +14,7 @@ const touchScroll = (el) => kit.touchScroll?.(el);
 const ID = "smartbox";
 const REPORT_MS = 150; // reports to the rules are merged for this long (each counts as a move)
 const NOTICE_MS = 4000; // how long a passing problem shows in the bar
+const PHONE_GONE_MS = 4000; // a phone this long away with its question open: the board asks it (E-023)
 const REST_MS = 6000; // the MIDI ports rest this long after the board let go of them, before it connects by itself (E-002)
 /** The firmware the game controls (src/smartbox/game.ts SUPPORTED_FIRMWARE; the settings window needs it before the library loads). */
 const FIRMWARE = "V1.0.5";
@@ -931,12 +932,12 @@ export function mount(root, ctx) {
    * A switch to another preset asked for on the board (`go` carries it out). With the setting on and unsaved changes,
    * the board asks first whether to save them; the phone cannot switch while it asks.
    */
-  async function switchFromBoard(target, go) {
-    if (!canSwitch() || asking) return;
-    if (!prefsOf(info).confirm || dirty !== true) return later(go);
+  async function switchFromBoard(target, go, takeOver = false) {
+    if (!(takeOver ? canEdit() : canSwitch()) || asking) return;
+    if (!takeOver && (!prefsOf(info).confirm || dirty !== true)) return later(go);
     const now = current();
     asking = true; // (first, so a second tap meanwhile asks nothing)
-    const r = await Promise.resolve(ctx.act(playerSeat(), "confirm", { from: "board", on: true })).catch(() => null);
+    const r = await Promise.resolve(ctx.act(playerSeat(), "confirm", { from: "board", on: true, ...(takeOver ? { takeOver } : {}) })).catch(() => null);
     if (!asking) return; // closed meanwhile (the pedal switched by itself)
     if (!r?.ok) {
       asking = false;
@@ -952,6 +953,30 @@ export function mount(root, ctx) {
         ...(factory ? [] : [{ label: "Save and switch", primary: true, run: () => later(async () => (await saveAsked(now, "board"), await go())) }]),
       ],
     );
+  }
+
+  /** The player's phone is gone while its "save before switching?" question is open: nobody could answer it. */
+  const phoneGone = () => plays() && phoneAsks() && info.players.find((p) => p.seat === playerSeat())?.connected === false;
+  /**
+   * The phone stays away for a moment: the board asks its question in its place (E-023), and the phone closes its own when
+   * it is back. Another sheet here comes first. Nothing is saved, lost or switched without an answer.
+   */
+  let goneTimer = null;
+  function watchPhone() {
+    if (phoneGone()) goneTimer ??= setTimeout(takeQuestion, PHONE_GONE_MS);
+    else {
+      clearTimeout(goneTimer);
+      goneTimer = null;
+    }
+  }
+  function takeQuestion() {
+    goneTimer = null;
+    if (dead || !phoneGone()) return;
+    if (asking || !$(".sb-sheet-wrap").hidden) return watchPhone();
+    const w = view.wants, c = w?.config ? view.configs.find((x) => x.id === w.config) : null;
+    if (c) switchFromBoard(c.preset, () => applyConfig(c, false), true);
+    else if (w?.index !== undefined) switchFromBoard(w.index, () => select(w.index), true);
+    else ctx.act(playerSeat(), "confirm", { from: "deck", on: false }); // about a configuration that is gone
   }
 
   function openEffects() {
@@ -1479,12 +1504,14 @@ export function mount(root, ctx) {
           leftoverCleared = true;
           ctx.act(playerSeat(), "confirm", { from: "board", on: false });
         }
+        watchPhone();
         syncClick();
         draw();
       });
     },
     destroy() {
       dead = true;
+      clearTimeout(goneTimer);
       clearTimeout(tableRetry);
       clearTimeout(reportTimer);
       clearTimeout(noticeTimer);

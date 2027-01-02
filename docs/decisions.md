@@ -206,3 +206,12 @@ Records are history: an older record is not edited when a newer one changes it.
   repository. *Checks:* `scripts/e2e/smartbox_board.py`, the board alone with the simulated pedal and a stand-in for
   the table, `tests/smartbox.test.ts`, `tests/pedal.test.ts`.
 - **E-022 · 2027-01-01 · Klaus** — **Simplified after the review.** Klaus: "Do a full repository /code-review and /simplify on the games-service and all games repositories". The game plays as before, and the pedal receives the same messages. What the rules, the board and the phone each had for themselves about presets (labels, the names the pedal takes, the fixed volumes, the question before a switch) is in `assets/presets.js`; `tests/smartbox.test.ts` holds it equal to the library's. Stand-ins for fields that are always there are gone, and the browser checks start the game in one way.
+
+- **E-023 · 2027-01-02 · Klaus** — **The board asks in the place of a phone that is gone.** With unsaved changes the phone
+  asks "save first?" before it switches, and the board waits for its answer. When that phone went away with the question
+  open (an empty battery), the board could not switch presets any more. Asked whether the board should take the question
+  over, Klaus: "Ok". After four seconds without the phone the board shows the same question; nothing is saved, lost or
+  switched before the answer, and the phone closes its own question when it is back. The same in GE150 E-047.
+  *Implementation (Claude):* the phone says what its question is about (`wants`: a preset or a configuration), and the
+  board's `confirm` may take over (`takeOver`) only from the phone. The pedal gets nothing new. Tests:
+  `tests/`, `scripts/e2e/smartbox.py` (a phone that loses its connection), `scripts/e2e/smartbox_board.py`.

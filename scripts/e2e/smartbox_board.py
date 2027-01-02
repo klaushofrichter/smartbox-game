@@ -113,6 +113,29 @@ def main():
                 b.evaluate("() => { window.loseSaves = false; T.command({ kind: 'save', index: 2 }, { kind: 'select', index: 6 }); }")
                 wait(lambda: b.evaluate(CURRENT) == 6, 5, "a save that works to switch")
 
+            def phone_gone():
+                """The phone goes away with its question open: the board asks it, after a moment, and waits for an answer."""
+                b = board(prefs={"confirm": True})
+                sheet = b.locator(".sb-sheet .sb-discard")
+                asks = lambda wants, here: b.evaluate("([w, c]) => { T.view.confirming = 'deck'; T.view.wants = w; T.info.players[0].connected = c; T.update(); }", [wants, here])
+                edit(b)
+                wait(lambda: name(b).endswith("*"), 5, "the unsaved mark")
+                at = b.evaluate(CURRENT)
+                asks({"index": 6}, False)
+                b.wait_for_timeout(2000)
+                asks({"index": 6}, True)  # back after a moment: the question stays on the phone
+                b.wait_for_timeout(4500)
+                assert sheet.is_hidden(), "the board took a question the phone can answer"
+                asks({"index": 6}, False)
+                wait(lambda: sheet.is_visible(), 8, "the board to ask in the phone's place")
+                assert b.evaluate(CURRENT) == at and sent(b, 0x114A) == 0, "something happened without an answer"
+                b.locator(".sb-sheet .sb-yes").click()
+                wait(lambda: b.evaluate(CURRENT) == 6, 6, "Save and switch to switch")
+                assert sent(b, 0x114A) == 1, "Save and switch stores the preset once"
+                asks({"config": "gone"}, False)
+                wait(lambda: b.evaluate("() => T.acts.some(([n, p]) => n === 'confirm' && p.from === 'deck' && !p.on)"), 8, "a question about a deleted configuration to close")
+                assert sheet.is_hidden()
+
             def turned_fader():
                 """On a board turned to a north player a fader follows the finger."""
                 b = board(rotation=180)
@@ -255,7 +278,7 @@ def main():
                 wait(lambda: "Rename P03?" in b.locator(".sb-sheet-title").inner_text(), 5, "then the rename")
 
             failed = []
-            for check in (save_sheet, save_and_switch, turned_fader, remote_board, seat_goes_and_comes, ended_while_asked,
+            for check in (save_sheet, save_and_switch, phone_gone, turned_fader, remote_board, seat_goes_and_comes, ended_while_asked,
                           knob_while_saving, capture_sheet, quick_presses, quick_footswitches, table_away, dropped_connection,
                           firmware_told, rename_waits):
                 try:
