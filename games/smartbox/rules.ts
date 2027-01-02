@@ -52,6 +52,8 @@ export type Command = NewCommand & { n: number };
 
 /** Where a "save unsaved changes before switching?" question is open: the other screen may not switch meanwhile. */
 export type Confirming = "board" | "deck" | null;
+/** What the phone's question is about, so that the board can ask it in the phone's place (E-023): a preset, or a configuration on another one. */
+export type Wanted = { index: number } | { config: string } | null;
 
 /** The pedal as the board reports it. */
 export interface Pedal {
@@ -119,6 +121,8 @@ export interface State {
   stats: { recalls: number; applied: number; switched: number; captured: number; controls: number };
   /** An open "save before switching?" question. */
   confirming: Confirming;
+  /** While the phone asks: what for. */
+  wants: Wanted;
   /** Game time when the player now in the seat took it (0, or an exchange): the summary counts their minutes from it. */
   since: number;
 }
@@ -186,8 +190,15 @@ function answered(state: State, p: Record<string, unknown>): State | { reject: s
   const index = "saveIndex" in p ? int(p.saveIndex, 0, PRESETS - 1) : state.pedal.current;
   if (index === null || index !== state.pedal.current) return { reject: "The question was about another preset: the pedal has switched" };
   if (p.save === true && index >= USER_PRESETS) return { reject: "Factory presets cannot be saved" };
-  const s = state.confirming === "deck" ? { ...state, confirming: null } : state;
+  const s = state.confirming === "deck" ? { ...state, confirming: null, wants: null } : state;
   return p.save === true ? queue(s, { kind: "save", index }) : s;
+}
+
+/** What the phone says its question is about; null for anything else. */
+function wanted(v: unknown): Wanted {
+  const w = (v && typeof v === "object" ? v : {}) as Record<string, unknown>;
+  const index = int(w.index, 0, PRESETS - 1);
+  return index !== null ? { index } : typeof w.config === "string" ? { config: w.config.slice(0, 40) } : null;
 }
 
 function queue(state: State, cmd: NewCommand): State {
@@ -317,6 +328,7 @@ function view(s: State) {
     tempo: s.click.follow && s.pedal.bpm ? s.pedal.bpm : s.click.bpm,
     quickSlots: QUICK_SLOTS,
     confirming: s.confirming,
+    wants: s.wants,
   };
 }
 
@@ -368,6 +380,7 @@ export default defineGame<State>({
       click: { on: false, bpm: 100, follow: true, beats: 4, run: 0 },
       stats: { recalls: 0, applied: 0, switched: 0, captured: 0, controls: 0 },
       confirming: null,
+      wants: null,
       since: ctx.now(),
     };
   },
@@ -411,6 +424,7 @@ export default defineGame<State>({
           state: {
             ...state,
             confirming: null,
+            wants: null,
             pedal: { ...state.pedal, current: index, dirty },
             stats: { ...state.stats, switched: state.stats.switched + 1, applied: state.stats.applied + (applied ? 1 : 0) },
           },
@@ -496,10 +510,12 @@ export default defineGame<State>({
         if (!from || typeof p.on !== "boolean") return { reject: "Unknown question" };
         const now = state.confirming;
         if (p.on) {
-          if (now && now !== from) return { reject: now === "board" ? BOARD_ASKS : "The phone is asking about unsaved changes" };
-          return now === from ? { state } : { state: { ...state, confirming: from } };
+          // the phone is gone with its question open: the board takes the question over (E-023)
+          const over = now === "deck" && from === "board" && p.takeOver === true;
+          if (now && now !== from && !over) return { reject: now === "board" ? BOARD_ASKS : "The phone is asking about unsaved changes" };
+          return now === from ? { state } : { state: { ...state, confirming: from, wants: from === "deck" ? wanted(p.wants) : null } };
         }
-        return now === from ? { state: { ...state, confirming: null } } : { state };
+        return now === from ? { state: { ...state, confirming: null, wants: null } } : { state };
       }
       case "click": {
         const bpm = "bpm" in p ? int(p.bpm, 30, 300) : state.click.bpm;
@@ -568,6 +584,7 @@ export default defineGame<State>({
         player: seat.name,
         commands: [],
         confirming: state.confirming === "board" ? "board" : null,
+        wants: null,
         since: ctx.now(),
         stats: { recalls: 0, applied: 0, switched: 0, captured: 0, controls: 0 },
       },

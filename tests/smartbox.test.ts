@@ -176,6 +176,30 @@ describe("Smart Box", () => {
     expect(rt.submit(0, { name: "confirm", payload: { from: "nobody", on: true } }, "human")).toEqual({ ok: false, reason: "Unknown question" });
   });
 
+  it("lets the board take over the question of a phone that is gone, and only then (E-023)", () => {
+    const { rt } = connected();
+    const view = () => rt.boardView() as any, confirm = (p: object, who: "human" | "board" = "board") => (rt.submit(0, { name: "confirm", payload: p }, who) as any).ok;
+    expect(confirm({ from: "deck", on: true, wants: { index: 9 } }, "human")).toBe(true);
+    expect(view()).toMatchObject({ confirming: "deck", wants: { index: 9 } });
+    expect(confirm({ from: "board", on: true })).toBe(false);
+    expect(confirm({ from: "board", on: true, takeOver: true })).toBe(true);
+    expect(view()).toMatchObject({ confirming: "board", wants: null });
+    expect(view().commands).toEqual([]); // nothing is saved or switched by that
+    // the phone is back: it can neither answer nor close what the board asks now, nor take it over
+    expect((rt.submit(0, { name: "select", payload: { index: 9, save: true, saveIndex: view().pedal.current } }, "human") as any).ok).toBe(false);
+    expect(confirm({ from: "deck", on: true, takeOver: true }, "human")).toBe(false);
+    confirm({ from: "deck", on: false }, "human");
+    expect(view().confirming).toBe("board");
+    expect(confirm({ from: "board", on: false })).toBe(true);
+    // what the question is about: a preset or a configuration, nothing else
+    for (const [wants, kept] of [[{ config: "c1" }, { config: "c1" }], [{ index: 9999 }, null], ["x", null], [undefined, null]] as const) {
+      confirm({ from: "deck", on: true, wants }, "human");
+      expect(view().wants).toEqual(kept);
+      confirm({ from: "deck", on: false }, "human");
+      expect(view()).toMatchObject({ confirming: null, wants: null });
+    }
+  });
+
   it("saves only the user preset the phone asked about; factory presets are never saved", () => {
     const { rt } = connected();
     rt.submit(0, { name: "confirm", payload: { from: "deck", on: true } }, "human");

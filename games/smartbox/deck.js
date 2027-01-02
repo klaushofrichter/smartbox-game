@@ -232,7 +232,7 @@ export function mount(root, ctx) {
     const p = view.pedal;
     if (!info?.prefs?.confirm || p.dirty !== true || target === null) return send(intent, payload);
     const asked = (pendingSwitch = { intent, payload, current: p.current });
-    const r = await Promise.resolve(send("confirm", { from: "deck", on: true })).catch(() => null);
+    const r = await Promise.resolve(send("confirm", { from: "deck", on: true, wants: intent === "apply" ? { config: payload.id } : { index: target } })).catch(() => null);
     if (pendingSwitch !== asked) return; // answered meanwhile (the pedal switched by itself)
     if (!r?.ok) {
       pendingSwitch = null;
@@ -443,7 +443,8 @@ export function mount(root, ctx) {
       view = v;
       info = i ?? info;
       if (!v.confirming) leftoverCleared = false;
-      if (pendingSwitch && (v.pedal.current !== pendingSwitch.current || v.done)) answer(null); // the pedal switched by itself: moot
+      // the pedal switched by itself: moot; or the board asks now, as this phone was away (E-023)
+      if (pendingSwitch && (v.pedal.current !== pendingSwitch.current || v.done || v.confirming === "board")) answer(null);
       else if (!pendingSwitch && v.confirming === "deck" && !v.done && !leftoverCleared) {
         leftoverCleared = true; // left over from before a reload: closed once
         send("confirm", { from: "deck", on: false });

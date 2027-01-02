@@ -44,7 +44,8 @@ sending and says so: tap **Connect pedal**; if that does not help, switch the pe
   saved.
 - With **Confirm when changing presets after edits** on (the board's settings, off by default), switching with
   unsaved changes asks first, on the board or the phone where you switched: **Save and switch**, **Discard and
-  switch** or **Cancel**. The other screen waits for the answer. The pedal's own footswitches never ask.
+  switch** or **Cancel**. The other screen waits for the answer; if the
+  phone goes away with its question open, the board asks it. The pedal's own footswitches never ask.
 - **Configurations** lists your saved configurations: tap a name to see what it sets; **Load** sets it on the pedal
   now, as unsaved changes. **Save all to file…** and **Load all from file…** save and bring back every
   configuration (both ask first). **✕** deletes one, after asking.
